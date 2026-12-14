@@ -382,7 +382,6 @@
         mcVersion: "Bedrock 1.21+ / 1.26+",
         latestRelease: "v1.0",
         fileFormat: ".mcpack Structure Importer",
-        command: "/function orpvpboss",
 
         // Rich CurseForge-style structured description for Or PvP Boss
         aboutParagraphs: [
@@ -395,7 +394,7 @@
         },
         howToUseSteps: [
           "Make sure Cheats are enabled in your world settings.",
-          "Open the in-game chat and run: /function orpvpboss",
+          'Open the in-game chat and run: <code onclick="playMcClick(); copyCommand(\'/function orpvpboss\');" title="Click to copy command" class="bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] font-mono text-xs sm:text-sm px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition">/function orpvpboss</code>',
           "The recreated structure will automatically spawn right next to your character at coordinate Z = +1."
         ],
         structureSettingsIntro: "Inside the spawned structure, you will find built-in controls to manage the chaos easily:",
@@ -779,15 +778,6 @@
             <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
               ${item.howToUseSteps.map(step => `<li>${step}</li>`).join("")}
             </ol>
-            ${item.command ? `
-              <div class="flex items-center justify-between gap-2 bg-[#1D1D21] border border-zinc-700 rounded-lg px-3.5 py-2.5">
-                <code class="font-silk text-xs sm:text-sm text-[#F6BE16] select-all break-all">${item.command}</code>
-                <button onclick="playMcClick(); copyCommand('${item.command}');"
-                        class="mc-btn px-3 py-1.5 font-extrabold text-[11px] uppercase shrink-0">
-                  COPY COMMAND
-                </button>
-              </div>
-            ` : ""}
           </div>
 
           <!-- Built-in Structure Settings -->
@@ -919,7 +909,7 @@
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">
               PROJECT INFO
             </h2>
-            <div class="space-y-2 text-xs flex-grow flex flex-col justify-center">
+            <div class="space-y-2.5 text-xs flex-grow flex flex-col justify-center">
               <div class="flex justify-between gap-2">
                 <span class="text-zinc-400">Creator:</span>
                 <span class="font-bold text-white text-right">${item.creator}</span>
@@ -941,17 +931,6 @@
                 <span class="font-bold text-zinc-200 text-right">${item.fileFormat}</span>
               </div>
             </div>
-            ${item.command ? `
-              <div class="pt-2 border-t border-zinc-800">
-                <div class="flex items-center justify-between gap-2 bg-[#1D1D21] border border-zinc-700 rounded-lg px-3 py-2">
-                  <code class="font-silk text-[11px] text-[#F6BE16] truncate">${item.command}</code>
-                  <button onclick="playMcClick(); copyCommand('${item.command}');"
-                          class="mc-btn px-2.5 py-1 font-extrabold text-[10px] uppercase shrink-0">
-                    COPY
-                  </button>
-                </div>
-              </div>
-            ` : ""}
           </div>
         </div>
 
