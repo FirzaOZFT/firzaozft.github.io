@@ -1,1 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIRZA HUB — Add-ons, Maps &amp; Video Source</title>
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Pixel Headers + Clean Modern UI Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --hub-gold: #F6BE16;
+      --hub-black: #0D0D0D;
+      --hub-dark: #141414;
+      --mc-face: #C6C6C6;
+      --mc-hover: #D8D8D8;
+      --mc-light: #FFFFFF;
+      --mc-shadow: #555555;
+      --mc-border: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--hub-black);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-silk {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    /* Authentic Minecraft 3D Bevel Button */
+    .mc-btn {
+      background-color: var(--mc-face);
+      color: #111111;
+      border-top: 3px solid var(--mc-light);
+      border-left: 3px solid var(--mc-light);
+      border-right: 3px solid var(--mc-shadow);
+      border-bottom: 3px solid var(--mc-shadow);
+      outline: 3px solid var(--mc-border);
+      transition: background-color 0.08s ease, transform 0.06s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      background-color: var(--mc-hover);
+    }
+
+    .mc-btn:active:not(:disabled) {
+      border-top: 3px solid var(--mc-shadow);
+      border-left: 3px solid var(--mc-shadow);
+      border-right: 3px solid var(--mc-light);
+      border-bottom: 3px solid var(--mc-light);
+      transform: translateY(2px);
+    }
+
+    .mc-btn:disabled {
+      background-color: #8E8E8E;
+      color: #464646;
+      border-top: 3px solid #A8A8A8;
+      border-left: 3px solid #A8A8A8;
+      border-right: 3px solid #636363;
+      border-bottom: 3px solid #636363;
+      outline: 3px solid var(--mc-border);
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* Crisp White Inner + Dark Outer 16:9 Thumbnail Frame */
+    .thumb-box {
+      border: 3px solid #FFFFFF;
+      outline: 3px solid #111111;
+      background-color: #161618;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Minimal Clean Upload Placeholder (Zero AI Drawings) */
+    .upload-fallback {
+      background: repeating-linear-gradient(
+        -45deg,
+        #161618,
+        #161618 12px,
+        #1E1E22 12px,
+        #1E1E22 24px
+      );
+    }
+
+    /* Responsive 3-Col Desktop / 1-Col Mobile Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Real Audio Element for Minecraft UI Click (Auto-plays on interaction) -->
+  <audio id="mc-click-audio" preload="auto">
+    <source src="click.ogg" type="audio/ogg" />
+    <source src="click.mp3" type="audio/mpeg" />
+    <source src="click.wav" type="audio/wav" />
+  </audio>
+
+  <!-- MAIN CENTERED CONTAINER -->
+  <div class="w-full max-w-[1060px] mx-auto bg-[#F6BE16] min-h-screen flex flex-col border-x-4 border-[#111111] shadow-2xl">
+
+    <!-- TOP HEADER BAR (#0F0F0F) WITH CRISP WHITE BOTTOM DIVIDER -->
+    <header class="bg-[#0F0F0F] px-4 sm:px-7 py-3.5 flex items-center justify-between gap-3" style="border-bottom: 2px solid #FFFFFF;">
+      <!-- Left: Custom Logo Image with Pixel Text Fallback -->
+      <a href="#home" onclick="switchTab('home'); playMcClick();" class="flex items-center min-w-0">
+        <img
+          src="logo.png"
+          alt="FIRZA HUB"
+          style="max-height: 64px;"
+          class="w-auto object-contain"
+          onerror="this.style.display='none'; document.getElementById('logo-text-fallback').classList.remove('hidden');"
+        />
+        <div id="logo-text-fallback" class="hidden flex flex-col">
+          <span class="font-pixel text-[#F6BE16] text-base sm:text-2xl tracking-wider leading-snug">
+            FIRZA HUB
+          </span>
+          <span class="font-bold text-[10px] sm:text-xs text-zinc-300 tracking-[0.12em] uppercase mt-1">
+            ADD-ONS, MAPS &amp; VIDEO SOURCE
+          </span>
+        </div>
+      </a>
+
+      <!-- Right: Compact 2x2 Social Media Icon Grid -->
+      <div class="grid grid-cols-2 gap-1.5 shrink-0">
+        <!-- Instagram -->
+        <a id="link-instagram" href="https://instagram.com" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Instagram"
+           class="w-[34px] h-[34px] rounded-lg bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- YouTube -->
+        <a id="link-youtube" href="https://youtube.com" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="YouTube"
+           class="w-[34px] h-[34px] rounded-lg bg-[#FF0000] flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a id="link-tiktok" href="https://tiktok.com" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="TikTok"
+           class="w-[34px] h-[34px] rounded-lg bg-[#161823] border border-zinc-700 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a id="link-facebook" href="https://facebook.com" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Facebook"
+           class="w-[34px] h-[34px] rounded-lg bg-[#1877F2] flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- 3-COLUMN NAVIGATION BAR DIRECTLY BELOW WHITE DIVIDER -->
+    <nav class="bg-[#141414] border-b-2 border-[#111111] grid grid-cols-3">
+      <button id="tab-archive" onclick="switchTab('archive'); playMcClick();"
+              class="py-3 px-1.5 text-center font-silk font-bold text-[11px] sm:text-xs tracking-wider uppercase text-zinc-300 border-b-4 border-transparent hover:text-white transition cursor-pointer">
+        REVIEW ARCHIVE
+      </button>
+      <button id="tab-home" onclick="switchTab('home'); playMcClick();"
+              class="py-3 px-1.5 text-center font-silk font-bold text-[11px] sm:text-xs tracking-wider uppercase text-[#F6BE16] bg-[#2A2108] border-b-4 border-[#F6BE16] transition cursor-pointer">
+        HOME
+      </button>
+      <button id="tab-creations" onclick="switchTab('creations'); playMcClick();"
+              class="py-3 px-1.5 text-center font-silk font-bold text-[11px] sm:text-xs tracking-wider uppercase text-zinc-300 border-b-4 border-transparent hover:text-white transition cursor-pointer">
+        MY CREATIONS
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow px-4 sm:px-7 py-5 sm:py-7 space-y-5">
+
+      <!-- VIEW 1: HUB GRID (HOME / REVIEW ARCHIVE / MY CREATIONS) -->
+      <div id="hub-list-view" class="space-y-5">
+        <!-- Dark Rounded Subtitle Banner (#111111) -->
+        <div class="bg-[#111111] rounded-xl border-2 border-[#0D0D0D] px-5 py-4 text-center shadow-md">
+          <p id="hub-banner-text" class="font-bold text-sm sm:text-base text-white leading-snug">
+            Find all the add-ons, maps, skins, and credits featured in my videos.
+          </p>
+        </div>
+
+        <!-- Search & Category Filter Card (#111111) -->
+        <div class="bg-[#111111] rounded-xl border-2 border-[#0D0D0D] p-4 space-y-3 shadow-md">
+          <input
+            id="search-box"
+            type="text"
+            oninput="renderGrid()"
+            placeholder="Cari nama add-on, map, atau skin..."
+            class="w-full bg-[#1C1C20] text-white placeholder-zinc-400 text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-zinc-700 focus:outline-none focus:border-[#F6BE16]"
+          />
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="setFilter('ALL'); playMcClick();" data-filter="ALL"
+                    class="filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#F6BE16] text-[#111111] cursor-pointer">
+              ALL
+            </button>
+            <button onclick="setFilter('ADD-ON'); playMcClick();" data-filter="ADD-ON"
+                    class="filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#222226] text-zinc-300 border border-zinc-700 hover:border-zinc-500 cursor-pointer">
+              ADD-ON
+            </button>
+            <button onclick="setFilter('MAP'); playMcClick();" data-filter="MAP"
+                    class="filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#222226] text-zinc-300 border border-zinc-700 hover:border-zinc-500 cursor-pointer">
+              MAP
+            </button>
+            <button onclick="setFilter('SKIN'); playMcClick();" data-filter="SKIN"
+                    class="filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#222226] text-zinc-300 border border-zinc-700 hover:border-zinc-500 cursor-pointer">
+              SKIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="cards-container" class="cards-grid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Bottom Pagination Bar (Archive & Creations Only — Next/Prev Permanently Disabled) -->
+        <div id="pagination-section" class="hidden pt-4 pb-2 flex flex-col items-center justify-center gap-2">
+          <div class="flex items-center gap-3">
+            <button disabled class="mc-btn px-4 py-2 font-pixel text-[11px]">
+              &lt;&lt;
+            </button>
+            <div class="bg-[#7C3AED] text-white font-pixel text-[11px] px-5 py-2 border-t-2 border-l-2 border-[#A78BFA] border-r-2 border-b-2 border-[#4C1D95] outline outline-[3px] outline-[#111111]">
+              PAGE 1
+            </div>
+            <button disabled class="mc-btn px-4 py-2 font-pixel text-[11px]">
+              &gt;&gt;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: CURSEFORGE-STYLE DETAIL VIEW -->
+      <div id="hub-detail-view" class="hidden space-y-5">
+        <div>
+          <button onclick="closeDetail(); playMcClick();"
+                  class="mc-btn px-4 py-2.5 font-extrabold text-xs uppercase inline-flex items-center gap-2">
+            <span>← BACK TO HUB</span>
+          </button>
+        </div>
+
+        <div id="detail-body" class="space-y-5">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+    </main>
+
+    <!-- CLEAN FOOTER (No Sound Toggle Button) -->
+    <footer class="bg-[#0D0D0D] border-t-4 border-[#111111] px-5 py-4 text-center">
+      <p class="font-pixel text-[10px] text-[#F6BE16]">FIRZA HUB &copy; 2026</p>
+      <p class="text-[11px] text-zinc-400 mt-1">Not an official Minecraft product. Not approved by or associated with Mojang.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SITE & SOCIAL MEDIA CONFIGURATION (EDIT LINKS HERE)
+       ========================================================================= */
+    const SITE_CONFIG = {
+      title: "FIRZA HUB",
+      logoFile: "logo.png",
+      archiveComingSoonImage: "coming-soon-archive.jpg",
+      creationsComingSoonImage: "coming-soon-creations.jpg"
+    };
+
+    const SOCIAL_LINKS = {
+      instagram: "https://instagram.com",
+      youtube: "https://youtube.com",
+      tiktok: "https://tiktok.com",
+      facebook: "https://facebook.com"
+    };
+
+    /* =========================================================================
+       2. ADD-ONS, MAPS & SKINS DATABASE
+       ========================================================================= */
+    const ADDONS = [
+      {
+        id: "mas-rian-unjuk-bakat",
+        title: "MAS RIAN UNJUK BAKAT",
+        subtitle: "Christmas Update • MC Bedrock 1.26.70+",
+        image: "mas-rian.jpg",
+        category: "ADD-ON",
+        isMyCreation: true,
+        creator: "FirzaOZFT",
+        mcVersion: "Bedrock 1.26.70+",
+        latestVersion: "Christmas Update (v1.1.0)",
+        typeLabel: "Original Creation (.mcaddon)",
+        videoUrl: "#", // Ganti dengan link video IG / TikTok / YouTube review kamu
+        about: "Add-on spesial Mas Rian Unjuk Bakat edisi Christmas Update untuk Minecraft Bedrock! Menghadirkan karakter ikonik Mas Rian lengkap dengan animasi khas, partikel kembang api Natal, item apel hijau spesial, serta pilihan file audio dengan lirik maupun tanpa lirik.",
+        features: [
+          "Model & animasi custom Mas Rian Unjuk Bakat edisi Christmas Update",
+          "Tersedia 2 pilihan file: With Lyric dan Without Lyric",
+          "Efek kembang api Natal dan item custom Green Apple",
+          "Mendukung Minecraft Bedrock / MCPE versi 1.26.70 ke atas"
+        ],
+        command: "/summon firza:mas_rian",
+        howToUse: "Buka Creative Inventory dan ambil Spawn Egg Mas Rian, atau jalankan command di bawah ini pada kolom chat (pastikan Activate Cheats aktif). Nyalakan Experimental Gameplay: Holiday Creator Features pada pengaturan World agar semua animasi dan item berjalan normal.",
+        credits: "100% Original Add-on dibuat oleh FirzaOZFT.",
+        directDownloads: [
+          { label: "CHRISTMAS UPDATE", url: "#" },
+          { label: "WITH LYRIC", url: "#" },
+          { label: "WITHOUT LYRIC", url: "#" }
+        ],
+        curseforgeUrl: "#", // Isi link CurseForge jika sudah tersedia
+        mcpedlUrl: ""       // Kosongkan ("") jika masih SOON
+      },
+      {
+        id: "sweet-potato-cat",
+        title: "SWEET POTATO CAT",
+        subtitle: "Reviewed Add-on • MC Bedrock 1.21+",
+        image: "sweet-potato.jpg",
+        category: "ADD-ON",
+        isMyCreation: false,
+        creator: "Original Add-on Creator (Reviewed by FirzaOZFT)",
+        mcVersion: "Bedrock 1.21+",
+        latestVersion: "v1.0",
+        typeLabel: "Reviewed Add-on (.mcaddon)",
+        videoUrl: "#",
+        about: "Add-on kucing gemoy pemakan ubi manis (Sweet Potato Cat) yang tampil di video review sosmed! Kucing ini memegang ubi manis panggang dengan animasi lucu untuk menemani petualangan survival maupun showcase map kamu.",
+        features: [
+          "Mob kucing lucu memegang ubi manis panggang",
+          "Animasi idle dan interaksi menggemaskan di dalam world",
+          "Ringan dan kompatibel untuk survival maupun creative mode"
+        ],
+        command: "/summon spc:sweet_potato_cat",
+        howToUse: "Ambil Spawn Egg Sweet Potato Cat lewat Creative Inventory atau temukan secara alami di area village. Pastikan Resource Pack dan Behavior Pack sudah aktif di World Settings.",
+        credits: "Karya asli milik kreator resminya. Tombol download di bawah langsung mengarah ke sumber asli pembuat add-on (bukan buatan FirzaOZFT).",
+        directDownloads: [
+          { label: "CREATOR SOURCE LINK", url: "#" }
+        ],
+        curseforgeUrl: "#",
+        mcpedlUrl: ""
+      },
+      {
+        id: "or-pvp-boss",
+        title: "OR PVP BOSS",
+        subtitle: "Boss Battle Add-on • MC Bedrock 1.21+",
+        image: "or-pvp-boss.jpg",
+        category: "ADD-ON",
+        isMyCreation: true,
+        creator: "FirzaOZFT",
+        mcVersion: "Bedrock 1.21+",
+        latestVersion: "v1.0",
+        typeLabel: "Original Creation (.mcaddon)",
+        videoUrl: "#",
+        about: "Add-on boss fight PVP buatan FirzaOZFT! Cukup jalankan satu perintah function di chat untuk memunculkan boss tangguh dengan kemampuan bertarung seru untuk duel solo maupun mabar bersama teman.",
+        features: [
+          "Pemanggilan cepat menggunakan command /function orpvpboss",
+          "Boss PVP dengan serangan khusus dan HP tebal",
+          "Cocok untuk mini-game PVP, latihan duel, dan konten mabar"
+        ],
+        command: "/function orpvpboss",
+        howToUse: "Aktifkan opsi Activate Cheats pada pengaturan World, masuk ke dalam map, lalu ketik command /function orpvpboss pada kolom chat untuk memanggil boss.",
+        credits: "100% Original Add-on dibuat oleh FirzaOZFT.",
+        directDownloads: [
+          { label: "DOWNLOAD .MCADDON", url: "#" }
+        ],
+        curseforgeUrl: "#",
+        mcpedlUrl: ""
+      }
+    ];
+
+    /* =========================================================================
+       3. MINECRAFT UI CLICK AUDIO ENGINE (DEFAULT AUTO ON, NO TOGGLE BUTTON)
+       ========================================================================= */
+    let fallbackAudioCtx = null;
+
+    function playFallbackSynthClick() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!fallbackAudioCtx) fallbackAudioCtx = new AudioCtx();
+        if (fallbackAudioCtx.state === "suspended") fallbackAudioCtx.resume();
+
+        const now = fallbackAudioCtx.currentTime;
+        const osc = fallbackAudioCtx.createOscillator();
+        const gain = fallbackAudioCtx.createGain();
+
+        osc.type = "square";
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.032);
+
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+        osc.connect(gain);
+        gain.connect(fallbackAudioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.034);
+      } catch (err) {
+        // Silent fail if browser blocks audio before first gesture
+      }
+    }
+
+    function playMcClick() {
+      const audioEl = document.getElementById("mc-click-audio");
+      if (audioEl && audioEl.readyState >= 2) {
+        try {
+          audioEl.currentTime = 0;
+          const playPromise = audioEl.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => playFallbackSynthClick());
+          }
+          return;
+        } catch (e) {
+          playFallbackSynthClick();
+          return;
+        }
+      }
+      playFallbackSynthClick();
+    }
+
+    /* =========================================================================
+       4. NAVIGATION, FILTERING & CARD GRID RENDERER
+       ========================================================================= */
+    let currentTab = "home";
+    let currentFilter = "ALL";
+
+    const TAB_BANNERS = {
+      home: "Find all the add-ons, maps, skins, and credits featured in my videos.",
+      archive: "All add-ons & maps shown in my videos, complete with download links and creator credits.",
+      creations: "Original Bedrock add-ons, skins and maps made by me."
+    };
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.getElementById("hub-detail-view").classList.add("hidden");
+      document.getElementById("hub-list-view").classList.remove("hidden");
+
+      // Update Banner Text
+      document.getElementById("hub-banner-text").textContent = TAB_BANNERS[tabName];
+
+      // Show Pagination on Review Archive & My Creations only
+      const pagSection = document.getElementById("pagination-section");
+      if (tabName === "archive" || tabName === "creations") {
+        pagSection.classList.remove("hidden");
+      } else {
+        pagSection.classList.add("hidden");
+      }
+
+      // Highlight Active Tab
+      ["archive", "home", "creations"].forEach(key => {
+        const btn = document.getElementById(`tab-${key}`);
+        if (key === tabName) {
+          btn.className = "py-3 px-1.5 text-center font-silk font-bold text-[11px] sm:text-xs tracking-wider uppercase text-[#F6BE16] bg-[#2A2108] border-b-4 border-[#F6BE16] transition cursor-pointer";
+        } else {
+          btn.className = "py-3 px-1.5 text-center font-silk font-bold text-[11px] sm:text-xs tracking-wider uppercase text-zinc-300 border-b-4 border-transparent hover:text-white transition cursor-pointer";
+        }
+      });
+
+      renderGrid();
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = "filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#F6BE16] text-[#111111] cursor-pointer";
+        } else {
+          btn.className = "filter-btn px-3.5 py-1.5 rounded-md font-extrabold text-[11px] bg-[#222226] text-zinc-300 border border-zinc-700 hover:border-zinc-500 cursor-pointer";
+        }
+      });
+      renderGrid();
+    }
+
+    function buildPlaceholderHtml(filename) {
+      return `
+        <div class="w-full h-full upload-fallback flex flex-col items-center justify-center p-3 text-center">
+          <div class="border-2 border-[#F6BE16] rounded-lg px-3 py-2 bg-black/80">
+            <p class="font-pixel text-[9px] sm:text-[10px] text-[#F6BE16] break-all">UPLOAD: ${filename}</p>
+            <p class="text-[11px] text-zinc-300 mt-1">Rasio 16:9 di repo GitHub</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid() {
+      const searchText = document.getElementById("search-box").value.trim().toLowerCase();
+      const container = document.getElementById("cards-container");
+
+      // Filter real items
+      let items = ADDONS.filter(item => {
+        if (currentTab === "creations" && !item.isMyCreation) return false;
+        if (currentFilter !== "ALL" && item.category !== currentFilter) return false;
+        if (searchText && !item.title.toLowerCase().includes(searchText) && !item.category.toLowerCase().includes(searchText)) {
+          return false;
+        }
+        return true;
+      });
+
+      // Home tab shows 3 featured items
+      if (currentTab === "home") {
+        items = items.slice(0, 3);
+      }
+
+      // Append separate Coming Soon cards for Archive (3 cards) and My Creations (4 cards)
+      let displayList = items.map(item => ({ ...item, isComingSoon: false }));
+
+      if (currentTab === "archive" && currentFilter === "ALL" && !searchText) {
+        for (let i = 0; i < 3; i++) {
+          displayList.push({
+            id: `archive-soon-${i}`,
+            title: "COMING SOON",
+            image: SITE_CONFIG.archiveComingSoonImage,
+            isComingSoon: true
+          });
+        }
+      } else if (currentTab === "creations" && currentFilter === "ALL" && !searchText) {
+        for (let i = 0; i < 4; i++) {
+          displayList.push({
+            id: `creations-soon-${i}`,
+            title: "COMING SOON",
+            image: SITE_CONFIG.creationsComingSoonImage,
+            isComingSoon: true
+          });
+        }
+      }
+
+      if (displayList.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-[#111111] rounded-xl border-2 border-[#0D0D0D] p-8 text-center">
+            <p class="font-pixel text-xs text-[#F6BE16]">TIDAK DITEMUKAN</p>
+            <p class="text-xs text-zinc-400 mt-2">Coba kata kunci pencarian atau kategori lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = displayList.map(card => {
+        const badgeHtml = card.isComingSoon
+          ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-zinc-900/95 border border-zinc-600 font-extrabold text-[10px] text-zinc-300 tracking-wide">COMING SOON</span>`
+          : card.isMyCreation
+            ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0E2918]/95 border border-emerald-500 font-extrabold text-[10px] text-emerald-300 tracking-wide">★ MY CREATION</span>`
+            : `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0F233C]/95 border border-sky-400 font-extrabold text-[10px] text-sky-300 tracking-wide">REVIEWED</span>`;
+
+        const actionBtnHtml = card.isComingSoon
+          ? `<button disabled class="mc-btn w-full py-3.5 px-3 font-extrabold text-sm uppercase tracking-wider">
+               COMING SOON
+             </button>`
+          : `<button onclick="openDetail('${card.id}'); playMcClick();"
+                     class="mc-btn w-full py-2.5 px-3 flex flex-col items-center justify-center leading-tight">
+               <span class="font-extrabold text-[11px] uppercase tracking-wider text-zinc-800">DOWNLOAD</span>
+               <span class="font-black text-xs sm:text-sm uppercase underline decoration-2 underline-offset-2 text-[#111111] mt-0.5">${card.title}</span>
+             </button>`;
+
+        return `
+          <article class="flex flex-col gap-3">
+            <div class="thumb-box relative w-full aspect-video overflow-hidden">
+              <img
+                src="${card.image}"
+                alt="${card.title}"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.outerHTML=\`${buildPlaceholderHtml(card.image).replace(/"/g, '&quot;')}\`;"
+              />
+              ${badgeHtml}
+            </div>
+            ${actionBtnHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       5. CURSEFORGE-STYLE ADD-ON DETAIL VIEW
+       ========================================================================= */
+    function openDetail(addonId) {
+      const item = ADDONS.find(a => a.id === addonId);
+      if (!item) return;
+
+      document.getElementById("hub-list-view").classList.add("hidden");
+      document.getElementById("hub-detail-view").classList.remove("hidden");
+
+      const detailBody = document.getElementById("detail-body");
+      detailBody.innerHTML = `
+        <!-- HEADER SPLIT: 2 COLUMNS ON DESKTOP, STACKED ON MOBILE -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <!-- Left: Thumbnail + Watch Video Button -->
+          <div class="md:col-span-7 flex flex-col gap-3">
+            <div class="thumb-box relative w-full aspect-video overflow-hidden">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.outerHTML=\`${buildPlaceholderHtml(item.image).replace(/"/g, '&quot;')}\`;"
+              />
+            </div>
+            <a href="${item.videoUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn w-full py-3 px-4 font-extrabold text-sm uppercase tracking-wider text-center block">
+              ▶ WATCH VIDEO
+            </a>
+          </div>
+
+          <!-- Right: Metadata Info Box -->
+          <div class="md:col-span-5 bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${item.isMyCreation ? 'bg-emerald-950 text-emerald-300 border border-emerald-500' : 'bg-sky-950 text-sky-300 border border-sky-400'}">
+                ${item.isMyCreation ? '★ MY CREATION' : 'REVIEWED ASSET'}
+              </span>
+              <h1 class="font-pixel text-sm sm:text-base text-[#F6BE16] mt-2.5 leading-relaxed">
+                ${item.title}
+              </h1>
+              <p class="text-xs text-zinc-400 mt-1">${item.subtitle}</p>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-3 space-y-2 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-zinc-400">Creator:</span>
+                <span class="font-bold text-white text-right">${item.creator}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-zinc-400">Category:</span>
+                <span class="font-bold text-[#F6BE16]">${item.category}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-zinc-400">MC Version:</span>
+                <span class="font-bold text-white">${item.mcVersion}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-zinc-400">Latest Version:</span>
+                <span class="font-bold text-white text-right">${item.latestVersion}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-zinc-400">Type:</span>
+                <span class="font-semibold text-zinc-200 text-right">${item.typeLabel}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH DESCRIPTION & HOW TO USE BOX (#141414 with 2px solid #FFFFFF border) -->
+        <div class="bg-[#141414] rounded-xl p-5 sm:p-6 space-y-5 shadow-lg" style="border: 2px solid #FFFFFF;">
+          <div class="space-y-2">
+            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">ABOUT ADD-ON</h2>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${item.about}</p>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">FEATURES</h2>
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200">
+              ${item.features.map(f => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">HOW TO USE / CARA PAKAI</h2>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${item.howToUse}</p>
+            ${item.command ? `
+              <div class="flex items-center justify-between gap-2 bg-[#1D1D21] border border-zinc-700 rounded-lg px-3.5 py-2.5">
+                <code class="font-silk text-xs sm:text-sm text-[#F6BE16] select-all break-all">${item.command}</code>
+                <button onclick="copyCommand('${item.command}'); playMcClick();"
+                        class="mc-btn px-3 py-1.5 font-extrabold text-[11px] uppercase shrink-0">
+                  COPY COMMAND
+                </button>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="space-y-1.5 bg-[#1B1B1F] border border-zinc-800 rounded-lg p-3.5">
+            <h3 class="font-pixel text-[10px] text-[#F6BE16]">CREDITS</h3>
+            <p class="text-xs text-zinc-300 leading-relaxed">${item.credits}</p>
+          </div>
+        </div>
+
+        <!-- DOWNLOAD SECTION (2 COLUMNS ON DESKTOP, STACKED ON MOBILE) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Left: Direct Download -->
+          <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">
+            <h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">
+              DIRECT DOWNLOAD
+            </h2>
+            <div class="space-y-3 pt-1">
+              ${item.directDownloads.map(dl => `
+                <a href="${dl.url}" target="_blank" rel="noopener" onclick="playMcClick();"
+                   class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
+                  ${dl.label}
+                </a>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Right: Official Platforms -->
+          <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">
+            <h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">
+              OFFICIAL PLATFORMS
+            </h2>
+            <div class="space-y-3 pt-1">
+              ${item.curseforgeUrl
+                ? `<a href="${item.curseforgeUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
+                      class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
+                     CURSEFORGE
+                   </a>`
+                : `<button disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">
+                     CURSEFORGE (SOON)
+                   </button>`
+              }
+              ${item.mcpedlUrl
+                ? `<a href="${item.mcpedlUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
+                      class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
+                     MCPEDL
+                   </a>`
+                : `<button disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">
+                     MCPEDL (SOON)
+                   </button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH QUICK INSTALL GUIDE -->
+        <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-2.5 shadow-lg">
+          <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">
+            QUICK INSTALL GUIDE (.MCADDON)
+          </h2>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+            <li>Download file <strong class="text-white">.mcaddon</strong> dari tombol Direct Download atau Official Platforms di atas.</li>
+            <li>Buka file tersebut melalui aplikasi <strong class="text-white">Files / ZArchiver</strong> (Android) atau klik dua kali (Windows) agar otomatis diimpor ke Minecraft Bedrock.</li>
+            <li>Buka pengaturan World, lalu aktifkan <strong class="text-white">Resource Pack</strong>, <strong class="text-white">Behavior Pack</strong>, serta <strong class="text-white">Experimental Gameplay</strong> yang diperlukan sebelum mulai bermain.</li>
+          </ol>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeDetail() {
+      document.getElementById("hub-detail-view").classList.add("hidden");
+      document.getElementById("hub-list-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyCommand(cmdText) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = cmdText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        const toast = document.createElement("div");
+        toast.className = "fixed bottom-5 right-5 z-50 bg-[#0F0F0F] text-[#F6BE16] border-2 border-[#FFFFFF] font-pixel text-[10px] px-4 py-3 rounded-lg shadow-2xl";
+        toast.textContent = "COMMAND COPIED!";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. INITIALIZE ON WINDOW LOAD
+       ========================================================================= */
+    window.onload = function () {
+      document.getElementById("link-instagram").href = SOCIAL_LINKS.instagram;
+      document.getElementById("link-youtube").href = SOCIAL_LINKS.youtube;
+      document.getElementById("link-tiktok").href = SOCIAL_LINKS.tiktok;
+      document.getElementById("link-facebook").href = SOCIAL_LINKS.facebook;
+      switchTab("home");
+    };
+  </script>
+</body>
+</html>
