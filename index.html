@@ -99,7 +99,7 @@
       border-bottom: 3px solid #9E7400 !important;
     }
 
-    /* Crisp White Inner + Dark Outer 16:9 Thumbnail Frame */
+    /* Crisp White Inner + Dark Outer Thumbnail Frame */
     .thumb-box {
       border: 3px solid #FFFFFF;
       outline: 3px solid #111111;
@@ -109,15 +109,15 @@
 
     /* Flush Rectangular Migration Bar Attached Directly Below Nav Tabs (0px gap) */
     .migration-bar-flush {
-      background-color: #2E7D32;
-      border-bottom: 2px solid #1B4D1E;
+      background-color: #1E6B1E;
+      border-bottom: 2px solid #134713;
       border-radius: 0;
       color: #FFFFFF;
-      margin-top: 0;
+      margin: 0;
       width: 100%;
     }
 
-    /* Neat Upload Placeholder Fallback */
+    /* Clean Upload Fallback Pattern */
     .upload-fallback {
       background: repeating-linear-gradient(
         -45deg,
@@ -126,6 +126,18 @@
         #1F1F24 12px,
         #1F1F24 24px
       );
+    }
+
+    /* Inline Technical Code Badge */
+    code.tech-code {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #1E1E24;
+      border: 1px solid #3F3F46;
+      color: #F6BE16;
+      font-size: 0.85em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
     }
 
     /* Responsive 3-Col Desktop / 1-Col Mobile Grid */
@@ -150,7 +162,7 @@
 
     <!-- HEADER (#0D0D0D) WITH CRISP 2PX WHITE HORIZONTAL DIVIDER -->
     <header class="bg-[#0D0D0D] px-4 sm:px-7 py-3.5 flex items-start justify-between gap-3 border-b-2 border-[#FFFFFF] relative z-30">
-      <!-- Left Column: Main Logo + Subtitle + Language Selector Pill Directly Below -->
+      <!-- Left Column: Main Logo + Language Selector Directly Below -->
       <div class="flex flex-col items-start gap-2 min-w-0">
         <a href="#home" onclick="playMcClick(); switchTab('home');" class="flex items-center min-w-0">
           <img
@@ -169,7 +181,7 @@
           </div>
         </a>
 
-        <!-- Compact Language Selector Button & Dropdown -->
+        <!-- Compact Language Selector Pill & 9-Language Dropdown -->
         <div class="relative" id="lang-dropdown-wrapper">
           <button
             id="lang-selector-btn"
@@ -179,11 +191,10 @@
             style="background: #FFFFFF; color: #111111; border-radius: 6px; padding: 5px 10px; font-weight: 700; font-size: 12px;"
             class="inline-flex items-center gap-1.5 shadow-md hover:bg-zinc-100 active:scale-95 transition cursor-pointer border border-zinc-300"
           >
-            <span id="current-lang-display">🇬🇧 English</span>
+            <span id="current-lang-display">🌐 Select language</span>
             <span class="text-[10px] leading-none">▾</span>
           </button>
 
-          <!-- 9-Language Dropdown Menu -->
           <div
             id="lang-dropdown-menu"
             class="hidden absolute left-0 mt-1.5 w-52 bg-[#141414] border-2 border-[#FFFFFF] rounded-lg shadow-2xl py-1 z-50 overflow-hidden"
@@ -192,7 +203,7 @@
               Select language
             </div>
             <div id="lang-options-list" class="max-h-72 overflow-y-auto divide-y divide-zinc-800/70">
-              <!-- Populated dynamically via JS -->
+              <!-- Populated via JS -->
             </div>
           </div>
         </div>
@@ -240,7 +251,7 @@
       </button>
     </nav>
 
-    <!-- FLUSH RECTANGULAR WEBSITE MIGRATION NOTICE BAR (EPHEMERAL IN-MEMORY ONLY — ALWAYS REAPPEARS ON REFRESH) -->
+    <!-- FLUSH RECTANGULAR WEBSITE MIGRATION NOTICE BAR (IN-MEMORY ONLY — ALWAYS REAPPEARS ON REFRESH) -->
     <section id="migration-banner" class="migration-bar-flush relative z-20">
       <!-- Collapsed Single-Line State -->
       <div id="migration-collapsed" class="flex items-center justify-between gap-1.5 pl-2.5 pr-1.5 py-1 min-h-[30px]">
@@ -257,11 +268,11 @@
             class="underline font-extrabold text-[#FFE97D] hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
             id="mig-read-more-btn"
           >
-            ...baca selengkapnya
+            ...read more
           </button>
         </div>
 
-        <!-- Custom Cat Hanging on Red 'X' Close Button (Plays kucing_mati.mp3 & Hides in Memory Until Next Reload) -->
+        <!-- Custom Cat Hanging on Red 'X' Close Button (Plays kucing_mati.mp3 & Hides in Memory Until Refresh) -->
         <button
           type="button"
           onclick="dismissMigrationWithCatSound();"
@@ -291,7 +302,7 @@
       </div>
 
       <!-- Expanded Migration Details State -->
-      <div id="migration-expanded" class="hidden px-3 py-2.5 space-y-2 border-t border-[#1B4D1E]">
+      <div id="migration-expanded" class="hidden px-3 py-2.5 space-y-2 border-t border-[#134713]">
         <div class="flex items-start justify-between gap-2">
           <h3 id="mig-expanded-title" class="font-pixel text-[10px] sm:text-xs text-[#FFE97D] leading-relaxed pt-0.5">
             FIRZA HUB WEBSITE MIGRATION NOTICE
@@ -324,7 +335,7 @@
           </button>
         </div>
         <div id="mig-expanded-body" class="text-xs sm:text-sm text-white/95 leading-relaxed space-y-2">
-          <!-- Populated dynamically according to active language -->
+          <!-- Populated dynamically per active language -->
         </div>
         <div class="flex justify-end pt-0.5">
           <button
@@ -333,7 +344,7 @@
             class="underline font-extrabold text-xs text-[#FFE97D] hover:text-white cursor-pointer"
             id="mig-read-less-btn"
           >
-            ...baca lebih sedikit
+            ...show less
           </button>
         </div>
       </div>
@@ -426,23 +437,23 @@
   </div>
 
   <!-- =========================================================================
-       SEPARATE MODAL 1: DESCRIPTION SINGLE-IMAGE ZOOM LIGHTBOX (#descZoomModal)
+       SEPARATE MODAL 1: DESCRIPTION SINGLE-IMAGE LIGHTBOX (#descLightbox)
        ========================================================================= -->
-  <div id="descZoomModal" onclick="if(event.target===this){playMcClick(); closeDescZoom();}" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
+  <div id="descLightbox" onclick="if(event.target===this){playMcClick(); closeDescLightbox();}" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
     <div class="w-full max-w-4xl flex items-center justify-end mb-3">
-      <button type="button" onclick="playMcClick(); closeDescZoom();" class="mc-btn px-3.5 py-2 font-extrabold text-xs uppercase">
+      <button type="button" onclick="playMcClick(); closeDescLightbox();" class="mc-btn px-3.5 py-2 font-extrabold text-xs uppercase">
         ✕ <span class="close-btn-text">CLOSE</span>
       </button>
     </div>
     <div class="w-full max-w-4xl thumb-box overflow-hidden flex items-center justify-center bg-black max-h-[82vh]">
-      <img id="desc-zoom-img" src="" alt="" class="w-full h-full max-h-[80vh] object-contain" />
+      <img id="desc-lightbox-img" src="" alt="" class="w-full h-full max-h-[80vh] object-contain" />
     </div>
   </div>
 
   <!-- =========================================================================
-       SEPARATE MODAL 2: GALLERY MULTI-IMAGE LIGHTBOX (#galleryZoomModal)
+       SEPARATE MODAL 2: GALLERY MULTI-IMAGE LIGHTBOX (#galleryLightbox)
        ========================================================================= -->
-  <div id="galleryZoomModal" onclick="if(event.target===this){playMcClick(); closeGalleryLightbox();}" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
+  <div id="galleryLightbox" onclick="if(event.target===this){playMcClick(); closeGalleryLightbox();}" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
     <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-3">
       <span id="gallery-lightbox-counter" class="font-pixel text-[11px] sm:text-xs text-[#F6BE16]">1 / 11</span>
       <button type="button" onclick="playMcClick(); closeGalleryLightbox();" class="mc-btn px-3.5 py-2 font-extrabold text-xs uppercase">
@@ -483,18 +494,27 @@
     };
 
     const SUPPORTED_LANGUAGES = [
-      { code: "en", flag: "🇬🇧", name: "English" },
+      { code: "en", flag: "🇺🇸", name: "English" },
       { code: "id", flag: "🇮🇩", name: "Bahasa Indonesia" },
       { code: "ms", flag: "🇲🇾", name: "Bahasa Melayu" },
-      { code: "pt", flag: "🇧🇷", name: "Português" },
       { code: "es", flag: "🇪🇸", name: "Español" },
+      { code: "pt", flag: "🇵🇹", name: "Português" },
       { code: "tl", flag: "🇵🇭", name: "Filipino" },
-      { code: "ru", flag: "🇷🇺", name: "Русский" },
-      { code: "ja", flag: "🇯🇵", name: "日本語" },
-      { code: "ko", flag: "🇰🇷", name: "한국어" }
+      { code: "vi", flag: "🇻🇳", name: "Tiếng Việt" },
+      { code: "th", flag: "🇹🇭", name: "ภาษาไทย" },
+      { code: "ja", flag: "🇯🇵", name: "日本語" }
     ];
 
-    const I18N = {
+    // Helper for inline non-translated code pills
+    function c(str) {
+      return `<code class="tech-code">${str}</code>`;
+    }
+
+    function cmdCopy(str) {
+      return `<code onclick="playMcClick(); copyCommand('${str}');" title="Click to copy" class="font-code bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] text-xs px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition">${str}</code>`;
+    }
+
+    const UI_TEXT = {
       en: {
         selectLanguage: "Select language",
         navArchive: "REVIEW ARCHIVE",
@@ -515,29 +535,36 @@
         btnComingSoon: "COMING SOON",
         btnBackToHub: "← BACK TO HUB",
         secProjectInfo: "PROJECT INFO",
+        lblCreator: "Creator:",
+        lblCategory: "Category:",
+        lblMcVersion: "MC Version:",
+        lblLatestRelease: "Latest Release:",
+        lblFormat: "Format:",
         secDirectDownload: "DIRECT DOWNLOAD",
         secOfficialPlatform: "OFFICIAL PLATFORM",
-        secAboutAddon: "ABOUT ADD-ON",
+        secAboutAddon: "ABOUT THIS ADD-ON",
         secRequiredExp: "REQUIRED EXPERIMENTAL SETTING",
-        secChooseVersion: "CHOOSE YOUR VERSION",
+        secChooseVersion: "CHOOSE YOUR VERSION (FILES TAB)",
         secKeyFeatures: "KEY FEATURES",
         secHowToInstall: "HOW TO INSTALL",
         secHowToUse: "HOW TO USE",
         secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
         secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
         secChangelog: "CHANGELOG",
-        secCredits: "CREDITS & GUIDELINES",
+        secCredits: "CREDITS & CREATOR GUIDELINES",
         secGallery: "GALLERY",
-        sortNewest: "Terbaru",
-        sortOldest: "Terlama",
+        sortNewest: "Newest",
+        sortOldest: "Oldest",
         screenshotsLabel: "SCREENSHOTS",
         copiedToast: "COMMAND COPIED!",
         closeBtn: "CLOSE",
         prevBtn: "PREV",
         nextBtn: "NEXT",
+        notFoundTitle: "NOT FOUND",
+        notFoundDesc: "Try another keyword or category filter.",
         migShort: "Notice: This website has migrated from Canva to our permanent GitHub Pages domain",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
+        migMore: "...read more",
+        migLess: "...show less",
         migTitle: "FIRZA HUB WEBSITE MIGRATION NOTICE",
         migBodyHtml: "<p>Welcome! <strong>FIRZA HUB</strong> has officially migrated from our previous Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) to our permanent home at <strong><code>https://firzaozft.github.io</code></strong>.</p><p><strong>Why We Migrated:</strong></p><ul class=\"list-disc list-inside space-y-1\"><li><strong>Permanent &amp; Reliable Hosting:</strong> Eliminates account expiration risks so every add-on link stays online permanently.</li><li><strong>Faster Mobile Experience:</strong> Lightweight responsive layout with CurseForge-style project pages and direct downloads.</li><li><strong>Enhanced Features:</strong> Built-in Minecraft UI click audio, sortable screenshot galleries, and multi-language support.</li></ul>"
       },
@@ -560,20 +587,25 @@
         btnDownload: "DOWNLOAD",
         btnComingSoon: "COMING SOON",
         btnBackToHub: "← KEMBALI KE HUB",
-        secProjectInfo: "PROJECT INFO",
-        secDirectDownload: "DIRECT DOWNLOAD",
-        secOfficialPlatform: "OFFICIAL PLATFORM",
-        secAboutAddon: "ABOUT ADD-ON",
-        secRequiredExp: "REQUIRED EXPERIMENTAL SETTING",
-        secChooseVersion: "CHOOSE YOUR VERSION",
-        secKeyFeatures: "KEY FEATURES",
-        secHowToInstall: "HOW TO INSTALL",
-        secHowToUse: "HOW TO USE",
-        secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
-        secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
-        secChangelog: "CHANGELOG",
-        secCredits: "CREDITS & GUIDELINES",
-        secGallery: "GALLERY",
+        secProjectInfo: "INFO PROYEK",
+        lblCreator: "Kreator:",
+        lblCategory: "Kategori:",
+        lblMcVersion: "Versi MC:",
+        lblLatestRelease: "Rilis Terbaru:",
+        lblFormat: "Format:",
+        secDirectDownload: "DOWNLOAD LANGSUNG",
+        secOfficialPlatform: "PLATFORM RESMI",
+        secAboutAddon: "TENTANG ADD-ON INI",
+        secRequiredExp: "PENGATURAN EKSPERIMENTAL WAJIB",
+        secChooseVersion: "PILIH VERSI KAMU",
+        secKeyFeatures: "FITUR UTAMA",
+        secHowToInstall: "CARA PEMASANGAN",
+        secHowToUse: "CARA PENGGUNAAN",
+        secStructureSettings: "PENGATURAN STRUKTUR BAWAAN",
+        secRules: "ATURAN KUSTOMISASI & PEMBUATAN KONTEN",
+        secChangelog: "CHANGELOG (RIWAYAT PEMBARUAN)",
+        secCredits: "KREDIT & PANDUAN KREATOR",
+        secGallery: "GALERI",
         sortNewest: "Terbaru",
         sortOldest: "Terlama",
         screenshotsLabel: "SCREENSHOT",
@@ -581,6 +613,8 @@
         closeBtn: "TUTUP",
         prevBtn: "SEBELUMNYA",
         nextBtn: "BERIKUTNYA",
+        notFoundTitle: "TIDAK DITEMUKAN",
+        notFoundDesc: "Coba kata kunci atau filter kategori lain.",
         migShort: "Informasi: Website ini resmi pindah dari Canva ke GitHub Pages permanen",
         migMore: "...baca selengkapnya",
         migLess: "...baca lebih sedikit",
@@ -603,81 +637,42 @@
         badgeCreation: "★ MY CREATION",
         badgeReviewed: "🎬 REVIEWED",
         badgeSoon: "COMING SOON",
-        btnDownload: "DOWNLOAD",
+        btnDownload: "MUAT TURUN",
         btnComingSoon: "COMING SOON",
         btnBackToHub: "← KEMBALI KE HUB",
-        secProjectInfo: "PROJECT INFO",
-        secDirectDownload: "DIRECT DOWNLOAD",
-        secOfficialPlatform: "OFFICIAL PLATFORM",
-        secAboutAddon: "ABOUT ADD-ON",
-        secRequiredExp: "REQUIRED EXPERIMENTAL SETTING",
-        secChooseVersion: "CHOOSE YOUR VERSION",
-        secKeyFeatures: "KEY FEATURES",
-        secHowToInstall: "HOW TO INSTALL",
-        secHowToUse: "HOW TO USE",
-        secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
-        secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
-        secChangelog: "CHANGELOG",
-        secCredits: "CREDITS & GUIDELINES",
-        secGallery: "GALLERY",
-        sortNewest: "Terbaru",
+        secProjectInfo: "MAKLUMAT PROJEK",
+        lblCreator: "Pencipta:",
+        lblCategory: "Kategori:",
+        lblMcVersion: "Versi MC:",
+        lblLatestRelease: "Keluaran Terkini:",
+        lblFormat: "Format:",
+        secDirectDownload: "MUAT TURUN TERUS",
+        secOfficialPlatform: "PLATFORM RASMI",
+        secAboutAddon: "MENGENAI ADD-ON INI",
+        secRequiredExp: "TETAPAN EKSPERIMENTAL WAJIB",
+        secChooseVersion: "PILIH VERSI ANDA",
+        secKeyFeatures: "CIRI-CIRI UTAMA",
+        secHowToInstall: "CARA PEMASANGAN",
+        secHowToUse: "CARA PENGGUNAAN",
+        secStructureSettings: "TETAPAN STRUKTUR TERBINA DALAM",
+        secRules: "PERATURAN PENGUBAHSUAIAN & KANDUNGAN",
+        secChangelog: "LOG PERUBAHAN (CHANGELOG)",
+        secCredits: "KREDIT & GARIS PANDUAN",
+        secGallery: "GALERI",
+        sortNewest: "Terbaharu",
         sortOldest: "Terlama",
         screenshotsLabel: "TANGKAP LAYAR",
         copiedToast: "PERINTAH DISALIN!",
         closeBtn: "TUTUP",
         prevBtn: "SEBELUM",
         nextBtn: "SETERUSNYA",
+        notFoundTitle: "TIDAK DIJUMPAI",
+        notFoundDesc: "Cuba kata kunci atau penapis kategori lain.",
         migShort: "Makluman: Laman web ini telah berpindah dari Canva ke GitHub Pages rasmi",
         migMore: "...baca selengkapnya",
         migLess: "...baca lebih sedikit",
         migTitle: "MAKLUMAN PERPINDAHAN LAMAN WEB FIRZA HUB",
         migBodyHtml: "<p><strong>FIRZA HUB</strong> kini telah berpindah sepenuhnya dari laman Canva lama (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ke domain rasmi kekal <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Perpindahan ini memastikan semua pautan muat turun add-on kekal aktif selama-lamanya, lebih pantas dibuka di telefon pintar, dan dilengkapi galeri tangkap layar serta kesan bunyi UI Minecraft.</p>"
-      },
-      pt: {
-        selectLanguage: "Selecionar idioma",
-        navArchive: "ARQUIVO",
-        navHome: "INÍCIO",
-        navCreations: "MINHAS CRIAÇÕES",
-        bannerHome: "Encontre todos os add-ons, mapas, skins e créditos apresentados nos meus vídeos.",
-        bannerArchive: "Todos os add-ons e mapas mostrados nos meus vídeos, com links de download e créditos.",
-        bannerCreations: "Add-ons, skins e mapas originais de Minecraft Bedrock feitos por mim.",
-        searchPlaceholder: "Pesquisar add-on, mapa ou skin...",
-        filterAll: "TODOS",
-        filterAddon: "ADD-ON",
-        filterMap: "MAPA",
-        filterSkin: "SKIN",
-        badgeCreation: "★ MINHA CRIAÇÃO",
-        badgeReviewed: "🎬 ANALISADO",
-        badgeSoon: "EM BREVE",
-        btnDownload: "BAIXAR",
-        btnComingSoon: "EM BREVE",
-        btnBackToHub: "← VOLTAR AO HUB",
-        secProjectInfo: "INFO DO PROJETO",
-        secDirectDownload: "DOWNLOAD DIRETO",
-        secOfficialPlatform: "PLATAFORMA OFICIAL",
-        secAboutAddon: "SOBRE O ADD-ON",
-        secRequiredExp: "CONFIGURAÇÃO EXPERIMENTAL",
-        secChooseVersion: "ESCOLHA SUA VERSÃO",
-        secKeyFeatures: "PRINCIPAIS RECURSOS",
-        secHowToInstall: "COMO INSTALAR",
-        secHowToUse: "COMO USAR",
-        secStructureSettings: "CONFIGURAÇÕES DA ESTRUTURA",
-        secRules: "REGRAS DE PERSONALIZAÇÃO",
-        secChangelog: "CHANGELOG",
-        secCredits: "CRÉDITOS E DIRETRIZES",
-        secGallery: "GALERIA",
-        sortNewest: "Mais recente",
-        sortOldest: "Mais antigo",
-        screenshotsLabel: "CAPTURAS",
-        copiedToast: "COMANDO COPIADO!",
-        closeBtn: "FECHAR",
-        prevBtn: "ANTERIOR",
-        nextBtn: "PRÓXIMO",
-        migShort: "Aviso: Este site migrou do Canva para nosso domínio permanente no GitHub Pages",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
-        migTitle: "AVISO DE MIGRAÇÃO DO FIRZA HUB",
-        migBodyHtml: "<p>O <strong>FIRZA HUB</strong> migrou oficialmente do antigo site Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) para o domínio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Agora todos os links de add-ons permanecem ativos permanentemente, com carregamento muito mais rápido no celular e galeria completa.</p>"
       },
       es: {
         selectLanguage: "Seleccionar idioma",
@@ -699,16 +694,21 @@
         btnComingSoon: "PRÓXIMAMENTE",
         btnBackToHub: "← VOLVER AL HUB",
         secProjectInfo: "INFO DEL PROYECTO",
+        lblCreator: "Creador:",
+        lblCategory: "Categoría:",
+        lblMcVersion: "Versión MC:",
+        lblLatestRelease: "Última Versión:",
+        lblFormat: "Formato:",
         secDirectDownload: "DESCARGA DIRECTA",
         secOfficialPlatform: "PLATAFORMA OFICIAL",
-        secAboutAddon: "SOBRE EL ADD-ON",
+        secAboutAddon: "SOBRE ESTE ADD-ON",
         secRequiredExp: "AJUSTE EXPERIMENTAL REQUERIDO",
         secChooseVersion: "ELIGE TU VERSIÓN",
         secKeyFeatures: "CARACTERÍSTICAS CLAVE",
         secHowToInstall: "CÓMO INSTALAR",
         secHowToUse: "CÓMO USAR",
-        secStructureSettings: "AJUSTES DE ESTRUCTURA",
-        secRules: "REGLAS DE USO Y CREACIÓN",
+        secStructureSettings: "AJUSTES DE ESTRUCTURA INTEGRADOS",
+        secRules: "REGLAS DE PERSONALIZACIÓN Y CREACIÓN",
         secChangelog: "REGISTRO DE CAMBIOS",
         secCredits: "CRÉDITOS Y GUÍAS",
         secGallery: "GALERÍA",
@@ -719,11 +719,66 @@
         closeBtn: "CERRAR",
         prevBtn: "ANTERIOR",
         nextBtn: "SIGUIENTE",
+        notFoundTitle: "NO ENCONTRADO",
+        notFoundDesc: "Prueba con otra palabra clave o filtro.",
         migShort: "Aviso: Este sitio web ha migrado de Canva a nuestro dominio permanente en GitHub Pages",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
+        migMore: "...leer más",
+        migLess: "...mostrar menos",
         migTitle: "AVISO DE MIGRACIÓN DE FIRZA HUB",
         migBodyHtml: "<p><strong>FIRZA HUB</strong> ha migrado oficialmente desde el antiguo sitio de Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) a nuestro dominio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Este cambio garantiza alojamiento permanente sin riesgo de expiración, carga más rápida en móviles, galerías ordenables y sonido de clic estilo Minecraft.</p>"
+      },
+      pt: {
+        selectLanguage: "Selecionar idioma",
+        navArchive: "ARQUIVO",
+        navHome: "INÍCIO",
+        navCreations: "MINHAS CRIAÇÕES",
+        bannerHome: "Encontre todos os add-ons, mapas, skins e créditos apresentados nos meus vídeos.",
+        bannerArchive: "Todos os add-ons e mapas mostrados nos meus vídeos, com links de download e créditos.",
+        bannerCreations: "Add-ons, skins e mapas originais de Minecraft Bedrock feitos por mim.",
+        searchPlaceholder: "Pesquisar add-on, mapa ou skin...",
+        filterAll: "TODOS",
+        filterAddon: "ADD-ON",
+        filterMap: "MAPA",
+        filterSkin: "SKIN",
+        badgeCreation: "★ MINHA CRIAÇÃO",
+        badgeReviewed: "🎬 ANALISADO",
+        badgeSoon: "EM BREVE",
+        btnDownload: "BAIXAR",
+        btnComingSoon: "EM BREVE",
+        btnBackToHub: "← VOLTAR AO HUB",
+        secProjectInfo: "INFO DO PROJETO",
+        lblCreator: "Criador:",
+        lblCategory: "Categoria:",
+        lblMcVersion: "Versão MC:",
+        lblLatestRelease: "Último Lançamento:",
+        lblFormat: "Formato:",
+        secDirectDownload: "DOWNLOAD DIRETO",
+        secOfficialPlatform: "PLATAFORMA OFICIAL",
+        secAboutAddon: "SOBRE ESTE ADD-ON",
+        secRequiredExp: "CONFIGURAÇÃO EXPERIMENTAL OBRIGATÓRIA",
+        secChooseVersion: "ESCOLHA SUA VERSÃO",
+        secKeyFeatures: "PRINCIPAIS RECURSOS",
+        secHowToInstall: "COMO INSTALAR",
+        secHowToUse: "COMO USAR",
+        secStructureSettings: "CONFIGURAÇÕES DA ESTRUTURA",
+        secRules: "REGRAS DE PERSONALIZAÇÃO E CONTEÚDO",
+        secChangelog: "CHANGELOG (ALTERAÇÕES)",
+        secCredits: "CRÉDITOS E DIRETRIZES",
+        secGallery: "GALERIA",
+        sortNewest: "Mais recente",
+        sortOldest: "Mais antigo",
+        screenshotsLabel: "CAPTURAS",
+        copiedToast: "COMANDO COPIADO!",
+        closeBtn: "FECHAR",
+        prevBtn: "ANTERIOR",
+        nextBtn: "PRÓXIMO",
+        notFoundTitle: "NÃO ENCONTRADO",
+        notFoundDesc: "Tente outra palavra-chave ou filtro de categoria.",
+        migShort: "Aviso: Este site migrou do Canva para nosso domínio permanente no GitHub Pages",
+        migMore: "...ler mais",
+        migLess: "...mostrar menos",
+        migTitle: "AVISO DE MIGRAÇÃO DO FIRZA HUB",
+        migBodyHtml: "<p>O <strong>FIRZA HUB</strong> migrou oficialmente do antigo site Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) para o domínio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Agora todos os links de add-ons permanecem ativos permanentemente, com carregamento muito mais rápido no celular e galeria completa.</p>"
       },
       tl: {
         selectLanguage: "Pumili ng wika",
@@ -744,20 +799,25 @@
         btnDownload: "DOWNLOAD",
         btnComingSoon: "COMING SOON",
         btnBackToHub: "← BUMALIK SA HUB",
-        secProjectInfo: "PROJECT INFO",
-        secDirectDownload: "DIRECT DOWNLOAD",
-        secOfficialPlatform: "OFFICIAL PLATFORM",
-        secAboutAddon: "ABOUT ADD-ON",
-        secRequiredExp: "REQUIRED EXPERIMENTAL SETTING",
-        secChooseVersion: "CHOOSE YOUR VERSION",
-        secKeyFeatures: "KEY FEATURES",
-        secHowToInstall: "HOW TO INSTALL",
-        secHowToUse: "HOW TO USE",
-        secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
-        secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
+        secProjectInfo: "IMPORMASYON NG PROYEKTO",
+        lblCreator: "Creator:",
+        lblCategory: "Kategorya:",
+        lblMcVersion: "Bersyon ng MC:",
+        lblLatestRelease: "Pinakabagong Release:",
+        lblFormat: "Format:",
+        secDirectDownload: "DIREKTANG DOWNLOAD",
+        secOfficialPlatform: "OPISYAL NA PLATFORM",
+        secAboutAddon: "TUNGKOL SA ADD-ON NA ITO",
+        secRequiredExp: "KINAKAILANGANG EXPERIMENTAL SETTING",
+        secChooseVersion: "PILIIN ANG IYONG BERSYON",
+        secKeyFeatures: "MGA PANGUNAHING TAMPOK",
+        secHowToInstall: "PAANO I-INSTALL",
+        secHowToUse: "PAANO GAMITIN",
+        secStructureSettings: "MGA SETTING NG STRUCTURE",
+        secRules: "MGA PANUNTUNAN SA PAG-CUSTOMIZE",
         secChangelog: "CHANGELOG",
-        secCredits: "CREDITS & GUIDELINES",
-        secGallery: "GALLERY",
+        secCredits: "MGA KREDITO AT GABAY",
+        secGallery: "GALERIYA",
         sortNewest: "Pinakabago",
         sortOldest: "Pinakaluma",
         screenshotsLabel: "SCREENSHOTS",
@@ -765,57 +825,119 @@
         closeBtn: "ISARA",
         prevBtn: "NAKARAAN",
         nextBtn: "SUSUNOD",
+        notFoundTitle: "HINDI NAHANAP",
+        notFoundDesc: "Subukan ang ibang keyword o kategorya.",
         migShort: "Paalala: Lumipat na ang website na ito mula Canva patungong permanenteng GitHub Pages",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
+        migMore: "...magbasa pa",
+        migLess: "...magpakita ng mas kaunti",
         migTitle: "PAALALA SA PAGLIPAT NG FIRZA HUB WEBSITE",
         migBodyHtml: "<p>Opisyal nang lumipat ang <strong>FIRZA HUB</strong> mula sa dating Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) patungo sa permanenteng domain na <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Mas mabilis na ito sa mobile, hindi mawawala ang mga download link, at may kasamang Minecraft click audio at gallery sorting.</p>"
       },
-      ru: {
-        selectLanguage: "Выбрать язык",
-        navArchive: "АРХИВ ОБЗОРОВ",
-        navHome: "ГЛАВНАЯ",
-        navCreations: "МОИ ПРОЕКТЫ",
-        bannerHome: "Все аддоны, карты, скины и ссылки на авторов из моих видео.",
-        bannerArchive: "Все аддоны и карты из моих видео со ссылками на скачивание и авторами.",
-        bannerCreations: "Оригинальные аддоны, скины и карты для Minecraft Bedrock, созданные мной.",
-        searchPlaceholder: "Поиск аддона, карты или скина...",
-        filterAll: "ВСЕ",
-        filterAddon: "АДДОН",
-        filterMap: "КАРТА",
-        filterSkin: "СКИН",
-        badgeCreation: "★ МОЙ ПРОЕКТ",
-        badgeReviewed: "🎬 ИЗ ОБЗОРА",
-        badgeSoon: "СКОРО",
-        btnDownload: "СКАЧАТЬ",
-        btnComingSoon: "СКОРО",
-        btnBackToHub: "← НАЗАД В ХАБ",
-        secProjectInfo: "О ПРОЕКТЕ",
-        secDirectDownload: "ПРЯМАЯ ССЫЛКА",
-        secOfficialPlatform: "ОФИЦИАЛЬНЫЙ САЙТ",
-        secAboutAddon: "ОБ АДДОНЕ",
-        secRequiredExp: "ЭКСПЕРИМЕНТАЛЬНЫЕ НАСТРОЙКИ",
-        secChooseVersion: "ВЫБЕРИТЕ ВЕРСИЮ",
-        secKeyFeatures: "ОСНОВНЫЕ ОСОБЕННОСТИ",
-        secHowToInstall: "КАК УСТАНОВИТЬ",
-        secHowToUse: "КАК ИСПОЛЬЗОВАТЬ",
-        secStructureSettings: "НАСТРОЙКИ СТРУКТУРЫ",
-        secRules: "ПРАВИЛА ИСПОЛЬЗОВАНИЯ",
-        secChangelog: "СПИСОК ИЗМЕНЕНИЙ",
-        secCredits: "АВТОРЫ И ПРАВИЛА",
-        secGallery: "ГАЛЕРЕЯ",
-        sortNewest: "Новые",
-        sortOldest: "Старые",
-        screenshotsLabel: "СКРИНШОТЫ",
-        copiedToast: "КОМАНДА СКОПИРОВАНА!",
-        closeBtn: "ЗАКРЫТЬ",
-        prevBtn: "НАЗАД",
-        nextBtn: "ВПЕРЁД",
-        migShort: "Внимание: Сайт переехал с Canva на постоянный домен GitHub Pages",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
-        migTitle: "УВЕДОМЛЕНИЕ О ПЕРЕЕЗДЕ FIRZA HUB",
-        migBodyHtml: "<p>Сайт <strong>FIRZA HUB</strong> официально переехал со старой страницы Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) на постоянный адрес <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Теперь все ссылки на аддоны доступны постоянно, сайт быстрее работает на телефонах и поддерживает галерею скриншотов.</p>"
+      vi: {
+        selectLanguage: "Chọn ngôn ngữ",
+        navArchive: "KHO REVIEW",
+        navHome: "TRANG CHỦ",
+        navCreations: "SÁNG TẠO CỦA TÔI",
+        bannerHome: "Tìm tất cả add-on, map, skin và thông tin tác giả xuất hiện trong video của tôi.",
+        bannerArchive: "Tất cả add-on & map xuất hiện trong video của tôi, kèm link tải và thông tin tác giả.",
+        bannerCreations: "Các add-on, skin và map Minecraft Bedrock gốc do chính tôi tạo ra.",
+        searchPlaceholder: "Tìm kiếm add-on, map hoặc skin...",
+        filterAll: "TẤT CẢ",
+        filterAddon: "ADD-ON",
+        filterMap: "MAP",
+        filterSkin: "SKIN",
+        badgeCreation: "★ TÁC PHẨM CỦA TÔI",
+        badgeReviewed: "🎬 ĐÃ REVIEW",
+        badgeSoon: "SẮP RA MẮT",
+        btnDownload: "TẢI XUỐNG",
+        btnComingSoon: "SẮP RA MẮT",
+        btnBackToHub: "← QUAY LẠI HUB",
+        secProjectInfo: "THÔNG TIN DỰ ÁN",
+        lblCreator: "Tác giả:",
+        lblCategory: "Danh mục:",
+        lblMcVersion: "Phiên bản MC:",
+        lblLatestRelease: "Bản mới nhất:",
+        lblFormat: "Định dạng:",
+        secDirectDownload: "TẢI TRỰC TIẾP",
+        secOfficialPlatform: "NỀN TẢNG CHÍNH THỨC",
+        secAboutAddon: "GIỚI THIỆU ADD-ON",
+        secRequiredExp: "CÀI ĐẶT THỬ NGHIỆM BẮT BUỘC",
+        secChooseVersion: "CHỌN PHIÊN BẢN CỦA BẠN",
+        secKeyFeatures: "TÍNH NĂNG CHÍNH",
+        secHowToInstall: "CÁCH CÀI ĐẶT",
+        secHowToUse: "CÁCH SỬ DỤNG",
+        secStructureSettings: "CÀI ĐẶT CẤU TRÚC TÍCH HỢP",
+        secRules: "QUY TẮC TÙY CHỈNH & SÁNG TẠO NỘI DUNG",
+        secChangelog: "NHẬT KÝ CẬP NHẬT (CHANGELOG)",
+        secCredits: "GHI CÔNG & HƯỚNG DẪN",
+        secGallery: "THƯ VIỆN ẢNH",
+        sortNewest: "Mới nhất",
+        sortOldest: "Cũ nhất",
+        screenshotsLabel: "ẢNH CHỤP",
+        copiedToast: "ĐÃ SAO CHÉP LỆNH!",
+        closeBtn: "ĐÓNG",
+        prevBtn: "TRƯỚC",
+        nextBtn: "TIẾP",
+        notFoundTitle: "KHÔNG TÌM THẤY",
+        notFoundDesc: "Hãy thử từ khóa hoặc bộ lọc khác.",
+        migShort: "Thông báo: Trang web này đã chuyển từ Canva sang tên miền GitHub Pages vĩnh viễn",
+        migMore: "...đọc thêm",
+        migLess: "...thu gọn",
+        migTitle: "THÔNG BÁO CHUYỂN ĐỔI TRANG WEB FIRZA HUB",
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> đã chính thức chuyển từ trang Canva cũ (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) sang tên miền vĩnh viễn tại <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Việc chuyển đổi giúp lưu trữ vĩnh viễn không lo hết hạn tài khoản, tải trang trên điện thoại nhanh hơn và hỗ trợ thư viện ảnh cùng âm thanh Minecraft UI.</p>"
+      },
+      th: {
+        selectLanguage: "เลือกภาษา",
+        navArchive: "คลังรีวิว",
+        navHome: "หน้าแรก",
+        navCreations: "ผลงานของฉัน",
+        bannerHome: "รวมแอดออน แมพ สกิน และเครดิตทั้งหมดที่ปรากฏในวิดีโอของฉัน",
+        bannerArchive: "แอดออนและแมพทั้งหมดที่เคยรีวิวในวิดีโอ พร้อมลิงก์ดาวน์โหลดและเครดิตผู้สร้าง",
+        bannerCreations: "แอดออน สกิน และแมพ Minecraft Bedrock ต้นฉบับที่สร้างโดยฉันเอง",
+        searchPlaceholder: "ค้นหาชื่อแอดออน แมพ หรือสกิน...",
+        filterAll: "ทั้งหมด",
+        filterAddon: "ADD-ON",
+        filterMap: "MAP",
+        filterSkin: "SKIN",
+        badgeCreation: "★ ผลงานของฉัน",
+        badgeReviewed: "🎬 รีวิวแล้ว",
+        badgeSoon: "เร็วๆ นี้",
+        btnDownload: "ดาวน์โหลด",
+        btnComingSoon: "เร็วๆ นี้",
+        btnBackToHub: "← กลับสู่หน้าหลัก",
+        secProjectInfo: "ข้อมูลโปรเจกต์",
+        lblCreator: "ผู้สร้าง:",
+        lblCategory: "หมวดหมู่:",
+        lblMcVersion: "เวอร์ชัน MC:",
+        lblLatestRelease: "เวอร์ชันล่าสุด:",
+        lblFormat: "รูปแบบไฟล์:",
+        secDirectDownload: "ดาวน์โหลดโดยตรง",
+        secOfficialPlatform: "แพลตฟอร์มทางการ",
+        secAboutAddon: "เกี่ยวกับแอดออนนี้",
+        secRequiredExp: "การตั้งค่าทดลองที่จำเป็น",
+        secChooseVersion: "เลือกเวอร์ชันของคุณ",
+        secKeyFeatures: "ฟีเจอร์หลัก",
+        secHowToInstall: "วิธีการติดตั้ง",
+        secHowToUse: "วิธีการใช้งาน",
+        secStructureSettings: "การตั้งค่าโครงสร้างในตัว",
+        secRules: "กฎการดัดแปลงและการสร้างคอนเทนต์",
+        secChangelog: "ประวัติการอัปเดต (CHANGELOG)",
+        secCredits: "เครดิตและแนวทางสำหรับครีเอเตอร์",
+        secGallery: "แกลเลอรี",
+        sortNewest: "ใหม่ล่าสุด",
+        sortOldest: "เก่าสุด",
+        screenshotsLabel: "ภาพตัวอย่าง",
+        copiedToast: "คัดลอกคำสั่งแล้ว!",
+        closeBtn: "ปิด",
+        prevBtn: "ก่อนหน้า",
+        nextBtn: "ถัดไป",
+        notFoundTitle: "ไม่พบข้อมูล",
+        notFoundDesc: "ลองค้นหาด้วยคำอื่นหรือเปลี่ยนหมวดหมู่",
+        migShort: "ประกาศ: เว็บไซต์นี้ได้ย้ายจาก Canva ไปยังโดเมน GitHub Pages ถาวรแล้ว",
+        migMore: "...อ่านเพิ่มเติม",
+        migLess: "...ย่อลง",
+        migTitle: "ประกาศการย้ายเว็บไซต์ FIRZA HUB",
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> ได้ย้ายจากเว็บไซต์ Canva เดิม (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ไปยังโดเมนถาวรที่ <strong><code>https://firzaozft.github.io</code></strong> อย่างเป็นทางการแล้ว</p><p>ช่วยให้ลิงก์ดาวน์โหลดแอดออนทั้งหมดใช้งานได้ถาวร โหลดบนมือถือได้รวดเร็วขึ้น พร้อมแกลเลอรีและเสียงคลิกสไตล์ Minecraft</p>"
       },
       ja: {
         selectLanguage: "言語を選択",
@@ -837,17 +959,22 @@
         btnComingSoon: "近日公開",
         btnBackToHub: "← ハブに戻る",
         secProjectInfo: "プロジェクト情報",
+        lblCreator: "制作者:",
+        lblCategory: "カテゴリー:",
+        lblMcVersion: "対応バージョン:",
+        lblLatestRelease: "最新リリース:",
+        lblFormat: "ファイル形式:",
         secDirectDownload: "直接ダウンロード",
         secOfficialPlatform: "公式プラットフォーム",
-        secAboutAddon: "アドオンについて",
+        secAboutAddon: "このアドオンについて",
         secRequiredExp: "必須の試験的機能設定",
         secChooseVersion: "バージョンの選択",
         secKeyFeatures: "主な特徴",
         secHowToInstall: "インストール方法",
         secHowToUse: "使い方",
-        secStructureSettings: "ストラクチャー設定",
-        secRules: "利用・二次創作ルール",
-        secChangelog: "更新履歴",
+        secStructureSettings: "ストラクチャー内蔵設定",
+        secRules: "カスタマイズ・動画利用ルール",
+        secChangelog: "更新履歴 (CHANGELOG)",
         secCredits: "クレジット・ガイドライン",
         secGallery: "ギャラリー",
         sortNewest: "新しい順",
@@ -857,59 +984,835 @@
         closeBtn: "閉じる",
         prevBtn: "前へ",
         nextBtn: "次へ",
+        notFoundTitle: "見つかりません",
+        notFoundDesc: "別のキーワードやフィルターをお試しください。",
         migShort: "お知らせ：本サイトはCanvaから公式GitHub Pagesへ移転しました",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
+        migMore: "...続きを読む",
+        migLess: "...閉じる",
         migTitle: "FIRZA HUB サイト移転のお知らせ",
         migBodyHtml: "<p><strong>FIRZA HUB</strong>は旧Canvaサイト（<code>httpsjaje.my.canva.site/firzaozft-hub</code>）から恒久ドメイン <strong><code>https://firzaozft.github.io</code></strong> へ正式に移転しました。</p><p>アカウント期限切れの心配なくすべてのアドオンリンクが永久に利用可能になり、スマホでの表示速度やギャラリー機能も大幅に向上しました。</p>"
-      },
-      ko: {
-        selectLanguage: "언어 선택",
-        navArchive: "리뷰 아카이브",
-        navHome: "홈",
-        navCreations: "내 창작물",
-        bannerHome: "영상에 소개된 모든 애드온, 맵, 스킨 및 제작자 크레딧을 확인하세요.",
-        bannerArchive: "영상에 소개된 모든 애드온과 맵 (다운로드 링크 및 제작자 크레딧 포함).",
-        bannerCreations: "직접 제작한 오리지널 Minecraft Bedrock 애드온, 스킨 및 맵.",
-        searchPlaceholder: "애드온, 맵, 스킨 검색...",
-        filterAll: "전체",
-        filterAddon: "애드온",
-        filterMap: "맵",
-        filterSkin: "스킨",
-        badgeCreation: "★ 내 창작물",
-        badgeReviewed: "🎬 리뷰됨",
-        badgeSoon: "출시 예정",
-        btnDownload: "다운로드",
-        btnComingSoon: "출시 예정",
-        btnBackToHub: "← 허브로 돌아가기",
-        secProjectInfo: "프로젝트 정보",
-        secDirectDownload: "직접 다운로드",
-        secOfficialPlatform: "공식 플랫폼",
-        secAboutAddon: "애드온 소개",
-        secRequiredExp: "필수 실험적 기능 설정",
-        secChooseVersion: "버전 선택",
-        secKeyFeatures: "주요 기능",
-        secHowToInstall: "설치 방법",
-        secHowToUse: "사용 방법",
-        secStructureSettings: "구조물 내장 설정",
-        secRules: "커스터마이징 및 콘텐츠 제작 규칙",
-        secChangelog: "변경 로그",
-        secCredits: "크레딧 및 가이드라인",
-        secGallery: "갤러리",
-        sortNewest: "최신순",
-        sortOldest: "오래된순",
-        screenshotsLabel: "스크린샷",
-        copiedToast: "명령어가 복사되었습니다!",
-        closeBtn: "닫기",
-        prevBtn: "이전",
-        nextBtn: "다음",
-        migShort: "안내: 이 웹사이트는 Canva에서 영구 GitHub Pages 도메인으로 이전되었습니다",
-        migMore: "...baca selengkapnya",
-        migLess: "...baca lebih sedikit",
-        migTitle: "FIRZA HUB 웹사이트 이전 안내",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong>가 기존 Canva 사이트(<code>httpsjaje.my.canva.site/firzaozft-hub</code>)에서 영구 도메인 <strong><code>https://firzaozft.github.io</code></strong>로 공식 이전되었습니다.</p><p>계정 만료 걱정 없이 모든 애드온 링크가 영구적으로 유지되며 모바일 속도와 갤러리 기능이 대폭 향상되었습니다.</p>"
       }
     };
+
+    /* =========================================================================
+       2. FULL TRANSLATED DETAIL CONTENT FOR ADD-ONS (PRESERVING ALL TECH CODES)
+       ========================================================================= */
+    const MAS_RIAN_L10N = {
+      en: {
+        subtitle: "The infamous Indonesian streamer mediashare trap meme, now in Minecraft Bedrock.",
+        dlLabels: [
+          "Christmas Update (v1.1.0)",
+          "Original With Lyrics (16 MB)",
+          "Original No Lyrics (8 MB)"
+        ],
+        about: [
+          "If you have ever watched Indonesian livestreamers get trolled with mediashare donations, you already know the exact vibe of this meme. Inspired by the viral green witch cosplay parody (nicknamed \"Mas Rian\" by the local internet community), this add-on brings pure comedic chaos straight into your survival or multiplayer world.",
+          "Whether you want to prank friends on a realm or surprise viewers during a stream, Mas Rian comes with a custom 3D witch hat, original voice dubbing, neutral combat AI, villager-style sleeping behavior, a full 43-second musical performance, and the new 20.4-second Christmas Update show.",
+          "Tested and working smoothly on Minecraft Bedrock 1.26.70 (also compatible with 1.21+)."
+        ],
+        expWarning: `IMPORTANT: Before loading your world, you MUST turn ON ${c("Beta APIs")} under World Settings &gt; Experiments. If you leave it off, the Green Apple nausea trap, Christmas Gift loot, stage fireworks, dynamic nametags, and custom bat explosions will not work.`,
+        versionsIntro: "Check the download links above to grab the version that fits your device best. Both v1.0.0 files contain the exact same 3D model, audio, and behaviors (only activate one version at a time in your world):",
+        versions: [
+          {
+            file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)",
+            desc: `Latest release. Includes both the classic Defying Gravity show and the new 20.4-second Santa Claus Christmas performance (${c("fz:christmas_gift")}) with red-and-white fireworks.`
+          },
+          {
+            file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)",
+            desc: "Main version. Includes crisp, pixel-sharp floating lyrics above Mas Rian during his 43-second performance."
+          },
+          {
+            file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)",
+            desc: "Lite version. Removes the floating lyric text for a lighter file size, ideal for low-end mobile devices."
+          }
+        ],
+        features: [
+          {
+            title: "1. Concert Mode (Unjuk Bakat — Classic & Christmas Special)",
+            blocks: [
+              {
+                media: "MasRian2",
+                preferGif: true,
+                paragraphs: [
+                  "Give Mas Rian a Green Apple (or a regular apple) to start the show. Campfire smoke and two waves of purple, green, and white fireworks will burst around him before he locks into his cursed upside-down split pose for 43 seconds of Defying Gravity. While performing, his green nametag disappears, his idle voice mutes completely, and he becomes 100% immune to all damage and knockback. Once the song finishes, he drops 2 Green Apples as a reward."
+                ]
+              },
+              {
+                media: "MasRian3",
+                preferGif: true,
+                paragraphs: [
+                  `Interact with Mas Rian using a Christmas Gift (${c("fz:christmas_gift")}) to trigger a 20.4-second Christmas performance (${c("variant: 2")}, 16×16 flipbook grid, 245 frames @ 12 FPS, 3:4 ratio) wearing a Santa Claus outfit with red-and-white fireworks and parody audio of "All I Want For Christmas Is You". Once finished, he drops 2× Christmas Gifts.`
+                ]
+              }
+            ]
+          },
+          {
+            title: `2. New Items: Green Apple (${c("fz:green_apple")}) & Christmas Gift (${c("fz:christmas_gift")})`,
+            blocks: [
+              {
+                media: "MasRian4",
+                preferGif: false,
+                paragraphs: [
+                  "Depending on which item you hold when approaching Mas Rian, the interact button switches between the classic Unjuk Bakat performance (holding an Apple / Green Apple) and the Christmas Special performance (holding a Christmas Gift)."
+                ]
+              },
+              {
+                media: "MasRian5",
+                preferGif: true,
+                paragraphs: [
+                  `<strong>Green Apple (${c("fz:green_apple")}):</strong> Mas Rian drops 1× ${c("fz:green_apple")} the moment he spawns, and 2× more every time he finishes the classic show. Players can eat ${c("fz:green_apple")} anytime even with a full hunger bar, though doing so hits you with Nausea II for 10 seconds.`
+                ]
+              },
+              {
+                media: "MasRian6",
+                preferGif: true,
+                paragraphs: [
+                  `<strong>Christmas Gift (${c("fz:christmas_gift")}):</strong> Features a custom 64×64 tattered/rotten Christmas gift pixel icon. Mas Rian drops 1× ${c("fz:christmas_gift")} upon spawning and 2× after completing the Christmas performance. Hold interact for 0.8 seconds to open the gift, triggering red-and-white fireworks and 4 random loot chances (25% each): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} of Poison, or 1–3× ${c("minecraft:poisonous_potato")}.`
+                ]
+              }
+            ]
+          },
+          {
+            title: "3. Neutral Smoke Combat & Explosive Death",
+            blocks: [
+              {
+                media: "MasRian7",
+                preferGif: true,
+                paragraphs: [
+                  "Just like an Iron Golem, Mas Rian is peaceful unless provoked. Hit him once and he enters Combat Mode for 25 seconds, emitting continuous smoke bursts every 0.6s around his body while sprinting at 1.3× player speed and dealing 7 damage per hit."
+                ]
+              },
+              {
+                media: "MasRian8",
+                preferGif: true,
+                paragraphs: [
+                  "Defeating him triggers a custom horror death scream (\"NOOOOOOO! DON'T TAKE MY GREEN APPLE AWAY!\"), green splash particles, 25 EXP, and spawns 5 bats that scatter for 5 seconds before exploding into purple, green, and white fireworks."
+                ]
+              }
+            ]
+          },
+          {
+            title: "4. Daily Routine & Custom Voice Lines",
+            blocks: [
+              {
+                media: "MasRian9",
+                preferGif: true,
+                paragraphs: [
+                  "While roaming around, Mas Rian occasionally speaks in a high-pitched chipmunk voice asking for his green apple back. At night, he opens doors, finds the nearest bed, and lies down to sleep. You can wake him up peacefully without angering him using the Wake Up interaction button, or let him wake up on his own at sunrise."
+                ]
+              }
+            ]
+          }
+        ],
+        installSteps: [
+          `Download ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), or ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) from the download section above.`,
+          "Open the downloaded file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.26.70.",
+          `Create or edit a world, activate both packs, and turn ON ${c("Beta APIs")} under Experiments.`,
+          `Spawn Mas Rian using his Spawn Egg (or use the command ${cmdCopy("/summon fz:mas_rian")}), pick up the ${c("fz:green_apple")} or ${c("fz:christmas_gift")} he drops, and interact with him to start the show.`
+        ],
+        changelog: [
+          {
+            version: "[1.1.0] - 2026-12-14 (Christmas Update)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  `Christmas Special Concert Mode (${c("variant: 2")}): Interacting with Mas Rian using a Christmas Gift triggers a 20.4-second Christmas show (16×16 grid, 245 frames @ 12 FPS, 3:4 ratio) with a Santa Claus outfit and parody audio of "All I Want For Christmas Is You".`,
+                  `New Item — Christmas Gift (${c("fz:christmas_gift")}): Custom 64×64 tattered Christmas gift pixel art icon; automatically drops 1× ${c("fz:christmas_gift")} alongside 1× ${c("fz:green_apple")} on spawn, plus 2× ${c("fz:christmas_gift")} after the Christmas show.`,
+                  `Gift Opening Mechanic (Hold 0.8s): Spawns red-and-white fireworks and rolls 4 random loot outcomes (25% chance each): 1) 3–10× ${c("fz:green_apple")}, 2) 8–64× ${c("minecraft:dirt")}, 3) 1× ${c("minecraft:splash_potion")} (throwable Poison), 4) 1–3× ${c("minecraft:poisonous_potato")}.`,
+                  "Christmas Fireworks Effect: Added red-and-white firework bursts at both the start and end of the Christmas performance.",
+                  `Language Localization (${c(".lang")}): Added item name localization for ${c("fz:christmas_gift")} and Christmas interact button text in ${c("id_ID.lang")} and ${c("en_US.lang")}.`
+                ]
+              },
+              {
+                label: "Changed",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  `Classic Mode Closing Fireworks: Regular Defying Gravity show (${c("variant: 1")}) now also triggers purple-green-white fireworks upon completion.`,
+                  `Audio Loudness Balancing (${c("christmas.ogg")}): Normalized Christmas song volume to match the main performance audio (${c("nyanyi.ogg")}).`,
+                  `Pack Icon & Release Identity: Updated ${c("pack_icon.png")} to the Christmas Update edition, bumped UUID & version in ${c("manifest.json")} to 1.1.0, and updated official links in ${c("manifest.json")} and ${c("LICENSE.txt")} to https://firzaozft.github.io/#home.`
+                ]
+              },
+              {
+                label: "Fixed",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  `Fixed a desync bug when opening the first ${c("fz:christmas_gift")} in a stack that prevented loot from spawning (moved logic to the ${c("onConsume")} cycle with 0 nutrition ${c("minecraft:food")}).`
+                ]
+              }
+            ]
+          },
+          {
+            version: "[1.0.0] - 2026-12-09 (Original Release — No Lyrics / Lite Version)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Initial Lite Variant Release (~8 MB): Lightweight version without floating lyric text for smooth performance on low-end mobile devices.",
+                  `Mas Rian Entity (${c("fz:mas_rian")}): Custom 3D witch hat model (${c("geometry.mas_rian")}) with player proportions (0.9375), village dweller AI, custom ambient voice lines, and custom sleeping animation (${c("animation.mas_rian.sleep")}).`,
+                  `Concert Mode (${c("variant: 1")}): Interacting with ${c("fz:green_apple")} or a regular apple triggers campfire smoke, two waves of purple-green-white fireworks, and a 43-second particle flipbook show (23×23 grid, 520 frames @ 12 FPS, 1:1 ratio) with "Defying Gravity" parody audio, full damage/knockback immunity, hidden nametag, and 2× ${c("fz:green_apple")} drop afterward.`,
+                  `Green Apple Item (${c("fz:green_apple")}): Drops 1× when ${c("fz:mas_rian")} spawns; edible anytime even at full hunger, inflicting Nausea II for 10 seconds.`,
+                  "Neutral Smoke Combat & Death Sequence: Enters rage mode for 25s when attacked (7 damage, 1.3× speed, smoke bursts every 0.6s); upon death plays custom scream audio, green splash particles, 25 EXP, and spawns 5 bats that scatter for 5s before exploding into purple-green-white fireworks."
+                ]
+              }
+            ]
+          },
+          {
+            version: "[1.0.0] - 2026-12-09 (Original Release — With Lyrics Version)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  `Initial Main Variant Release (~16 MB): Includes all features, 3D model, audio, ${c("fz:green_apple")}, combat AI, and death mechanics from the No Lyrics version, plus pixel-sharp floating lyrics above ${c("fz:mas_rian")} throughout the 43-second Defying Gravity performance.`
+                ]
+              }
+            ]
+          }
+        ],
+        credits: [
+          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
+          "Parody Note: \"Mas Rian\" is a purely fictional parody nickname created by the Indonesian meme community, not the real name of the original cosplayer.",
+          "Base Texture Credit: Base Elphaba outfit texture adapted from Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) with custom facial edits, 3D hat model, Green Apple & Christmas Gift items, animations, voice recordings, and scripts by Firza OZFT.",
+          "For Content Creators & Streamers: You are free to showcase this add-on or use it to prank friends in your videos and streams. Just credit Firza OZFT, tag @firza.ozft, and link back to this official CurseForge page. Do not re-upload or create direct mirror download links."
+        ]
+      },
+      id: {
+        subtitle: "Meme jebakan mediashare streamer Indonesia yang viral, kini hadir di Minecraft Bedrock.",
+        dlLabels: [
+          "Christmas Update (v1.1.0)",
+          "Original Dengan Lirik (16 MB)",
+          "Original Tanpa Lirik (8 MB)"
+        ],
+        about: [
+          "Jika kamu sering menonton livestreamer Indonesia kena troll donasi mediashare, kamu pasti langsung paham nuansa meme ini. Terinspirasi dari parodi cosplay penyihir hijau viral (yang dijuluki \"Mas Rian\" oleh warganet Indonesia), add-on ini membawa kekacauan komedi langsung ke dunia survival maupun multiplayer kamu.",
+          "Baik untuk mengerjai teman di Realm maupun mengejutkan penonton saat live streaming, Mas Rian hadir lengkap dengan model 3D topi penyihir kustom, sulih suara original, AI kombat netral, perilaku tidur ala villager, pertunjukan musik 43 detik penuh, serta pertunjukan spesial Christmas Update berdurasi 20,4 detik.",
+          "Sudah diuji dan berjalan lancar di Minecraft Bedrock 1.26.70 (juga kompatibel dengan versi 1.21+)."
+        ],
+        expWarning: `PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan ${c("Beta APIs")} di bawah World Settings &gt; Experiments. Jika dimatikan, jebakan Nausea Apel Hijau, loot Kado Natal, kembang api panggung, nametag dinamis, dan ledakan kelelawar tidak akan berfungsi.`,
+        versionsIntro: "Pilih file download di atas sesuai spesifikasi perangkat kamu. Kedua versi v1.0.0 memiliki model 3D, audio, dan perilaku yang sama persis (aktifkan satu versi saja dalam satu world):",
+        versions: [
+          {
+            file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)",
+            desc: `Rilis terbaru. Memuat pertunjukan klasik Defying Gravity sekaligus pertunjukan spesial Natal Santa Claus 20,4 detik (${c("fz:christmas_gift")}) dengan kembang api merah-putih.`
+          },
+          {
+            file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)",
+            desc: "Versi utama. Menampilkan teks lirik melayang yang tajam di atas Mas Rian selama pertunjukan 43 detik berlangsung."
+          },
+          {
+            file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)",
+            desc: "Versi ringan (Lite). Menghapus teks lirik melayang agar ukuran file lebih kecil, cocok untuk HP spesifikasi rendah."
+          }
+        ],
+        features: [
+          {
+            title: "1. Mode Konser (Unjuk Bakat — Klasik & Spesial Natal)",
+            blocks: [
+              {
+                media: "MasRian2",
+                preferGif: true,
+                paragraphs: [
+                  "Berikan Apel Hijau (atau apel biasa) kepada Mas Rian untuk memulai pertunjukan. Asap campfire dan dua gelombang kembang api ungu, hijau, dan putih akan meledak di sekelilingnya sebelum ia mengunci pose split terbalik selama 43 detik menyanyikan Defying Gravity. Saat tampil, nametag hijaunya hilang, suara diamnya bisu total, dan ia 100% kebal dari semua damage maupun knockback. Setelah lagu selesai, ia menjatuhkan 2 Apel Hijau sebagai hadiah."
+                ]
+              },
+              {
+                media: "MasRian3",
+                preferGif: true,
+                paragraphs: [
+                  `Berinteraksi dengan Mas Rian menggunakan Kado Natal (${c("fz:christmas_gift")}) untuk memicu pertunjukan spesial Natal berdurasi 20,4 detik (${c("variant: 2")}, grid flipbook 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus, kembang api merah-putih, dan audio parodi "All I Want For Christmas Is You". Setelah selesai, ia menjatuhkan 2× Kado Natal.`
+                ]
+              }
+            ]
+          },
+          {
+            title: `2. Item Baru: Apel Hijau (${c("fz:green_apple")}) & Kado Natal (${c("fz:christmas_gift")})`,
+            blocks: [
+              {
+                media: "MasRian4",
+                preferGif: false,
+                paragraphs: [
+                  "Tergantung item yang kamu pegang saat mendekati Mas Rian, tombol interaksi akan berubah otomatis antara pertunjukan klasik Unjuk Bakat (saat memegang Apel / Apel Hijau) dengan pertunjukan Spesial Natal (saat memegang Kado Natal)."
+                ]
+              },
+              {
+                media: "MasRian5",
+                preferGif: true,
+                paragraphs: [
+                  `<strong>Apel Hijau (${c("fz:green_apple")}):</strong> Mas Rian otomatis menjatuhkan 1× ${c("fz:green_apple")} saat pertama kali di-spawn, dan 2× lagi setiap kali selesai tampil di mode klasik. Pemain bisa memakan ${c("fz:green_apple")} kapan saja meski bar lapar penuh, namun akan terkena efek jebakan Nausea II selama 10 detik.`
+                ]
+              },
+              {
+                media: "MasRian6",
+                preferGif: true,
+                paragraphs: [
+                  `<strong>Kado Natal (${c("fz:christmas_gift")}):</strong> Memiliki ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk. Otomatis drop 1× ${c("fz:christmas_gift")} saat Mas Rian di-spawn serta drop 2× setelah pertunjukan Natal selesai. Tahan interaksi selama 0,8 detik untuk membuka kado, memunculkan kembang api merah-putih dan 4 peluang loot acak (masing-masing 25%): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} (Poison), atau 1–3× ${c("minecraft:poisonous_potato")}.`
+                ]
+              }
+            ]
+          },
+          {
+            title: "3. Kombat Asap Netral & Kematian Meledak",
+            blocks: [
+              {
+                media: "MasRian7",
+                preferGif: true,
+                paragraphs: [
+                  "Seperti Iron Golem, Mas Rian bersifat damai kecuali diprovokasi. Pukul dia sekali dan ia akan masuk Mode Kombat selama 25 detik, mengeluarkan letupan asap terus-menerus tiap 0,6 detik sambil berlari 1,3× kecepatan pemain dan memberikan 7 damage per pukulan."
+                ]
+              },
+              {
+                media: "MasRian8",
+                preferGif: true,
+                paragraphs: [
+                  "Mengalahkannya akan memicu teriakan kematian horor kustom (\"NOOOOOOO! DON'T TAKE MY GREEN APPLE AWAY!\"), partikel percikan hijau, 25 EXP, serta memunculkan 5 kelelawar yang menyebar selama 5 detik sebelum meledak menjadi kembang api ungu, hijau, dan putih."
+                ]
+              }
+            ]
+          },
+          {
+            title: "4. Rutinitas Harian & Suara Kustom",
+            blocks: [
+              {
+                media: "MasRian9",
+                preferGif: true,
+                paragraphs: [
+                  "Saat berkeliling, Mas Rian sesekali berbicara dengan suara tupai bernada tinggi meminta apel hijaunya kembali. Pada malam hari, ia membuka pintu, mencari tempat tidur terdekat, lalu berbaring tidur. Kamu bisa membangunkannya dengan damai tanpa membuatnya marah lewat tombol interaksi Wake Up, atau membiarkannya bangun sendiri saat matahari terbit."
+                ]
+              }
+            ]
+          }
+        ],
+        installSteps: [
+          `Download file ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), atau ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) dari bagian download di atas.`,
+          "Buka file yang sudah diunduh untuk mengimpor Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70.",
+          `Buat atau edit dunia, aktifkan kedua pack tersebut, lalu aktifkan ${c("Beta APIs")} di menu Experiments.`,
+          `Spawn Mas Rian menggunakan Spawn Egg (atau jalankan command ${cmdCopy("/summon fz:mas_rian")}), ambil ${c("fz:green_apple")} atau ${c("fz:christmas_gift")} yang dijatuhkan, lalu berinteraksi dengannya untuk memulai pertunjukan.`
+        ],
+        changelog: [
+          {
+            version: "[1.1.0] - 2026-12-14 (Christmas Update)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  `Mode Unjuk Bakat Spesial Natal (${c("variant: 2")}): Interaksi dengan Mas Rian menggunakan Kado Natal memicu pertunjukan spesial Natal berdurasi 20,4 detik (grid 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus dan audio parodi "All I Want For Christmas Is You".`,
+                  `Item Baru — Kado Natal (${c("fz:christmas_gift")}): Ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk; otomatis drop 1× ${c("fz:christmas_gift")} bersamaan dengan 1× ${c("fz:green_apple")} saat Mas Rian pertama kali di-spawn, serta drop 2× ${c("fz:christmas_gift")} setelah pertunjukan Natal selesai.`,
+                  `Mekanik Buka Kado (Tahan 0,8 detik): Membuka kado memunculkan ledakan kembang api merah-putih dan memberikan 4 peluang loot acak (masing-masing 25%): 1) 3–10× ${c("fz:green_apple")}, 2) 8–64× ${c("minecraft:dirt")}, 3) 1× ${c("minecraft:splash_potion")} (bisa dilempar), 4) 1–3× ${c("minecraft:poisonous_potato")}.`,
+                  "Efek Kembang Api Natal: Menambahkan ledakan kembang api bertema Merah & Putih saat pertunjukan Natal dimulai maupun selesai.",
+                  `Dukungan Bahasa (${c(".lang")}): Menambahkan lokalisasi nama item ${c("fz:christmas_gift")} dan tombol interaksi Natal pada ${c("id_ID.lang")} serta ${c("en_US.lang")}.`
+                ]
+              },
+              {
+                label: "Changed",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  `Kembang Api Penutup Mode Klasik: Pertunjukan reguler Defying Gravity (${c("variant: 1")}) kini juga memunculkan ledakan kembang api ungu-hijau-putih saat animasi selesai (sebelumnya hanya muncul saat pembukaan).`,
+                  `Penyeimbangan Volume Audio (${c("christmas.ogg")}): Menyamakan level loudness audio lagu Natal agar seimbang dengan volume audio lagu utama (${c("nyanyi.ogg")}).`,
+                  `Pack Icon & Identitas Rilis: Memperbarui ${c("pack_icon.png")} ke edisi Christmas Update, memperbarui UUID & versi ${c("manifest.json")} ke 1.1.0, serta memperbarui tautan resmi di ${c("manifest.json")} dan ${c("LICENSE.txt")} ke https://firzaozft.github.io/#home.`
+                ]
+              },
+              {
+                label: "Fixed",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  `Memperbaiki bug desync saat membuka ${c("fz:christmas_gift")} pertama dalam satu stack yang menyebabkan loot gagal keluar (dipindahkan ke siklus ${c("onConsume")} dengan komponen ${c("minecraft:food")} bernilai 0 nutrisi).`
+                ]
+              }
+            ]
+          },
+          {
+            version: "[1.0.0] - 2026-12-09 (Original Release — No Lyrics / Lite Version)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Rilis Perdana Varian Lite (~8 MB): Versi ringan tanpa teks lirik melayang untuk performa stabil di perangkat mobile berspesifikasi rendah.",
+                  `Entity Mas Rian (${c("fz:mas_rian")}): Model 3D topi penyihir kustom (${c("geometry.mas_rian")}) dengan proporsi player (0.9375), AI dweller desa, ambient voice kustom, serta animasi tidur khusus (${c("animation.mas_rian.sleep")}) yang disesuaikan dengan hierarki bone kepala-badan.`,
+                  `Mode Unjuk Bakat (${c("variant: 1")}): Interaksi menggunakan ${c("fz:green_apple")} atau apel biasa memicu asap campfire, dua gelombang kembang api ungu-hijau-putih, dan pertunjukan flipbook partikel 43 detik (grid 23×23, 520 frame @ 12 FPS, rasio 1:1) dengan lagu parodi "Defying Gravity", kebal damage/knockback, nametag tersembunyi sementara, serta drop 2× ${c("fz:green_apple")} setelah selesai.`,
+                  `Item Apel Hijau (${c("fz:green_apple")}): Drop 1× saat ${c("fz:mas_rian")} spawn; dapat dimakan kapan saja walau hunger bar penuh dengan efek jebakan Nausea II selama 10 detik.`,
+                  "AI Kombat Netral & Sekuens Kematian: Masuk mode marah selama 25 detik saat diserang (7 damage, kecepatan 1,3×, dengan partikel letupan asap tiap 0,6 detik); saat mati memutar suara teriakan kustom, percikan hijau, 25 EXP, serta memunculkan 5 kelelawar yang menyebar selama 5 detik sebelum meledak menjadi kembang api ungu-hijau-putih."
+                ]
+              }
+            ]
+          },
+          {
+            version: "[1.0.0] - 2026-12-09 (Original Release — With Lyrics Version)",
+            groups: [
+              {
+                label: "Added",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  `Rilis Perdana Varian Utama (~16 MB): Memuat seluruh fitur, model 3D, audio, item ${c("fz:green_apple")}, AI kombat, dan mekanik kematian yang sama dengan versi No Lyrics, ditambah tampilan lirik lagu melayang di atas ${c("fz:mas_rian")} selama pertunjukan Defying Gravity 43 detik berlangsung.`
+                ]
+              }
+            ]
+          }
+        ],
+        credits: [
+          "Dibuat oleh Firza OZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
+          "Catatan Parodi: \"Mas Rian\" adalah nama panggilan parodi fiktif buatan komunitas meme Indonesia, bukan nama asli cosplayer aslinya.",
+          "Kredit Tekstur Dasar: Tekstur dasar kostum Elphaba diadaptasi dari Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) dengan edit wajah kustom, model topi 3D, item Green Apple & Christmas Gift, animasi, rekaman suara, dan skrip oleh Firza OZFT.",
+          "Untuk Konten Kreator & Streamer: Bebas menampilkan add-on ini atau mengerjai teman dalam video maupun live stream. Cukup cantumkan kredit Firza OZFT, tag @firza.ozft, dan sertakan tautan ke halaman resmi ini. Dilarang mengunggah ulang atau membuat link download mirror."
+        ]
+      }
+    };
+
+    const OR_PVP_L10N = {
+      en: {
+        subtitle: "GRW Team Recruitment Meme • MC Bedrock Structure Importer",
+        dlLabels: ["Direct Link (MediaFire)"],
+        about: [
+          "Bring the iconic \"Or PvP Boss\" Minecraft meme by GRW Team straight into your own Bedrock world!",
+          "In the original GRW Team recruitment video (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), a command-block mishap during the \"Or PvP Boss\" scene triggered a hilarious chain reaction, every spawned zombie stepped right back onto the same pressure plate, flooding the area with zombies while endlessly spamming the \"Or PvP Boss\" title across the screen."
+        ],
+        howToUse: [
+          "Make sure Cheats are enabled in your world settings.",
+          `Open the in-game chat and run: ${cmdCopy("/function orpvpboss")}`,
+          `The recreated structure will automatically spawn right next to your character at coordinate ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Inside the spawned structure, you will find built-in controls to manage the chaos easily:",
+        settings: [
+          { title: "Reset Structure", desc: "Instantly restore the entire build back to its clean, original state." },
+          { title: "Eliminate Excess Zombies", desc: "Quickly clear out overflowing zombies whenever the chain reaction gets too crowded." },
+          { title: "Quick Game Mode Switch", desc: "Toggle between game modes effortlessly without typing commands." }
+        ],
+        rules: {
+          allowed: "Feel free to edit the in-game title text, or modify and remix the building design for your own gameplay, videos, and content.",
+          prohibited: "Do NOT re-upload, mirror (share alternative download links), rebrand, or redistribute this add-on. Extracting, reusing, or redistributing the add-on's internal systems, including the function files, command mechanisms, and built-in reset/control systems, is not allowed under the project license."
+        },
+        credits: "Recreated from scratch, 100% inspired by the original \"Or PvP Boss\" recruitment meme video by GRW Team."
+      },
+      id: {
+        subtitle: "Meme Rekrutmen GRW Team • Importer Struktur MC Bedrock",
+        dlLabels: ["Link Langsung (MediaFire)"],
+        about: [
+          "Hadirkan meme legendaris Minecraft \"Or PvP Boss\" dari GRW Team langsung ke dalam dunia Minecraft Bedrock kamu!",
+          "Dalam video rekrutmen asli GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), kesalahan command block pada adegan \"Or PvP Boss\" memicu reaksi berantai kocak: setiap zombie yang muncul langsung menginjak pressure plate yang sama, membanjiri area dengan zombie sambil terus-menerus memunculkan tulisan \"Or PvP Boss\" di layar."
+        ],
+        howToUse: [
+          "Pastikan Cheats sudah diaktifkan di pengaturan dunia (World Settings) kamu.",
+          `Buka chat di dalam game lalu jalankan: ${cmdCopy("/function orpvpboss")}`,
+          `Struktur bangunan akan otomatis muncul tepat di sebelah karaktermu pada koordinat ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Di dalam struktur yang muncul, tersedia tombol kontrol bawaan untuk mengatur kekacauan dengan mudah:",
+        settings: [
+          { title: "Reset Structure", desc: "Mengembalikan seluruh bangunan ke kondisi bersih semula secara instan." },
+          { title: "Eliminate Excess Zombies", desc: "Membersihkan zombie yang membeludak dengan cepat saat reaksi berantai terlalu penuh." },
+          { title: "Quick Game Mode Switch", desc: "Berpindah mode permainan dengan praktis tanpa perlu mengetik command." }
+        ],
+        rules: {
+          allowed: "Bebas mengedit teks judul di dalam game, atau memodifikasi dan me-remix desain bangunan untuk gameplay, video, maupun konten milikmu.",
+          prohibited: "DILARANG mengunggah ulang, membuat link download alternatif (mirror), mengubah merek (rebrand), atau mendistribusikan ulang add-on ini. Mengekstrak, menggunakan ulang, atau menyebarkan sistem internal add-on termasuk file function, mekanisme command, dan sistem kontrol/reset bawaan tidak diizinkan."
+        },
+        credits: "Dibuat ulang dari nol, 100% terinspirasi dari video meme rekrutmen asli \"Or PvP Boss\" karya GRW Team."
+      }
+    };
+
+    // Provide full localized detail translations for ms, es, pt, tl, vi, th, ja as well
+    Object.assign(MAS_RIAN_L10N, {
+      ms: {
+        subtitle: "Meme perangkap mediashare streamer Indonesia yang tular, kini dalam Minecraft Bedrock.",
+        dlLabels: ["Christmas Update (v1.1.0)", "Original Dengan Lirik (16 MB)", "Original Tanpa Lirik (8 MB)"],
+        about: [
+          "Jika anda pernah menonton livestreamer Indonesia terkena troll sumbangan mediashare, anda pasti tahu suasana meme ini. Diinspirasikan oleh parodi cosplay ahli sihir hijau tular (digelar \"Mas Rian\"), add-on ini membawa kekacauan komedi terus ke dunia survival atau multiplayer anda.",
+          "Sama ada untuk mengusik rakan di Realm atau mengejutkan penonton semasa strim, Mas Rian hadir dengan topi ahli sihir 3D tersuai, alih suara asal, AI tempur neutral, kelakuan tidur seperti villager, persembahan muzik 43 saat penuh, dan persembahan istimewa Christmas Update 20.4 saat.",
+          "Diuji dan berjalan lancar pada Minecraft Bedrock 1.26.70 (juga serasi dengan 1.21+)."
+        ],
+        expWarning: `PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan ${c("Beta APIs")} di bawah World Settings &gt; Experiments. Jika dimatikan, perangkap Nausea Epal Hijau, ganjaran Hadiah Krismas, bunga api pentas, nametag dinamik, dan letupan kelawar tidak akan berfungsi.`,
+        versionsIntro: "Pilih pautan muat turun di atas mengikut peranti anda. Kedua-dua fail v1.0.0 mempunyai model 3D, audio, dan kelakuan yang sama (aktifkan satu versi sahaja pada satu masa):",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Keluaran terkini. Merangkumi persembahan klasik Defying Gravity dan persembahan istimewa Santa Claus 20.4 saat (${c("fz:christmas_gift")}) dengan bunga api merah-putih.` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versi utama. Memaparkan lirik terapung tajam di atas Mas Rian semasa persembahan 43 saat." },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versi ringan (Lite). Membuang teks lirik terapung untuk saiz fail lebih kecil, sesuai untuk telefon berspesifikasi rendah." }
+        ],
+        features: MAS_RIAN_L10N.id.features,
+        installSteps: [
+          `Muat turun fail ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), atau ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) di atas.`,
+          "Buka fail yang dimuat turun untuk mengimport Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70.",
+          `Cipta atau sunting dunia, aktifkan kedua-dua pek, dan hidupkan ${c("Beta APIs")} di bawah Experiments.`,
+          `Munculkan Mas Rian menggunakan Spawn Egg (atau jalankan ${cmdCopy("/summon fz:mas_rian")}), ambil ${c("fz:green_apple")} atau ${c("fz:christmas_gift")} yang dijatuhkan, dan berinteraksi dengannya untuk memulakan persembahan.`
+        ],
+        changelog: MAS_RIAN_L10N.id.changelog,
+        credits: MAS_RIAN_L10N.id.credits
+      },
+      es: {
+        subtitle: "El famoso meme indonesio de trampa mediashare en streams, ahora en Minecraft Bedrock.",
+        dlLabels: ["Actualización de Navidad (v1.1.0)", "Original Con Letras (16 MB)", "Original Sin Letras (8 MB)"],
+        about: [
+          "Si alguna vez viste a streamers indonesios ser troleados con donaciones de mediashare, ya conoces la vibra exacta de este meme. Inspirado en la parodia viral del cosplay de bruja verde (apodado \"Mas Rian\"), este add-on trae puro caos cómico a tu mundo survival o multijugador.",
+          "Ya sea para hacer bromas a amigos en un Realm o sorprender a espectadores en directo, Mas Rian incluye un sombrero de bruja 3D personalizado, doblaje original, IA de combate neutral, comportamiento de sueño tipo aldeano, un espectáculo musical de 43 segundos y el nuevo show navideño de 20.4 segundos.",
+          "Probado y funcionando sin problemas en Minecraft Bedrock 1.26.70 (también compatible con 1.21+)."
+        ],
+        expWarning: `IMPORTANTE: Antes de cargar tu mundo, DEBES activar ${c("Beta APIs")} en World Settings &gt; Experiments. Si lo dejas desactivado, la trampa de Náusea de la Manzana Verde, el botín del Regalo de Navidad, los fuegos artificiales y las explosiones de murciélagos no funcionarán.`,
+        versionsIntro: "Elige la versión que mejor se adapte a tu dispositivo (activa solo una versión a la vez en tu mundo):",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Última versión. Incluye tanto el show clásico Defying Gravity como el nuevo espectáculo navideño de Santa Claus de 20.4s (${c("fz:christmas_gift")}) con fuegos artificiales rojos y blancos.` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versión principal. Incluye letras flotantes nítidas sobre Mas Rian durante su actuación de 43 segundos." },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versión ligera. Elimina las letras flotantes para reducir el tamaño del archivo en dispositivos móviles de gama baja." }
+        ],
+        features: [
+          {
+            title: "1. Modo Concierto (Unjuk Bakat — Clásico y Especial de Navidad)",
+            blocks: [
+              { media: "MasRian2", preferGif: true, paragraphs: ["Dale a Mas Rian una Manzana Verde (o una manzana normal) para iniciar el show. Humo de fogata y dos oleadas de fuegos artificiales morados, verdes y blancos estallarán a su alrededor antes de hacer su pose invertida durante 43 segundos cantando Defying Gravity. Mientras actúa es 100% inmune al daño y empuje, y al terminar suelta 2 Manzanas Verdes."] },
+              { media: "MasRian3", preferGif: true, paragraphs: [`Interactúa con Mas Rian usando un Regalo de Navidad (${c("fz:christmas_gift")}) para activar un espectáculo navideño de 20.4 segundos (${c("variant: 2")}, cuadrícula 16×16, 245 fotogramas @ 12 FPS, proporción 3:4) con traje de Santa Claus, fuegos artificiales rojos y blancos y audio parodia de "All I Want For Christmas Is You". Al finalizar suelta 2× Regalos de Navidad.`] }
+            ]
+          },
+          {
+            title: `2. Nuevos Objetos: Manzana Verde (${c("fz:green_apple")}) y Regalo de Navidad (${c("fz:christmas_gift")})`,
+            blocks: [
+              { media: "MasRian4", preferGif: false, paragraphs: ["Según el objeto que sostengas al acercarte a Mas Rian, el botón de interacción cambia entre el espectáculo clásico (sosteniendo una Manzana) y el Especial de Navidad (sosteniendo un Regalo de Navidad)."] },
+              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>Manzana Verde (${c("fz:green_apple")}):</strong> Mas Rian suelta 1× ${c("fz:green_apple")} al aparecer y 2× más tras cada show clásico. Se puede comer en cualquier momento incluso con el hambre llena, aplicando Náusea II durante 10 segundos.`] },
+              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>Regalo de Navidad (${c("fz:christmas_gift")}):</strong> Icono pixel art personalizado de 64×64. Suelta 1× al aparecer y 2× tras el show navideño. Mantén pulsado 0.8s para abrirlo con fuegos artificiales rojos y blancos y 4 recompensas aleatorias (25% cada una): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} de Veneno o 1–3× ${c("minecraft:poisonous_potato")}.`] }
+            ]
+          },
+          {
+            title: "3. Combate Neutral con Humo y Muerte Explosiva",
+            blocks: [
+              { media: "MasRian7", preferGif: true, paragraphs: ["Al igual que un Gólem de Hierro, Mas Rian es pacífico si no lo provocas. Golpéalo una vez y entrará en Modo Combate durante 25 segundos, emitiendo humo cada 0.6s mientras corre a 1.3× velocidad e inflige 7 de daño."] },
+              { media: "MasRian8", preferGif: true, paragraphs: ["Derrotarlo activa un grito de terror personalizado, partículas verdes, 25 EXP y 5 murciélagos que se dispersan durante 5 segundos antes de explotar en fuegos artificiales morados, verdes y blancos."] }
+            ]
+          },
+          {
+            title: "4. Rutina Diaria y Voces Personalizadas",
+            blocks: [
+              { media: "MasRian9", preferGif: true, paragraphs: ["Mientras camina, Mas Rian habla ocasionalmente con voz aguda pidiendo su manzana verde. Por la noche abre puertas, busca una cama y duerme. Puedes despertarlo pacíficamente con el botón Wake Up."] }
+            ]
+          }
+        ],
+        installSteps: [
+          `Descarga ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) o ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
+          "Abre el archivo descargado para importar el Behavior Pack y Resource Pack en Minecraft Bedrock 1.26.70.",
+          `Crea o edita un mundo, activa ambos paquetes y enciende ${c("Beta APIs")} en Experiments.`,
+          `Invoca a Mas Rian con su huevo generador (o usa ${cmdCopy("/summon fz:mas_rian")}), recoge ${c("fz:green_apple")} o ${c("fz:christmas_gift")} e interactúa con él.`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      },
+      pt: {
+        subtitle: "O famoso meme indonésio de armadilha mediashare em lives, agora no Minecraft Bedrock.",
+        dlLabels: ["Atualização de Natal (v1.1.0)", "Original Com Letras (16 MB)", "Original Sem Letras (8 MB)"],
+        about: [
+          "Se você já viu streamers indonésios sendo trollados com doações de mediashare, já conhece exatamente a vibe desse meme. Inspirado na paródia viral de cosplay de bruxa verde (apelidado de \"Mas Rian\"), este add-on traz puro caos cômico para o seu mundo survival ou multiplayer.",
+          "Seja para trollar amigos em um Realm ou surpreender espectadores em uma live, Mas Rian vem com chapéu de bruxa 3D personalizado, dublagem original, IA de combate neutra, comportamento de sono estilo aldeão, um show musical completo de 43 segundos e o novo show de Natal de 20,4 segundos.",
+          "Testado e funcionando perfeitamente no Minecraft Bedrock 1.26.70 (também compatível com 1.21+)."
+        ],
+        expWarning: `IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar ${c("Beta APIs")} em World Settings &gt; Experiments. Se deixar desativado, a armadilha de Náusea da Maçã Verde, os itens do Presente de Natal, fogos de artifício e explosões de morcegos não funcionarão.`,
+        versionsIntro: "Escolha a versão ideal para o seu dispositivo (ative apenas uma versão por vez no mundo):",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Lançamento mais recente. Inclui o show clássico Defying Gravity e o novo show de Natal de 20,4s (${c("fz:christmas_gift")}) com fogos vermelhos e brancos.` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versão principal. Inclui letras flutuantes nítidas acima do Mas Rian durante a apresentação de 43 segundos." },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versão leve. Remove as letras flutuantes para um arquivo menor, ideal para celulares mais fracos." }
+        ],
+        features: [
+          {
+            title: "1. Modo Show (Unjuk Bakat — Clássico e Especial de Natal)",
+            blocks: [
+              { media: "MasRian2", preferGif: true, paragraphs: ["Dê ao Mas Rian uma Maçã Verde (ou maçã comum) para iniciar o show. Fumaça de fogueira e duas ondas de fogos roxos, verdes e brancos explodem ao redor dele antes de travar na pose invertida por 43 segundos cantando Defying Gravity. Durante o show ele fica 100% imune a dano e knockback, e ao terminar dropa 2 Maçãs Verdes."] },
+              { media: "MasRian3", preferGif: true, paragraphs: [`Interaja com Mas Rian usando um Presente de Natal (${c("fz:christmas_gift")}) para iniciar um show natalino de 20,4 segundos (${c("variant: 2")}, grade 16×16, 245 frames @ 12 FPS, proporção 3:4) com roupa de Papai Noel, fogos vermelhos e brancos e áudio paródia de "All I Want For Christmas Is You". Ao terminar, dropa 2× Presentes de Natal.`] }
+            ]
+          },
+          {
+            title: `2. Novos Itens: Maçã Verde (${c("fz:green_apple")}) e Presente de Natal (${c("fz:christmas_gift")})`,
+            blocks: [
+              { media: "MasRian4", preferGif: false, paragraphs: ["Dependendo do item que você segura ao se aproximar do Mas Rian, o botão de interação alterna entre o show clássico (segurando Maçã) e o Especial de Natal (segurando Presente de Natal)."] },
+              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>Maçã Verde (${c("fz:green_apple")}):</strong> Mas Rian dropa 1× ${c("fz:green_apple")} ao nascer e mais 2× após cada show clássico. Pode ser comida a qualquer momento mesmo com a fome cheia, causando Náusea II por 10 segundos.`] },
+              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>Presente de Natal (${c("fz:christmas_gift")}):</strong> Ícone pixel art personalizado 64×64. Dropa 1× ao nascer e 2× após o show de Natal. Segure por 0,8s para abrir com fogos vermelhos e brancos e 4 chances aleatórias (25% cada): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} de Veneno ou 1–3× ${c("minecraft:poisonous_potato")}.`] }
+            ]
+          },
+          {
+            title: "3. Combate Neutro com Fumaça e Morte Explosiva",
+            blocks: [
+              { media: "MasRian7", preferGif: true, paragraphs: ["Assim como um Golem de Ferro, Mas Rian é pacífico até ser atacado. Bata nele uma vez para ativar o Modo Combate por 25s, soltando fumaça a cada 0,6s enquanto corre a 1,3× velocidade e causa 7 de dano."] },
+              { media: "MasRian8", preferGif: true, paragraphs: ["Derrotá-lo ativa um grito de terror personalizado, partículas verdes, 25 EXP e 5 morcegos que se espalham por 5s antes de explodir em fogos roxos, verdes e brancos."] }
+            ]
+          },
+          {
+            title: "4. Rotina Diária e Falas Personalizadas",
+            blocks: [
+              { media: "MasRian9", preferGif: true, paragraphs: ["Enquanto anda, Mas Rian fala com voz aguda pedindo sua maçã verde de volta. À noite, abre portas, encontra uma cama e dorme. Você pode acordá-lo sem irritá-lo usando o botão Wake Up."] }
+            ]
+          }
+        ],
+        installSteps: [
+          `Baixe ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) ou ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
+          "Abra o arquivo baixado para importar o Behavior Pack e o Resource Pack no Minecraft Bedrock 1.26.70.",
+          `Crie ou edite um mundo, ative ambos os pacotes e ligue ${c("Beta APIs")} em Experiments.`,
+          `Invoque Mas Rian com seu Ovo Gerador (ou use ${cmdCopy("/summon fz:mas_rian")}), pegue ${c("fz:green_apple")} ou ${c("fz:christmas_gift")} e interaja com ele.`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      },
+      tl: {
+        subtitle: "Ang sikat na Indonesian streamer mediashare trap meme, nasa Minecraft Bedrock na ngayon.",
+        dlLabels: ["Christmas Update (v1.1.0)", "Original With Lyrics (16 MB)", "Original No Lyrics (8 MB)"],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: `MAHALAGA: Bago i-load ang iyong mundo, DAPAT mong i-ON ang ${c("Beta APIs")} sa World Settings &gt; Experiments. Kung naka-off ito, hindi gagana ang Green Apple nausea trap, Christmas Gift loot, fireworks, at bat explosions.`,
+        versionsIntro: "Piliin ang bersyon na akma sa iyong device (isang bersyon lang ang i-activate sa isang mundo):",
+        versions: MAS_RIAN_L10N.en.versions,
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: [
+          `I-download ang ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), o ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
+          "Buksan ang na-download na file upang ma-import ang Behavior Pack at Resource Pack sa Minecraft Bedrock 1.26.70.",
+          `Gumawa o mag-edit ng mundo, i-activate ang parehong pack, at i-ON ang ${c("Beta APIs")} sa Experiments.`,
+          `I-spawn si Mas Rian gamit ang Spawn Egg (o i-type ang ${cmdCopy("/summon fz:mas_rian")}), kunin ang ${c("fz:green_apple")} o ${c("fz:christmas_gift")}, at makipag-interact sa kanya.`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      },
+      vi: {
+        subtitle: "Meme bẫy mediashare nổi tiếng của streamer Indonesia, nay đã có mặt trong Minecraft Bedrock.",
+        dlLabels: ["Bản Cập Nhật Giáng Sinh (v1.1.0)", "Bản Gốc Có Lời (16 MB)", "Bản Gốc Không Lời (8 MB)"],
+        about: [
+          "Nếu bạn từng xem các streamer Indonesia bị troll bằng donate mediashare, chắc chắn bạn sẽ nhận ra ngay meme huyền thoại này. Lấy cảm hứng từ màn cosplay phù thủy xanh viral (biệt danh \"Mas Rian\"), add-on này mang đến sự hài hước hỗn loạn cho thế giới sinh tồn hoặc nhiều người chơi của bạn.",
+          "Dù dùng để troll bạn bè trong Realm hay tạo bất ngờ khi livestream, Mas Rian sở hữu mũ phù thủy 3D tùy chỉnh, lồng tiếng gốc, AI chiến đấu trung lập, hành vi ngủ giống dân làng, màn biểu diễn âm nhạc 43 giây và màn diễn Giáng Sinh 20,4 giây mới.",
+          "Đã kiểm tra hoạt động mượt mà trên Minecraft Bedrock 1.26.70 (tương thích cả 1.21+)."
+        ],
+        expWarning: `QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT ${c("Beta APIs")} trong World Settings &gt; Experiments. Nếu tắt, bẫy buồn nôn Táo Xanh, phần thưởng Quà Giáng Sinh, pháo hoa và dơi phát nổ sẽ không hoạt động.`,
+        versionsIntro: "Chọn phiên bản phù hợp với thiết bị của bạn (chỉ kích hoạt một phiên bản tại một thời điểm):",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Bản phát hành mới nhất. Bao gồm cả màn diễn Defying Gravity cổ điển lẫn màn diễn Ông Già Noel 20,4 giây (${c("fz:christmas_gift")}) với pháo hoa đỏ-trắng.` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Phiên bản chính. Hiển thị lời bài hát nổi sắc nét phía trên Mas Rian trong suốt 43 giây biểu diễn." },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Phiên bản nhẹ (Lite). Loại bỏ lời bài hát nổi để giảm dung lượng, tối ưu cho điện thoại cấu hình thấp." }
+        ],
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: [
+          `Tải xuống ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), hoặc ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) ở phần tải phía trên.`,
+          "Mở tệp vừa tải để nhập Behavior Pack và Resource Pack vào Minecraft Bedrock 1.26.70.",
+          `Tạo hoặc chỉnh sửa thế giới, kích hoạt cả hai gói và BẬT ${c("Beta APIs")} trong mục Experiments.`,
+          `Triệu hồi Mas Rian bằng Trứng Triệu Hồi (hoặc dùng lệnh ${cmdCopy("/summon fz:mas_rian")}), nhặt ${c("fz:green_apple")} hoặc ${c("fz:christmas_gift")} và tương tác với anh ấy.`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      },
+      th: {
+        subtitle: "มีมกับดักโดเนท mediashare สุดปั่นของสตรีมเมอร์อินโดนีเซีย มาอยู่ใน Minecraft Bedrock แล้ว",
+        dlLabels: ["อัปเดตคริสต์มาส (v1.1.0)", "เวอร์ชันมีเนื้อเพลง (16 MB)", "เวอร์ชันไม่มีเนื้อเพลง (8 MB)"],
+        about: [
+          "หากคุณเคยดูสตรีมเมอร์อินโดนีเซียโดนแกล้งด้วยโดเนท mediashare คุณจะเข้าใจความฮาของมีมนี้ทันที ได้แรงบันดาลใจจากคอสเพลย์แม่มดเขียวสุดไวรัล (ฉายา \"Mas Rian\") แอดออนนี้นำความปั่นป่วนสุดฮามาสู่โลกเอาชีวิตรอดหรือเล่นกับเพื่อนของคุณ",
+          "ไม่ว่าจะเอาไว้แกล้งเพื่อนใน Realm หรือเซอร์ไพรส์คนดูระหว่างสตรีม Mas Rian มาพร้อมหมวกแม่มด 3D เสียงพากย์ต้นฉบับ AI ต่อสู้แบบเป็นกลาง พฤติกรรมการนอนแบบชาวบ้าน โชว์ร้องเพลงเต็ม 43 วินาที และโชว์พิเศษคริสต์มาสใหม่ 20.4 วินาที",
+          "ทดสอบแล้วว่าทำงานลื่นไหลบน Minecraft Bedrock 1.26.70 (รองรับ 1.21+ ด้วย)"
+        ],
+        expWarning: `สำคัญ: ก่อนเข้าเล่นโลกของคุณ คุณต้องเปิดใช้งาน ${c("Beta APIs")} ใน World Settings &gt; Experiments หากปิดไว้ กับดักคลื่นไส้จากแอปเปิลเขียว ของรางวัลกล่องคริสต์มาส พลุเวที และค้างคาวระเบิดจะไม่ทำงาน`,
+        versionsIntro: "เลือกไฟล์เวอร์ชันที่เหมาะกับอุปกรณ์ของคุณ (เปิดใช้งานทีละหนึ่งเวอร์ชันเท่านั้น):",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `เวอร์ชันล่าสุด รวมทั้งโชว์คลาสสิก Defying Gravity และโชว์ซานตาคลอสพิเศษ 20.4 วินาที (${c("fz:christmas_gift")}) พร้อมพลุสีแดง-ขาว` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "เวอร์ชันหลัก มีเนื้อเพลงลอยเหนือหัว Mas Rian ตลอดการแสดง 43 วินาที" },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "เวอร์ชันเบา (Lite) ตัดเนื้อเพลงลอยออกเพื่อลดขนาดไฟล์ เหมาะสำหรับมือถือสเปกต่ำ" }
+        ],
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: [
+          `ดาวน์โหลดไฟล์ ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) หรือ ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) ด้านบน`,
+          "เปิดไฟล์ที่ดาวน์โหลดเพื่อนำเข้า Behavior Pack และ Resource Pack สู่ Minecraft Bedrock 1.26.70",
+          `สร้างหรือแก้ไขโลก เปิดใช้งานทั้งสองแพ็ก และเปิด ${c("Beta APIs")} ในเมนู Experiments`,
+          `เสก Mas Rian ด้วย Spawn Egg (หรือใช้คำสั่ง ${cmdCopy("/summon fz:mas_rian")}) เก็บ ${c("fz:green_apple")} หรือ ${c("fz:christmas_gift")} ที่ดรอป แล้วกดโต้ตอบเพื่อเริ่มการแสดง`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      },
+      ja: {
+        subtitle: "インドネシアの配信者メディアシェア罠ミームがMinecraft Bedrockに登場！",
+        dlLabels: ["クリスマスアップデート (v1.1.0)", "オリジナル歌詞あり版 (16 MB)", "オリジナル歌詞なし版 (8 MB)"],
+        about: [
+          "インドネシアのライブ配信者がメディアシェアのドネーションでトロールされるミームをご存知なら、このアドオンの雰囲気はすぐに分かるはずです。話題になった緑の魔女コスプレパロディ（通称「Mas Rian」）にインスパイアされた本アドオンは、サバイバルやマルチプレイの世界に純粋なコメディ的カオスをもたらします。",
+          "Realmで友達にドッキリを仕掛けたり、配信中に視聴者を驚かせたりするのに最適で、カスタム3D魔女帽子、オリジナル音声吹替、中立戦闘AI、村人風の睡眠行動、43秒間のフル歌唱パフォーマンス、さらに新しい20.4秒間のクリスマス限定ショーを搭載しています。",
+          "Minecraft Bedrock 1.26.70で動作確認済み（1.21+にも対応）。"
+        ],
+        expWarning: `重要：ワールドを読み込む前に、World Settings &gt; Experiments 内の ${c("Beta APIs")} を必ずオンにしてください。オフのままにすると、青リンゴの吐き気トラップ、クリスマスプレゼントの報酬、ステージ花火、動的ネームタグ、コウモリ爆発が機能しません。`,
+        versionsIntro: "お使いの端末に最適なバージョンをダウンロードしてください（ワールド内では1つのバージョンのみ有効にしてください）：",
+        versions: [
+          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `最新リリース。従来のDefying Gravityショーに加え、サンタ衣装と赤白の花火が上がる20.4秒間のクリスマス特別ショー（${c("fz:christmas_gift")}）を収録。` },
+          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "メイン版。43秒間のパフォーマンス中にMas Rianの頭上にピクセル調の歌詞が浮かび上がります。" },
+          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "軽量版。浮かぶ歌詞テキストを省いてファイルサイズを軽量化し、低スペック端末でも快適に動作します。" }
+        ],
+        features: [
+          {
+            title: "1. コンサートモード（Unjuk Bakat — 通常版 & クリスマス特別版）",
+            blocks: [
+              { media: "MasRian2", preferGif: true, paragraphs: ["Mas Rianに青リンゴ（または通常のリンゴ）を渡すとショーが始まります。焚き火の煙と2波の紫・緑・白の花火が打ち上がった後、逆立ち開脚ポーズで43秒間「Defying Gravity」を熱唱します。パフォーマンス中はダメージ・ノックバック完全無効となり、終了後に青リンゴを2個ドロップします。"] },
+              { media: "MasRian3", preferGif: true, paragraphs: [`クリスマスプレゼント（${c("fz:christmas_gift")}）を使ってMas Rianに話しかけると、サンタ衣装・赤白の花火・「All I Want For Christmas Is You」パロディ音声付きの20.4秒間クリスマス特別ショー（${c("variant: 2")}、16×16グリッド、245フレーム @ 12 FPS、3:4比率）が始まります。終了後にクリスマスプレゼントを2個ドロップします。`] }
+            ]
+          },
+          {
+            title: `2. 新アイテム：青リンゴ（${c("fz:green_apple")}）＆ クリスマスプレゼント（${c("fz:christmas_gift")}）`,
+            blocks: [
+              { media: "MasRian4", preferGif: false, paragraphs: ["Mas Rianに近づいた際に手に持っているアイテムによって、通常ショー（リンゴ所持時）とクリスマス特別ショー（クリスマスプレゼント所持時）のインタラクトボタンが切り替わります。"] },
+              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>青リンゴ（${c("fz:green_apple")}）：</strong>スポーン時に1個、通常ショー終了ごとに2個ドロップします。満腹時でもいつでも食べられますが、食べると10秒間吐き気II（Nausea II）を受けます。`] },
+              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>クリスマスプレゼント（${c("fz:christmas_gift")}）：</strong>64×64のカスタムピクセルアイコン付き。スポーン時に1個、クリスマスショー終了後に2個ドロップします。0.8秒長押しで開封すると赤白の花火と共に4種類のランダム報酬（各25%：${c("fz:green_apple")} 3〜10個、${c("minecraft:dirt")} 8〜64個、毒の${c("minecraft:splash_potion")} 1個、または${c("minecraft:poisonous_potato")} 1〜3個）が出現します。`] }
+            ]
+          },
+          {
+            title: "3. 中立スモーク戦闘 ＆ 爆発デス演出",
+            blocks: [
+              { media: "MasRian7", preferGif: true, paragraphs: ["アイアンゴーレムと同様、攻撃しない限り中立です。一度攻撃すると25秒間戦闘モードに入り、0.6秒ごとに煙を出しながらプレイヤーの1.3倍速で走り、1撃7ダメージを与えます。"] },
+              { media: "MasRian8", preferGif: true, paragraphs: ["倒すと専用の絶叫ボイス、緑の飛沫パーティクル、25 EXPとともに5匹のコウモリが出現し、5秒後に紫・緑・白の花火となって爆発します。"] }
+            ]
+          },
+          {
+            title: "4. 日常ルーティン ＆ カスタムボイス",
+            blocks: [
+              { media: "MasRian9", preferGif: true, paragraphs: ["歩き回りながら高い声で青リンゴを返すよう喋ります。夜になるとドアを開けて近くのベッドで眠り、Wake Upボタンで怒らせずに起こすことも可能です。"] }
+            ]
+          }
+        ],
+        installSteps: [
+          `上のダウンロード欄から ${c("MasRianChristmas.mcaddon")}、${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")}（16 MB）、または ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")}（8 MB）をダウンロードします。`,
+          "ダウンロードしたファイルを開き、Minecraft Bedrock 1.26.70にBehavior PackとResource Packをインポートします。",
+          `ワールドを作成または編集し、両方のパックを有効化してExperiments内の ${c("Beta APIs")} をオンにします。`,
+          `スポーンエッグ（またはコマンド ${cmdCopy("/summon fz:mas_rian")}）でMas Rianを召喚し、ドロップした ${c("fz:green_apple")} や ${c("fz:christmas_gift")} を拾ってインタラクトしてください。`
+        ],
+        changelog: MAS_RIAN_L10N.en.changelog,
+        credits: MAS_RIAN_L10N.en.credits
+      }
+    });
+
+    Object.assign(OR_PVP_L10N, {
+      ms: {
+        subtitle: "Meme Pengambilan GRW Team • Pengimport Struktur MC Bedrock",
+        dlLabels: ["Pautan Terus (MediaFire)"],
+        about: [
+          "Bawa meme lagenda Minecraft \"Or PvP Boss\" oleh GRW Team terus ke dunia Minecraft Bedrock anda!",
+          "Dalam video pengambilan asal GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), kesilapan command block pada babak \"Or PvP Boss\" mencetuskan tindak balas berantai yang kelakar apabila setiap zombi yang muncul memijak pressure plate yang sama berulang kali."
+        ],
+        howToUse: [
+          "Pastikan Cheats diaktifkan dalam tetapan dunia anda.",
+          `Buka sembang dalam permainan dan jalankan: ${cmdCopy("/function orpvpboss")}`,
+          `Struktur yang dibina semula akan muncul secara automatik di sebelah watak anda pada koordinat ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Di dalam struktur yang muncul, terdapat kawalan terbina dalam untuk menguruskan kekacauan dengan mudah:",
+        settings: [
+          { title: "Reset Structure", desc: "Memulihkan keseluruhan binaan kembali ke keadaan asal yang bersih serta-merta." },
+          { title: "Eliminate Excess Zombies", desc: "Menghapuskan zombi yang berlebihan dengan pantas apabila tindak balas berantai terlalu sesak." },
+          { title: "Quick Game Mode Switch", desc: "Tukar mod permainan dengan mudah tanpa menaip arahan." }
+        ],
+        rules: OR_PVP_L10N.id.rules,
+        credits: "Dibina semula dari awal, 100% diinspirasikan oleh video meme pengambilan asal \"Or PvP Boss\" oleh GRW Team."
+      },
+      es: {
+        subtitle: "Meme de Reclutamiento de GRW Team • Importador de Estructuras MC Bedrock",
+        dlLabels: ["Enlace Directo (MediaFire)"],
+        about: [
+          "¡Trae el icónico meme de Minecraft \"Or PvP Boss\" de GRW Team directamente a tu mundo de Bedrock!",
+          "En el video original de reclutamiento de GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), un error de bloque de comandos en la escena \"Or PvP Boss\" provocó una divertida reacción en cadena donde cada zombi pisaba la misma placa de presión una y otra vez."
+        ],
+        howToUse: [
+          "Asegúrate de que los Trucos (Cheats) estén activados en la configuración de tu mundo.",
+          `Abre el chat del juego y ejecuta: ${cmdCopy("/function orpvpboss")}`,
+          `La estructura recreada aparecerá automáticamente junto a tu personaje en la coordenada ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Dentro de la estructura generada encontrarás controles integrados para gestionar el caos fácilmente:",
+        settings: [
+          { title: "Reset Structure", desc: "Restaura al instante toda la construcción a su estado limpio original." },
+          { title: "Eliminate Excess Zombies", desc: "Elimina rápidamente el exceso de zombis cuando la reacción en cadena se llena demasiado." },
+          { title: "Quick Game Mode Switch", desc: "Cambia entre modos de juego sin esfuerzo y sin escribir comandos." }
+        ],
+        rules: OR_PVP_L10N.en.rules,
+        credits: "Recreado desde cero, 100% inspirado en el video meme original de reclutamiento \"Or PvP Boss\" de GRW Team."
+      },
+      pt: {
+        subtitle: "Meme de Recrutamento da GRW Team • Importador de Estruturas MC Bedrock",
+        dlLabels: ["Link Direto (MediaFire)"],
+        about: [
+          "Traga o icônico meme de Minecraft \"Or PvP Boss\" da GRW Team diretamente para o seu mundo Bedrock!",
+          "No vídeo original de recrutamento da GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), um erro de command block na cena \"Or PvP Boss\" causou uma reação em cadeia hilária em que cada zumbi pisava na mesma placa de pressão repetidamente."
+        ],
+        howToUse: [
+          "Certifique-se de que os Cheats estejam ativados nas configurações do seu mundo.",
+          `Abra o chat do jogo e execute: ${cmdCopy("/function orpvpboss")}`,
+          `A estrutura recriada aparecerá automaticamente ao lado do seu personagem na coordenada ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Dentro da estrutura gerada há controles integrados para gerenciar o caos facilmente:",
+        settings: [
+          { title: "Reset Structure", desc: "Restaura instantaneamente toda a construção ao estado original limpo." },
+          { title: "Eliminate Excess Zombies", desc: "Limpa rapidamente o excesso de zumbis quando a reação em cadeia fica lotada demais." },
+          { title: "Quick Game Mode Switch", desc: "Alterne entre modos de jogo facilmente sem digitar comandos." }
+        ],
+        rules: OR_PVP_L10N.en.rules,
+        credits: "Recriado do zero, 100% inspirado no vídeo meme original de recrutamento \"Or PvP Boss\" da GRW Team."
+      },
+      tl: {
+        subtitle: "GRW Team Recruitment Meme • MC Bedrock Structure Importer",
+        dlLabels: ["Direct Link (MediaFire)"],
+        about: OR_PVP_L10N.en.about,
+        howToUse: [
+          "Siguraduhing naka-enable ang Cheats sa iyong world settings.",
+          `Buksan ang in-game chat at i-type ang: ${cmdCopy("/function orpvpboss")}`,
+          `Awtomatikong lalabas ang structure sa tabi mismo ng iyong character sa coordinate na ${c("Z = +1")}.`
+        ],
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
+        rules: OR_PVP_L10N.en.rules,
+        credits: OR_PVP_L10N.en.credits
+      },
+      vi: {
+        subtitle: "Meme Tuyển Dụng GRW Team • Trình Nhập Cấu Trúc MC Bedrock",
+        dlLabels: ["Link Trực Tiếp (MediaFire)"],
+        about: [
+          "Mang meme Minecraft huyền thoại \"Or PvP Boss\" của GRW Team vào thẳng thế giới Bedrock của bạn!",
+          "Trong video tuyển dụng gốc của GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), một lỗi command block ở cảnh \"Or PvP Boss\" đã gây ra phản ứng dây chuyền cực hài hước khi mỗi zombie xuất hiện lại giẫm lên chính tấm áp lực đó."
+        ],
+        howToUse: [
+          "Đảm bảo đã bật Cheats trong cài đặt thế giới của bạn.",
+          `Mở khung chat trong game và chạy lệnh: ${cmdCopy("/function orpvpboss")}`,
+          `Cấu trúc được tái tạo sẽ tự động xuất hiện ngay cạnh nhân vật của bạn tại tọa độ ${c("Z = +1")}.`
+        ],
+        settingsIntro: "Bên trong cấu trúc có sẵn các nút điều khiển tích hợp giúp bạn dễ dàng kiểm soát sự hỗn loạn:",
+        settings: [
+          { title: "Reset Structure", desc: "Khôi phục ngay toàn bộ công trình về trạng thái sạch ban đầu." },
+          { title: "Eliminate Excess Zombies", desc: "Dọn sạch nhanh lượng zombie quá tải khi phản ứng dây chuyền quá đông." },
+          { title: "Quick Game Mode Switch", desc: "Chuyển đổi chế độ chơi nhanh chóng mà không cần gõ lệnh." }
+        ],
+        rules: OR_PVP_L10N.en.rules,
+        credits: "Được tái tạo từ đầu, lấy cảm hứng 100% từ video meme tuyển dụng gốc \"Or PvP Boss\" của GRW Team."
+      },
+      th: {
+        subtitle: "มีมรับสมัครงาน GRW Team • ตัวนำเข้าโครงสร้าง MC Bedrock",
+        dlLabels: ["ลิงก์ตรง (MediaFire)"],
+        about: [
+          "นำมีม Minecraft สุดโด่งดัง \"Or PvP Boss\" โดย GRW Team มาไว้ในโลก Bedrock ของคุณโดยตรง!",
+          "ในวิดีโอรับสมัครงานต้นฉบับของ GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\") ความผิดพลาดของบล็อกคำสั่งในฉาก \"Or PvP Boss\" ทำให้ซอมบี้ที่เกิดใหม่เหยียบแป้นเหยียบเดิมซ้ำๆ จนเต็มพื้นที่พร้อมข้อความ \"Or PvP Boss\" เด้งรัวๆ"
+        ],
+        howToUse: [
+          "ตรวจสอบให้แน่ใจว่าได้เปิด Cheats ในการตั้งค่าโลกของคุณแล้ว",
+          `เปิดแชตในเกมแล้วพิมพ์คำสั่ง: ${cmdCopy("/function orpvpboss")}`,
+          `โครงสร้างที่สร้างขึ้นใหม่จะปรากฏขึ้นข้างตัวละครของคุณทันทีที่พิกัด ${c("Z = +1")}`
+        ],
+        settingsIntro: "ภายในโครงสร้างมีปุ่มควบคุมในตัวเพื่อให้จัดการความวุ่นวายได้อย่างง่ายดาย:",
+        settings: [
+          { title: "Reset Structure", desc: "รีเซ็ตสิ่งปลูกสร้างทั้งหมดกลับสู่สภาพเดิมที่สะอาดทันที" },
+          { title: "Eliminate Excess Zombies", desc: "กำจัดซอมบี้ที่ล้นเกินอย่างรวดเร็วเมื่อเกิดปฏิกิริยาลูกโซ่มากเกินไป" },
+          { title: "Quick Game Mode Switch", desc: "สลับโหมดเกมได้อย่างสะดวกโดยไม่ต้องพิมพ์คำสั่ง" }
+        ],
+        rules: OR_PVP_L10N.en.rules,
+        credits: "สร้างขึ้นใหม่ทั้งหมด โดยได้รับแรงบันดาลใจ 100% จากวิดีโอมีมรับสมัครงานต้นฉบับ \"Or PvP Boss\" โดย GRW Team"
+      },
+      ja: {
+        subtitle: "GRW Team 募集ミーム • MC Bedrock ストラクチャーインポーター",
+        dlLabels: ["ダイレクトリンク (MediaFire)"],
+        about: [
+          "GRW Teamによる伝説的なMinecraftミーム「Or PvP Boss」をあなたのBedrockワールドにそのまま再現！",
+          "GRW Teamの元祖募集動画（「Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...」）において、「Or PvP Boss」のシーンでコマンドブロックのミスが発生し、スポーンしたゾンビが同じ感圧板を踏み続けてゾンビとタイトル表示が無限増殖する爆笑の連鎖反応を引き起こしました。"
+        ],
+        howToUse: [
+          "ワールド設定でチート（Cheats）が有効になっていることを確認してください。",
+          `ゲーム内チャットを開いて次のコマンドを実行します： ${cmdCopy("/function orpvpboss")}`,
+          `再現されたストラクチャーがプレイヤーのすぐ隣（座標 ${c("Z = +1")}）に自動生成されます。`
+        ],
+        settingsIntro: "生成されたストラクチャー内部には、カオスを簡単に管理できる内蔵コントロールが備わっています：",
+        settings: [
+          { title: "Reset Structure", desc: "建築物全体を瞬時に元の綺麗な状態へリセットします。" },
+          { title: "Eliminate Excess Zombies", desc: "連鎖反応で増えすぎたゾンビを素早く一掃します。" },
+          { title: "Quick Game Mode Switch", desc: "コマンドを入力せずにゲームモードを簡単に切り替えられます。" }
+        ],
+        rules: OR_PVP_L10N.en.rules,
+        credits: "GRW Teamによる元祖「Or PvP Boss」募集ミーム動画に100%インスパイアされてゼロから再制作しました。"
+      }
+    });
 
     let currentLang = "en";
 
@@ -922,13 +1825,13 @@
         if (!raw) continue;
         let base = raw.toLowerCase().split("-")[0];
         if (base === "fil") base = "tl";
-        if (I18N[base]) return base;
+        if (UI_TEXT[base]) return base;
       }
       return "en";
     }
 
     function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+      return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.en[key] || key;
     }
 
     function renderLanguageMenu() {
@@ -971,7 +1874,7 @@
     }
 
     function selectLanguage(code) {
-      if (!I18N[code]) return;
+      if (!UI_TEXT[code]) return;
       currentLang = code;
       const menu = document.getElementById("lang-dropdown-menu");
       if (menu) menu.classList.add("hidden");
@@ -1027,7 +1930,7 @@
     });
 
     /* =========================================================================
-       2. EPHEMERAL IN-MEMORY MIGRATION BANNER CONTROLS (NO STORAGE PERSISTENCE)
+       3. EPHEMERAL IN-MEMORY MIGRATION BANNER CONTROLS (NO STORAGE PERSISTENCE)
        ========================================================================= */
     function toggleMigrationExpand(expand) {
       const collapsed = document.getElementById("migration-collapsed");
@@ -1041,8 +1944,6 @@
       }
     }
 
-    // Hides the banner in DOM memory only for the current view;
-    // refreshing or revisiting the site will always show it again.
     function dismissMigrationBanner() {
       const banner = document.getElementById("migration-banner");
       if (banner) {
@@ -1056,14 +1957,13 @@
     }
 
     /* =========================================================================
-       3. ADD-ON PROJECTS DATABASE
+       4. ADD-ON PROJECTS DATABASE
        ========================================================================= */
     const ADDONS = [
       {
         id: "mas-rian-unjuk-bakat",
         cardTitle: "MAS RIAN UNJUK BAKAT",
         detailTitle: "[ADD-ON] MAS RIAN: UNJUK BAKAT",
-        subtitle: "The infamous Indonesian streamer mediashare trap meme, now in Minecraft Bedrock.",
         image: "mas-rian.jpg",
         category: "ADD-ON",
         isMyCreation: true,
@@ -1072,171 +1972,16 @@
         mcVersion: "Bedrock 1.26.70 / 1.21+",
         latestRelease: "v1.1.0 (Christmas Update)",
         fileFormat: ".mcaddon (BP + RP)",
-
-        directDownloads: [
-          {
-            label: "Christmas Update (v1.1.0)",
-            url: "https://www.mediafire.com/file/v32ww7y3rygnex8/MasRianChristmas.mcaddon/file"
-          },
-          {
-            label: "Original With Lyrics (16 MB)",
-            url: "https://www.mediafire.com/file/xizikq3n6i5zgrj/MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon/file"
-          },
-          {
-            label: "Original No Lyrics (8 MB)",
-            url: "https://www.mediafire.com/file/j4bfr34g4ktz58i/MasRian_UnjukBakat_v1.0.0_No_Lyrics.mcaddon/file"
-          }
+        directUrls: [
+          "https://www.mediafire.com/file/v32ww7y3rygnex8/MasRianChristmas.mcaddon/file",
+          "https://www.mediafire.com/file/xizikq3n6i5zgrj/MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon/file",
+          "https://www.mediafire.com/file/j4bfr34g4ktz58i/MasRian_UnjukBakat_v1.0.0_No_Lyrics.mcaddon/file"
         ],
         curseforgeUrl: "https://www.curseforge.com/minecraft-bedrock/addons/mas-rian-unjuk-bakat-defying-gravity-meme",
         mcpedlUrl: "",
-
-        aboutParagraphs: [
-          "If you have ever watched Indonesian livestreamers get trolled with mediashare donations, you already know the exact vibe of this meme. Inspired by the viral green witch cosplay parody (nicknamed \"Mas Rian\" by the local internet community), this add-on brings pure comedic chaos straight into your survival or multiplayer world.",
-          "Whether you want to prank friends on a realm or surprise viewers during a stream, Mas Rian comes with a custom 3D witch hat, original voice dubbing, neutral combat AI, villager-style sleeping behavior, a full 43-second musical performance, and the new 20.4-second Christmas Update show.",
-          "Tested and working smoothly on Minecraft Bedrock 1.26.70 (also compatible with 1.21+)."
-        ],
-
-        experimental: {
-          image: "MasRian1",
-          text: "IMPORTANT: Before loading your world, you MUST turn ON Beta APIs under World Settings > Experiments. If you leave it off, the Green Apple nausea trap, Christmas Gift loot, stage fireworks, dynamic nametags, and custom bat explosions will not work."
-        },
-
-        versions: [
-          {
-            file: "MasRianChristmas.mcaddon (v1.1.0 Christmas Update)",
-            desc: "Latest release. Includes both the classic Defying Gravity show and the new 20.4-second Santa Claus Christmas performance (fz:christmas_gift) with red-and-white fireworks."
-          },
-          {
-            file: "MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon (16 MB)",
-            desc: "Main version. Includes crisp, pixel-sharp floating lyrics above Mas Rian during his 43-second performance."
-          },
-          {
-            file: "MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon (8 MB)",
-            desc: "Lite version. Removes the floating lyric text for a lighter file size, ideal for low-end mobile devices."
-          }
-        ],
-
-        keyFeatures: [
-          {
-            title: "1. Concert Mode (Unjuk Bakat)",
-            media: ["MasRian2"],
-            paragraphs: [
-              "Give Mas Rian a Green Apple (or a regular apple) to start the show. Campfire smoke and two waves of purple, green, and white fireworks will burst around him before he locks into his cursed upside-down split pose for 43 seconds of Defying Gravity. While performing, his green nametag disappears, his idle voice mutes completely, and he becomes 100% immune to all damage and knockback. Once the song finishes, he drops 2 Green Apples as a reward."
-            ]
-          },
-          {
-            title: "2. Christmas Special Concert Mode (v1.1.0 Update)",
-            media: ["MasRian3"],
-            paragraphs: [
-              "Interact with Mas Rian using a Christmas Gift (fz:christmas_gift) to trigger a special 20.4-second Christmas performance (16×16 flipbook grid, 245 frames @ 12 FPS) featuring a Santa Claus costume, red-and-white fireworks, and parody audio of 'All I Want For Christmas Is You'. Once the show ends, Mas Rian drops 2× Christmas Gifts as a reward."
-            ]
-          },
-          {
-            title: "3. New Items: Green Apple (fz:green_apple) & Christmas Gift (fz:christmas_gift)",
-            media: ["MasRian4"],
-            paragraphs: [
-              "Mas Rian drops 1 Green Apple and 1 Christmas Gift the moment he spawns, and 2 more after each corresponding show. Players can eat the Green Apple anytime even with a full hunger bar, though doing so hits you with Nausea II for 10 seconds.",
-              "Holding the Christmas Gift for 0.8 seconds triggers red-and-white fireworks and grants 1 of 4 random loot drops (25% chance each): 3–10× Green Apples, 8–64× Dirt Blocks, 1× Splash Potion of Poison, or 1–3× Poisonous Potatoes."
-            ]
-          },
-          {
-            title: "4. Neutral Smoke Combat & Explosive Death",
-            media: ["MasRian5", "MasRian6"],
-            paragraphs: [
-              "Just like an Iron Golem, Mas Rian is peaceful unless provoked. Hit him once and he enters Combat Mode for 25 seconds, emitting continuous smoke bursts every 0.6s around his body while sprinting at 1.3× player speed and dealing 7 damage per hit.",
-              "Defeating him triggers a custom horror death scream (\"NOOOOOOO! DON'T TAKE MY GREEN APPLE AWAY!\"), green splash particles, 25 EXP, and spawns 5 bats that scatter for 5 seconds before exploding into purple, green, and white fireworks."
-            ]
-          },
-          {
-            title: "5. Daily Routine & Custom Voice Lines",
-            media: ["MasRian7"],
-            paragraphs: [
-              "While roaming around, Mas Rian occasionally speaks in a high-pitched chipmunk voice asking for his green apple back. At night, he opens doors, finds the nearest bed, and lies down to sleep. You can wake him up peacefully without angering him using the Wake Up interaction button, or let him wake up on his own at sunrise."
-            ]
-          }
-        ],
-
-        installSteps: [
-          "Download the desired .mcaddon file (Christmas Update v1.1.0, 16 MB Lyrics, or 8 MB No-Lyrics) from the Download section above.",
-          "Open the downloaded file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.26.70.",
-          "Create or edit a world, activate both packs, and turn ON Beta APIs under Experiments.",
-          "Spawn Mas Rian using his Spawn Egg (or run <code onclick=\"playMcClick(); copyCommand('/summon fz:mas_rian');\" title=\"Click to copy\" class=\"font-code bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] text-xs px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition\">/summon fz:mas_rian</code>), pick up the Green Apple or Christmas Gift he drops, and interact with him to start the show."
-        ],
-
-        changelog: [
-          {
-            version: "[1.1.0] - 2026-12-14 (Christmas Update)",
-            groups: [
-              {
-                label: "Added",
-                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
-                items: [
-                  "Mode Unjuk Bakat Spesial Natal (variant: 2): Interaksi dengan Mas Rian menggunakan Kado Natal memicu pertunjukan spesial Natal berdurasi 20,4 detik (grid 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus dan audio parodi \"All I Want For Christmas Is You\".",
-                  "Item Baru — Kado Natal (fz:christmas_gift): Ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk; otomatis drop 1× saat Mas Rian pertama kali di-spawn serta drop 2× setelah pertunjukan Natal selesai.",
-                  "Mekanik Buka Kado (Tahan 0,8 detik): Memunculkan ledakan kembang api merah-putih dan memberikan 4 peluang loot acak (masing-masing 25%): 3–10× Apel Hijau (fz:green_apple), 8–64× Dirt Block, 1× Splash Potion of Poison, atau 1–3× Poisonous Potato.",
-                  "Efek Kembang Api Natal: Menambahkan ledakan kembang api bertema Merah & Putih saat pertunjukan Natal dimulai maupun selesai.",
-                  "Dukungan Bahasa (.lang): Menambahkan lokalisasi nama item fz:christmas_gift dan tombol interaksi Natal pada id_ID.lang serta en_US.lang."
-                ]
-              },
-              {
-                label: "Changed",
-                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
-                items: [
-                  "Kembang Api Penutup Mode Klasik: Pertunjukan reguler Defying Gravity (variant: 1) kini juga memunculkan ledakan kembang api ungu-hijau-putih saat animasi selesai.",
-                  "Penyeimbangan Volume Audio (christmas.ogg): Menyamakan level loudness audio lagu Natal agar seimbang dengan audio lagu utama (nyanyi.ogg).",
-                  "Pack Icon & Identitas Rilis: Memperbarui pack_icon.png ke edisi Christmas Update, memperbarui UUID & versi manifest.json ke 1.1.0, serta memperbarui tautan resmi ke https://firzaozft.github.io/#home."
-                ]
-              },
-              {
-                label: "Fixed",
-                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
-                items: [
-                  "Memperbaiki bug desync saat membuka Kado Natal pertama dalam satu stack yang menyebabkan loot gagal keluar (dipindahkan ke siklus onConsume dengan komponen minecraft:food bernilai 0 nutrisi)."
-                ]
-              }
-            ]
-          },
-          {
-            version: "[1.0.0] - 2026-12-09 (Original Release — No Lyrics / Lite Version)",
-            groups: [
-              {
-                label: "Added",
-                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
-                items: [
-                  "Rilis Perdana Varian Lite (~8 MB): Versi ringan tanpa teks lirik melayang untuk performa stabil di perangkat mobile berspesifikasi rendah.",
-                  "Entity Mas Rian (fz:mas_rian): Model 3D topi penyihir kustom (geometry.mas_rian) dengan proporsi player (0.9375), AI dweller desa, ambient voice kustom, serta animasi tidur khusus (animation.mas_rian.sleep).",
-                  "Mode Unjuk Bakat (variant: 1): Interaksi menggunakan Apel Hijau atau apel biasa memicu asap campfire, dua gelombang kembang api ungu-hijau-putih, dan pertunjukan flipbook partikel 43 detik (grid 23×23, 520 frame @ 12 FPS, rasio 1:1) dengan lagu parodi \"Defying Gravity\", kebal damage/knockback, nametag tersembunyi sementara, serta drop 2× Apel Hijau setelah selesai.",
-                  "Item Apel Hijau (fz:green_apple): Drop 1× saat Mas Rian spawn; dapat dimakan kapan saja walau hunger bar penuh dengan efek jebakan Nausea II selama 10 detik.",
-                  "AI Kombat Netral & Sekuens Kematian: Masuk mode marah selama 25 detik saat diserang (7 damage, kecepatan 1,3×, dengan partikel letupan asap tiap 0,6 detik); saat mati memutar suara teriakan kustom, percikan hijau, 25 EXP, serta memunculkan 5 kelelawar yang menyebar selama 5 detik sebelum meledak menjadi kembang api ungu-hijau-putih."
-                ]
-              }
-            ]
-          },
-          {
-            version: "[1.0.0] - 2026-12-09 (Original Release — With Lyrics Version)",
-            groups: [
-              {
-                label: "Added",
-                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
-                items: [
-                  "Rilis Perdana Varian Utama (~16 MB): Memuat seluruh fitur, model 3D, audio, item fz:green_apple, AI kombat, dan mekanik kematian yang sama dengan versi No Lyrics, ditambah tampilan lirik lagu melayang di atas Mas Rian selama pertunjukan Defying Gravity 43 detik berlangsung."
-                ]
-              }
-            ]
-          }
-        ],
-
-        creditsList: [
-          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
-          "Parody Note: \"Mas Rian\" is a purely fictional parody nickname created by the Indonesian meme community, not the real name of the original cosplayer.",
-          "Base Texture Credit: Base Elphaba outfit texture adapted from Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) with custom facial edits, 3D hat model, Green Apple & Christmas Gift items, animations, voice recordings, and scripts by Firza OZFT.",
-          "For Content Creators & Streamers: You are free to showcase this add-on or use it to prank friends in your videos and streams. Just credit Firza OZFT, tag @firza.ozft, and link back to this official CurseForge page. Do not re-upload or create direct mirror download links."
-        ],
-
-        // 11 Gallery items: MasRian8..MasRian16 (9 older, 8=oldest..16) + MasRian17..MasRian18 (2 newest, 18=newest)
+        experimentalImage: "MasRian1",
+        // 11 Gallery items: MasRian10..MasRian18 (9 older, 10=oldest..18) + MasRian19..MasRian20 (2 newest, 20=newest)
         galleryOldestFirst: [
-          "MasRian8",
-          "MasRian9",
           "MasRian10",
           "MasRian11",
           "MasRian12",
@@ -1245,14 +1990,15 @@
           "MasRian15",
           "MasRian16",
           "MasRian17",
-          "MasRian18"
+          "MasRian18",
+          "MasRian19",
+          "MasRian20"
         ]
       },
       {
         id: "sweet-potato-cat",
         cardTitle: "SWEET POTATO CAT",
         detailTitle: "[ADD-ON] SWEET POTATO CAT",
-        subtitle: "Reviewed Add-on • Redirect to Official CurseForge",
         image: "sweet-potato.jpg",
         category: "ADD-ON",
         isMyCreation: false,
@@ -1262,7 +2008,6 @@
         id: "or-pvp-boss",
         cardTitle: "OR PVP BOSS",
         detailTitle: "[ADD-ON] OR PVP BOSS STRUCTURE IMPORTER",
-        subtitle: "GRW Team Recruitment Meme • MC Bedrock Structure Importer",
         image: "or-pvp-boss.jpg",
         category: "ADD-ON",
         isMyCreation: true,
@@ -1271,53 +2016,14 @@
         mcVersion: "Bedrock 1.21+ / 1.26+",
         latestRelease: "v1.0",
         fileFormat: ".mcpack Structure Importer",
-
-        directDownloads: [
-          {
-            label: "Direct Link (MediaFire)",
-            url: "https://www.mediafire.com/file/q29kdlunn7lwxpp/orpvpboss_behaviorpack.mcpack/file"
-          }
+        directUrls: [
+          "https://www.mediafire.com/file/q29kdlunn7lwxpp/orpvpboss_behaviorpack.mcpack/file"
         ],
         curseforgeUrl: "https://www.curseforge.com/minecraft-bedrock/addons/or-pvp-boss-structure-addons",
         mcpedlUrl: "",
-
-        aboutParagraphs: [
-          "Bring the iconic \"Or PvP Boss\" Minecraft meme by GRW Team straight into your own Bedrock world!",
-          "In the original GRW Team recruitment video (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), a command-block mishap during the \"Or PvP Boss\" scene triggered a hilarious chain reaction, every spawned zombie stepped right back onto the same pressure plate, flooding the area with zombies while endlessly spamming the \"Or PvP Boss\" title across the screen."
-        ],
         aboutImage: "OrPvPboss1",
-
-        howToUseSteps: [
-          "Make sure Cheats are enabled in your world settings.",
-          "Open the in-game chat and run: <code onclick=\"playMcClick(); copyCommand('/function orpvpboss');\" title=\"Click to copy\" class=\"font-code bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] text-xs px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition\">/function orpvpboss</code>",
-          "The recreated structure will automatically spawn right next to your character at coordinate Z = +1."
-        ],
-
-        structureSettingsIntro: "Inside the spawned structure, you will find built-in controls to manage the chaos easily:",
-        structureSettings: [
-          {
-            title: "Reset Structure",
-            desc: "Instantly restore the entire build back to its clean, original state."
-          },
-          {
-            title: "Eliminate Excess Zombies",
-            desc: "Quickly clear out overflowing zombies whenever the chain reaction gets too crowded."
-          },
-          {
-            title: "Quick Game Mode Switch",
-            desc: "Toggle between game modes effortlessly without typing commands."
-          }
-        ],
         settingsImage: "OrPvPboss2",
-
-        rules: {
-          allowed: "Feel free to edit the in-game title text, or modify and remix the building design for your own gameplay, videos, and content.",
-          prohibited: "Do NOT re-upload, mirror (share alternative download links), rebrand, or redistribute this add-on. Extracting, reusing, or redistributing the add-on's internal systems, including the function files, command mechanisms, and built-in reset/control systems, is not allowed under the project license."
-        },
-
-        creditsText: "Recreated from scratch, 100% inspired by the original \"Or PvP Boss\" recruitment meme video by GRW Team.",
         youtubeEmbedUrl: "https://www.youtube.com/embed/Mx0iYQ-Zg0s",
-
         // 7 Gallery items: OrPvPboss3 (newest) to OrPvPboss9 (oldest)
         galleryNewestFirst: [
           "OrPvPboss3",
@@ -1332,7 +2038,7 @@
     ];
 
     /* =========================================================================
-       4. ZERO-DELAY MINECRAFT UI CLICK & CAT DEATH AUDIO ENGINES (DEFAULT ON)
+       5. ZERO-DELAY MINECRAFT UI CLICK & CAT DEATH AUDIO ENGINES (DEFAULT ON)
        ========================================================================= */
     const baseClickAudio = new Audio(SITE_CONFIG.clickSoundFile);
     baseClickAudio.preload = "auto";
@@ -1420,7 +2126,7 @@
     }
 
     /* =========================================================================
-       5. TAB NAVIGATION, FILTERING & GRID RENDERER
+       6. TAB NAVIGATION, FILTERING & GRID RENDERER
        ========================================================================= */
     let currentTab = "home";
     let currentFilter = "ALL";
@@ -1485,7 +2191,6 @@
         <div class="w-full h-full upload-fallback flex flex-col items-center justify-center p-3 text-center">
           <div class="border-2 border-[#F6BE16] rounded-lg px-3 py-2 bg-black/85 shadow-lg">
             <p class="font-pixel text-[9px] sm:text-[10px] text-[#F6BE16] break-all">${filename}</p>
-            <p class="text-[11px] text-zinc-300 mt-1">16:9 Thumbnail</p>
           </div>
         </div>
       `;
@@ -1523,7 +2228,6 @@
 
       const displayList = items.map(item => ({ ...item, isComingSoon: false }));
 
-      // Add Coming Soon cards in Review Archive
       if (currentTab === "archive" && activeCat === "ALL" && !searchText) {
         for (let i = 0; i < 2; i++) {
           displayList.push({
@@ -1535,7 +2239,6 @@
         }
       }
 
-      // Add Coming Soon card in My Creations
       if (currentTab === "creations" && activeCat === "ALL" && !searchText) {
         displayList.push({
           id: "creations-soon-0",
@@ -1548,8 +2251,8 @@
       if (displayList.length === 0) {
         container.innerHTML = `
           <div class="col-span-full bg-[#111111] rounded-xl border-2 border-[#0D0D0D] p-8 text-center">
-            <p class="font-pixel text-xs text-[#F6BE16]">NOT FOUND</p>
-            <p class="text-xs text-zinc-400 mt-2">Try another keyword or category filter.</p>
+            <p class="font-pixel text-xs text-[#F6BE16]">${t("notFoundTitle")}</p>
+            <p class="text-xs text-zinc-400 mt-2">${t("notFoundDesc")}</p>
           </div>
         `;
         return;
@@ -1605,7 +2308,7 @@
     }
 
     /* =========================================================================
-       6. SMART MEDIA EXTENSION FALLBACK + SEPARATE ZOOM LIGHTBOXES + SORTABLE GALLERY
+       7. SMART MEDIA EXTENSION FALLBACK + SEPARATE ZOOM LIGHTBOXES + SORTABLE GALLERY
        ========================================================================= */
     function handleSmartMediaError(imgEl, baseName, preferGif) {
       const order = preferGif ? ["gif", "jpg", "png"] : ["jpg", "png", "gif"];
@@ -1622,20 +2325,20 @@
       return preferGif ? `${baseName}.gif` : `${baseName}.jpg`;
     }
 
-    // --- SEPARATE MODAL 1: SINGLE DESCRIPTION IMAGE ZOOM (#descZoomModal) ---
-    function openDescZoom(imgSrc) {
+    // --- SEPARATE MODAL 1: SINGLE DESCRIPTION IMAGE ZOOM (#descLightbox) ---
+    function openDescLightbox(imgSrc) {
       if (!imgSrc) return;
-      const zoomImg = document.getElementById("desc-zoom-img");
+      const zoomImg = document.getElementById("desc-lightbox-img");
       zoomImg.src = imgSrc;
-      document.getElementById("descZoomModal").classList.remove("hidden");
+      document.getElementById("descLightbox").classList.remove("hidden");
     }
 
-    function closeDescZoom() {
-      document.getElementById("descZoomModal").classList.add("hidden");
-      document.getElementById("desc-zoom-img").src = "";
+    function closeDescLightbox() {
+      document.getElementById("descLightbox").classList.add("hidden");
+      document.getElementById("desc-lightbox-img").src = "";
     }
 
-    // --- SEPARATE MODAL 2: GALLERY MULTI-IMAGE LIGHTBOX (#galleryZoomModal) ---
+    // --- SEPARATE MODAL 2: GALLERY MULTI-IMAGE LIGHTBOX (#galleryLightbox) ---
     let currentGallerySort = "newest"; // "newest" | "oldest"
     let currentSortedGalleryList = [];
     let galleryLightboxIndex = 0;
@@ -1676,7 +2379,7 @@
       const gridEl = document.getElementById("detail-gallery-grid");
       if (!gridEl) return;
 
-      // Strictly NO captions under any gallery photo
+      // ZERO captions below any gallery image
       gridEl.innerHTML = currentSortedGalleryList.map((baseName, idx) => `
         <div onclick="playMcClick(); openGalleryLightbox(${idx});"
              class="thumb-box relative w-full aspect-video overflow-hidden cursor-pointer group">
@@ -1697,11 +2400,11 @@
       if (!currentSortedGalleryList.length) return;
       galleryLightboxIndex = index;
       updateGalleryLightboxDisplay();
-      document.getElementById("galleryZoomModal").classList.remove("hidden");
+      document.getElementById("galleryLightbox").classList.remove("hidden");
     }
 
     function closeGalleryLightbox() {
-      document.getElementById("galleryZoomModal").classList.add("hidden");
+      document.getElementById("galleryLightbox").classList.add("hidden");
     }
 
     function stepGalleryLightbox(delta) {
@@ -1721,12 +2424,11 @@
       document.getElementById("gallery-lightbox-counter").textContent = `${galleryLightboxIndex + 1} / ${currentSortedGalleryList.length}`;
     }
 
-    // Keyboard ESC and Arrow support for both separate modals
     document.addEventListener("keydown", function (e) {
-      const descModal = document.getElementById("descZoomModal");
-      const galModal = document.getElementById("galleryZoomModal");
+      const descModal = document.getElementById("descLightbox");
+      const galModal = document.getElementById("galleryLightbox");
       if (descModal && !descModal.classList.contains("hidden")) {
-        if (e.key === "Escape") closeDescZoom();
+        if (e.key === "Escape") closeDescLightbox();
       } else if (galModal && !galModal.classList.contains("hidden")) {
         if (e.key === "Escape") closeGalleryLightbox();
         if (e.key === "ArrowLeft") stepGalleryLightbox(-1);
@@ -1734,11 +2436,11 @@
       }
     });
 
-    // Helper for inline description images/GIFs (NO CAPTIONS, SINGLE-IMAGE ZOOM ONLY)
+    // Helper for inline description images/GIFs (ZERO captions, single-image zoom only)
     function renderDescriptionMediaHtml(baseName, preferGif = false) {
       const initialSrc = getInitialMediaSrc(baseName, preferGif);
       return `
-        <div onclick="playMcClick(); const img = this.querySelector('img'); if(img) openDescZoom(img.currentSrc || img.src);"
+        <div onclick="playMcClick(); const img = this.querySelector('img'); if(img) openDescLightbox(img.currentSrc || img.src);"
              class="thumb-box relative w-full overflow-hidden cursor-pointer group my-2">
           <img
             src="${initialSrc}"
@@ -1754,7 +2456,7 @@
     }
 
     /* =========================================================================
-       7. CURSEFORGE-STYLE DETAIL VIEW RENDERER
+       8. CURSEFORGE-STYLE DETAIL VIEW RENDERER (FULLY TRANSLATED)
        ========================================================================= */
     function openDetail(addonId, resetScroll = true) {
       const item = ADDONS.find(a => a.id === addonId);
@@ -1766,30 +2468,43 @@
       document.getElementById("hub-list-view").classList.add("hidden");
       document.getElementById("hub-detail-view").classList.remove("hidden");
 
+      let subtitleText = "";
+      let directDownloadsHtml = "";
       let descriptionSectionsHtml = "";
 
       if (item.id === "mas-rian-unjuk-bakat") {
+        const l10n = MAS_RIAN_L10N[currentLang] || MAS_RIAN_L10N.en;
+        subtitleText = l10n.subtitle;
+
+        directDownloadsHtml = item.directUrls.map((url, idx) => `
+          <a href="${url}" target="_blank" rel="noopener" onclick="playMcClick();"
+             class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
+            ${l10n.dlLabels[idx]}
+          </a>
+        `).join("");
+
         descriptionSectionsHtml = `
           <!-- About This Add-on -->
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secAboutAddon")}</h2>
-            ${item.aboutParagraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
+            ${l10n.about.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
           </div>
 
           <!-- Required Experimental Setting -->
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secRequiredExp")}</h2>
-            ${renderDescriptionMediaHtml(item.experimental.image, false)}
+            ${renderDescriptionMediaHtml(item.experimentalImage, false)}
             <div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">
-              ${item.experimental.text}
+              ${l10n.expWarning}
             </div>
           </div>
 
           <!-- Choose Your Version -->
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secChooseVersion")}</h2>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.versionsIntro}</p>
             <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${item.versions.map(v => `
+              ${l10n.versions.map(v => `
                 <li class="bg-[#1B1B1F] border border-zinc-800 rounded-lg p-3">
                   <strong class="text-[#F6BE16] block mb-0.5">${v.file}</strong>
                   <span>${v.desc}</span>
@@ -1801,16 +2516,15 @@
           <!-- Key Features -->
           <div class="space-y-4">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secKeyFeatures")}</h2>
-            ${item.keyFeatures.map(feat => `
-              <div class="space-y-2.5 bg-[#19191D] border border-zinc-800 rounded-xl p-4">
+            ${l10n.features.map(feat => `
+              <div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">
                 <h3 class="font-bold text-sm sm:text-base text-white">${feat.title}</h3>
-                ${feat.media.map((m, idx) => {
-                  const isGif = m !== "MasRian4";
-                  return `
-                    ${renderDescriptionMediaHtml(m, isGif)}
-                    ${feat.paragraphs[idx] ? `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${feat.paragraphs[idx]}</p>` : ""}
-                  `;
-                }).join("")}
+                ${feat.blocks.map(blk => `
+                  <div class="space-y-2">
+                    ${renderDescriptionMediaHtml(blk.media, blk.preferGif)}
+                    ${blk.paragraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
+                  </div>
+                `).join("")}
               </div>
             `).join("")}
           </div>
@@ -1819,7 +2533,7 @@
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secHowToInstall")}</h2>
             <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${item.installSteps.map(step => `<li>${step}</li>`).join("")}
+              ${l10n.installSteps.map(step => `<li>${step}</li>`).join("")}
             </ol>
           </div>
 
@@ -1827,7 +2541,7 @@
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secChangelog")}</h2>
             <div class="space-y-4">
-              ${item.changelog.map(rel => `
+              ${l10n.changelog.map(rel => `
                 <div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">
                   <h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">${rel.version}</h3>
                   ${rel.groups.map(grp => `
@@ -1849,16 +2563,26 @@
           <div class="space-y-2.5 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secCredits")}</h2>
             <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${item.creditsList.map(c => `<li>• ${c}</li>`).join("")}
+              ${l10n.credits.map(line => `<li>• ${line}</li>`).join("")}
             </ul>
           </div>
         `;
       } else {
+        const l10n = OR_PVP_L10N[currentLang] || OR_PVP_L10N.en;
+        subtitleText = l10n.subtitle;
+
+        directDownloadsHtml = item.directUrls.map((url, idx) => `
+          <a href="${url}" target="_blank" rel="noopener" onclick="playMcClick();"
+             class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
+            ${l10n.dlLabels[idx]}
+          </a>
+        `).join("");
+
         descriptionSectionsHtml = `
           <!-- About Add-on -->
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secAboutAddon")}</h2>
-            ${item.aboutParagraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
+            ${l10n.about.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
             ${item.aboutImage ? renderDescriptionMediaHtml(item.aboutImage, false) : ""}
           </div>
 
@@ -1866,16 +2590,16 @@
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secHowToUse")}</h2>
             <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${item.howToUseSteps.map(step => `<li>${step}</li>`).join("")}
+              ${l10n.howToUse.map(step => `<li>${step}</li>`).join("")}
             </ol>
           </div>
 
           <!-- Built-in Structure Settings -->
           <div class="space-y-3">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secStructureSettings")}</h2>
-            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${item.structureSettingsIntro}</p>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.settingsIntro}</p>
             <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${item.structureSettings.map(s => `<li><strong class="text-white">${s.title}:</strong> ${s.desc}</li>`).join("")}
+              ${l10n.settings.map(s => `<li><strong class="text-white">${s.title}:</strong> ${s.desc}</li>`).join("")}
             </ul>
             ${item.settingsImage ? renderDescriptionMediaHtml(item.settingsImage, false) : ""}
           </div>
@@ -1885,10 +2609,10 @@
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secRules")}</h2>
             <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
               <li class="bg-[#0F2417] border border-emerald-700/70 rounded-lg p-3">
-                <strong class="text-emerald-400">• Allowed:</strong> ${item.rules.allowed}
+                <strong class="text-emerald-400">• Allowed:</strong> ${l10n.rules.allowed}
               </li>
               <li class="bg-[#271113] border border-rose-700/70 rounded-lg p-3">
-                <strong class="text-rose-400">• Strictly Prohibited:</strong> ${item.rules.prohibited}
+                <strong class="text-rose-400">• Strictly Prohibited:</strong> ${l10n.rules.prohibited}
               </li>
             </ul>
           </div>
@@ -1896,7 +2620,7 @@
           <!-- Credits + Embedded Reference YouTube Video -->
           <div class="space-y-3 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">
             <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secCredits")}</h2>
-            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${item.creditsText}</p>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.credits}</p>
             ${item.youtubeEmbedUrl ? `
               <div class="thumb-box w-full aspect-video overflow-hidden mt-2">
                 <iframe
@@ -1923,7 +2647,7 @@
               </span>
             </div>
 
-            <!-- Sort Controls: Terbaru (Default) / Terlama -->
+            <!-- Sort Controls: Newest (Default) / Oldest -->
             <div class="flex items-center gap-2">
               <button
                 id="sort-newest-btn"
@@ -1965,10 +2689,10 @@
           <h1 class="font-pixel text-xs sm:text-base text-[#F6BE16] leading-relaxed">
             ${item.detailTitle}
           </h1>
-          <p class="text-xs text-zinc-400 mt-1">${item.subtitle}</p>
+          <p class="text-xs text-zinc-400 mt-1">${subtitleText}</p>
         </div>
 
-        <!-- 2. HEADER CARD: 16:9 THUMBNAIL (LEFT) + CLEAN PROJECT INFO (RIGHT, NO COPY BUTTON) -->
+        <!-- 2. HEADER CARD: 16:9 THUMBNAIL (LEFT) + PROJECT INFO (RIGHT) -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
           <div class="md:col-span-7">
             <div class="thumb-box relative w-full aspect-video overflow-hidden">
@@ -1987,23 +2711,23 @@
             </h2>
             <div class="space-y-2.5 text-xs flex-grow flex flex-col justify-center">
               <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">Creator:</span>
+                <span class="text-zinc-400">${t("lblCreator")}</span>
                 <span class="font-bold text-white text-right">${item.creator}</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">Category:</span>
+                <span class="text-zinc-400">${t("lblCategory")}</span>
                 <span class="font-bold text-[#F6BE16]">${item.category}</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">MC Version:</span>
+                <span class="text-zinc-400">${t("lblMcVersion")}</span>
                 <span class="font-bold text-white text-right">${item.mcVersion}</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">Latest Release:</span>
+                <span class="text-zinc-400">${t("lblLatestRelease")}</span>
                 <span class="font-bold text-white text-right">${item.latestRelease}</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">Format:</span>
+                <span class="text-zinc-400">${t("lblFormat")}</span>
                 <span class="font-bold text-zinc-200 text-right">${item.fileFormat}</span>
               </div>
             </div>
@@ -2017,12 +2741,7 @@
               ${t("secDirectDownload")}
             </h2>
             <div class="space-y-3 pt-1">
-              ${item.directDownloads.map(dl => `
-                <a href="${dl.url}" target="_blank" rel="noopener" onclick="playMcClick();"
-                   class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
-                  ${dl.label}
-                </a>
-              `).join("")}
+              ${directDownloadsHtml}
             </div>
           </div>
 
@@ -2058,7 +2777,7 @@
           ${descriptionSectionsHtml}
         </div>
 
-        <!-- 5. SORTABLE GALLERY SECTION (NO CAPTIONS) -->
+        <!-- 5. SORTABLE GALLERY SECTION (ZERO CAPTIONS) -->
         ${gallerySectionHtml}
       `;
 
@@ -2094,7 +2813,7 @@
     }
 
     /* =========================================================================
-       8. INITIALIZE IMMEDIATELY ON LOAD (BANNER ALWAYS VISIBLE ON EVERY LOAD)
+       9. INITIALIZE IMMEDIATELY ON LOAD (MIGRATION BAR ALWAYS VISIBLE ON LOAD)
        ========================================================================= */
     function initHub() {
       document.getElementById("link-instagram").href = SITE_CONFIG.socialLinks.instagram;
