@@ -140,6 +140,19 @@
       white-space: nowrap;
     }
 
+    /* Classified Roadmap Spoiler Box */
+    .classified-dossier {
+      background: repeating-linear-gradient(
+        -45deg,
+        #151113,
+        #151113 12px,
+        #1E1518 12px,
+        #1E1518 24px
+      );
+      border: 2px dashed #EF4444;
+      box-shadow: inset 0 0 0 1px rgba(246, 190, 22, 0.25);
+    }
+
     /* Responsive 3-Col Desktop / 1-Col Mobile Grid */
     .cards-grid {
       display: grid;
@@ -455,7 +468,7 @@
        ========================================================================= -->
   <div id="galleryLightbox" onclick="if(event.target===this){playMcClick(); closeGalleryLightbox();}" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6">
     <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-3">
-      <span id="gallery-lightbox-counter" class="font-pixel text-[11px] sm:text-xs text-[#F6BE16]">1 / 11</span>
+      <span id="gallery-lightbox-counter" class="font-pixel text-[11px] sm:text-xs text-[#F6BE16]">1 / 7</span>
       <button type="button" onclick="playMcClick(); closeGalleryLightbox();" class="mc-btn px-3.5 py-2 font-extrabold text-xs uppercase">
         ✕ <span class="close-btn-text">CLOSE</span>
       </button>
@@ -505,13 +518,12 @@
       { code: "ja", flag: "🇯🇵", name: "日本語" }
     ];
 
-    // Helper for inline non-translated code pills
     function c(str) {
-      return `<code class="tech-code">${str}</code>`;
+      return '<code class="tech-code">' + str + '</code>';
     }
 
     function cmdCopy(str) {
-      return `<code onclick="playMcClick(); copyCommand('${str}');" title="Click to copy" class="font-code bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] text-xs px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition">${str}</code>`;
+      return '<code onclick="playMcClick(); copyCommand(\'' + str + '\');" title="Click to copy" class="font-code bg-[#1D1D21] border border-zinc-700 text-[#F6BE16] text-xs px-2 py-0.5 rounded cursor-pointer hover:border-[#F6BE16] transition">' + str + '</code>';
     }
 
     const UI_TEXT = {
@@ -551,6 +563,9 @@
         secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
         secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
         secChangelog: "CHANGELOG",
+        secClassified: "CLASSIFIED ROADMAP (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 REVEAL UPCOMING SPOILERS",
+        spoilerHideBtn: "🔒 HIDE SPOILERS",
         secCredits: "CREDITS & CREATOR GUIDELINES",
         secGallery: "GALLERY",
         sortNewest: "Newest",
@@ -604,6 +619,9 @@
         secStructureSettings: "PENGATURAN STRUKTUR BAWAAN",
         secRules: "ATURAN KUSTOMISASI & PEMBUATAN KONTEN",
         secChangelog: "CHANGELOG (RIWAYAT PEMBARUAN)",
+        secClassified: "CLASSIFIED ROADMAP — BOCORAN UPDATE (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 BUKA BOCORAN UPDATE BERIKUTNYA",
+        spoilerHideBtn: "🔒 SEMBUNYIKAN BOCORAN",
         secCredits: "KREDIT & PANDUAN KREATOR",
         secGallery: "GALERI",
         sortNewest: "Terbaru",
@@ -657,6 +675,9 @@
         secStructureSettings: "TETAPAN STRUKTUR TERBINA DALAM",
         secRules: "PERATURAN PENGUBAHSUAIAN & KANDUNGAN",
         secChangelog: "LOG PERUBAHAN (CHANGELOG)",
+        secClassified: "CLASSIFIED ROADMAP — BOCORAN KEMASKINI (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 DEDAHKAN BOCORAN KEMASKINI",
+        spoilerHideBtn: "🔒 SEMBUNYI BOCORAN",
         secCredits: "KREDIT & GARIS PANDUAN",
         secGallery: "GALERI",
         sortNewest: "Terbaharu",
@@ -710,6 +731,9 @@
         secStructureSettings: "AJUSTES DE ESTRUCTURA INTEGRADOS",
         secRules: "REGLAS DE PERSONALIZACIÓN Y CREACIÓN",
         secChangelog: "REGISTRO DE CAMBIOS",
+        secClassified: "HOJA DE RUTA CLASIFICADA (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 REVELAR SPOILERS PRÓXIMOS",
+        spoilerHideBtn: "🔒 OCULTAR SPOILERS",
         secCredits: "CRÉDITOS Y GUÍAS",
         secGallery: "GALERÍA",
         sortNewest: "Más reciente",
@@ -763,6 +787,9 @@
         secStructureSettings: "CONFIGURAÇÕES DA ESTRUTURA",
         secRules: "REGRAS DE PERSONALIZAÇÃO E CONTEÚDO",
         secChangelog: "CHANGELOG (ALTERAÇÕES)",
+        secClassified: "ROTEIRO CONFIDENCIAL (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 REVELAR SPOILERS FUTUROS",
+        spoilerHideBtn: "🔒 OCULTAR SPOILERS",
         secCredits: "CRÉDITOS E DIRETRIZES",
         secGallery: "GALERIA",
         sortNewest: "Mais recente",
@@ -816,6 +843,9 @@
         secStructureSettings: "MGA SETTING NG STRUCTURE",
         secRules: "MGA PANUNTUNAN SA PAG-CUSTOMIZE",
         secChangelog: "CHANGELOG",
+        secClassified: "CLASSIFIED ROADMAP (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 BUKSAN ANG MGA SPOILER",
+        spoilerHideBtn: "🔒 ITAGO ANG MGA SPOILER",
         secCredits: "MGA KREDITO AT GABAY",
         secGallery: "GALERIYA",
         sortNewest: "Pinakabago",
@@ -869,6 +899,9 @@
         secStructureSettings: "CÀI ĐẶT CẤU TRÚC TÍCH HỢP",
         secRules: "QUY TẮC TÙY CHỈNH & SÁNG TẠO NỘI DUNG",
         secChangelog: "NHẬT KÝ CẬP NHẬT (CHANGELOG)",
+        secClassified: "LỘ TRÌNH BÍ MẬT (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 MỞ KHÓA SPOILER SẮP TỚI",
+        spoilerHideBtn: "🔒 ẨN SPOILER",
         secCredits: "GHI CÔNG & HƯỚNG DẪN",
         secGallery: "THƯ VIỆN ẢNH",
         sortNewest: "Mới nhất",
@@ -922,6 +955,9 @@
         secStructureSettings: "การตั้งค่าโครงสร้างในตัว",
         secRules: "กฎการดัดแปลงและการสร้างคอนเทนต์",
         secChangelog: "ประวัติการอัปเดต (CHANGELOG)",
+        secClassified: "แผนพัฒนาลับ (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 เปิดเผยสปอยล์อัปเดตถัดไป",
+        spoilerHideBtn: "🔒 ซ่อนสปอยล์",
         secCredits: "เครดิตและแนวทางสำหรับครีเอเตอร์",
         secGallery: "แกลเลอรี",
         sortNewest: "ใหม่ล่าสุด",
@@ -975,6 +1011,9 @@
         secStructureSettings: "ストラクチャー内蔵設定",
         secRules: "カスタマイズ・動画利用ルール",
         secChangelog: "更新履歴 (CHANGELOG)",
+        secClassified: "極秘ロードマップ (v1.0.1 – v1.0.5)",
+        spoilerRevealBtn: "🔓 今後のアップデートネタバレを見る",
+        spoilerHideBtn: "🔒 ネタバレを隠す",
         secCredits: "クレジット・ガイドライン",
         secGallery: "ギャラリー",
         sortNewest: "新しい順",
@@ -997,6 +1036,283 @@
     /* =========================================================================
        2. FULL TRANSLATED DETAIL CONTENT FOR ADD-ONS (PRESERVING ALL TECH CODES)
        ========================================================================= */
+    const MY_DADDIH_L10N = {
+      en: {
+        subtitle: "Bapak Aing (KDM) Parody Add-on • Sequential Vlogs & Dynamic Subtitles",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: [
+          "Bring the viral Sundanese comedy parody <strong>Bapak Aing (KDM)</strong> (" + c("fz:kdm") + ", permanent nameplate " + c("\"My Daddih\"") + ") straight into your Minecraft Bedrock world!",
+          "Designed for comedy content, survival worlds, and hilarious stream moments, this add-on features villager-style daily AI (" + c("minecraft:dweller") + "), 20 custom " + c(".ogg") + " voice clips, sequential flipbook vlog sessions, millisecond-accurate Actionbar subtitles within a 24-block radius, and a full Sundanese Easter egg in " + c("en_US.lang") + ".",
+          "Tested and running smoothly on <strong>Minecraft Bedrock 1.26.70</strong> (also compatible with <strong>1.21+</strong>)."
+        ],
+        expWarning: "IMPORTANT: Before loading your world, you MUST turn ON " + c("Beta APIs") + " under World Settings &gt; Experiments. If you leave it off, millisecond " + c("atMs") + " Actionbar subtitles, 24-block proximity filtering, flipbook screen particles (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), and automatic " + c("fz:tongsis_hp") + " drops will not work.",
+        features: [
+          {
+            title: "1. Core Entity: Bapak Aing / KDM (" + c("fz:kdm") + ") & Village Dweller AI",
+            blocks: [
+              {
+                media: "mydaddih2",
+                preferGif: true,
+                paragraphs: [
+                  "Features <strong>100 HP</strong>, normal movement speed " + c("0.28") + " (slowing to " + c("0.14") + " during vlog mode), permanent nameplate " + c("\"My Daddih\"") + ", and type family " + c("[\"kdm_gub\", \"mob\"]") + ".",
+                  "Powered by village dweller AI (" + c("minecraft:dweller") + "): walks around peacefully, opens and closes doors, heads indoors at night or during rain, sleeps in beds, and can be woken up by players via the interaction button " + c("\"Bangunkan KDM\"") + " / " + c("\"Hudangkeun Bapa Aing\"") + ". Automatically drops " + c("1× fz:tongsis_hp") + " when first spawned via Spawn Egg or " + c("/summon fz:kdm") + "."
+                ]
+              }
+            ]
+          },
+          {
+            title: "2. Sequential Vlog Mode & Flipbook HP Screen (" + c("fz:vlog_screen_1") + " & " + c("fz:vlog_screen_2") + ")",
+            blocks: [
+              {
+                media: "mydaddih3",
+                preferGif: true,
+                paragraphs: [
+                  "Interact with KDM while holding " + c("fz:tongsis_hp") + " (interact button " + c("\"Ngevlog\"") + ") to trigger vlog recording mode at " + c("0.14") + " speed. Plays <strong>Vlog 1</strong> (~38.5s; 6 clips " + c("kdm.vlog_1a–1f") + ") and <strong>Vlog 2</strong> (~26.5s; 4 clips " + c("kdm.vlog_2a–2d") + ") strictly in alternating order without randomness.",
+                  "Spawns animated flipbook screen particles " + c("fz:vlog_screen_1") + " and " + c("fz:vlog_screen_2") + " attached directly to KDM's model locator facing KDM's view direction, and drops " + c("fz:tongsis_hp") + " back when the session ends or if KDM dies mid-recording."
+                ]
+              }
+            ]
+          },
+          {
+            title: "3. 20 Segmented Audio Clips & Dynamic Actionbar Subtitles (24-Block Radius)",
+            blocks: [
+              {
+                media: "mydaddih4",
+                preferGif: true,
+                paragraphs: [
+                  "Includes <strong>20 custom " + c(".ogg") + " audio clips</strong> (" + c("max_distance: 24.0") + "): 10 idle clips (" + c("kdm.idle_1a–1c") + ", " + c("kdm.idle_2a–2g") + ") and 10 vlog clips (" + c("kdm.vlog_1a–1f") + ", " + c("kdm.vlog_2a–2d") + ") played in segments so audio continuously tracks KDM's coordinates while walking.",
+                  "Displays dynamic Actionbar subtitles above the hotbar within a <strong>24-block radius</strong> with millisecond sub-timing (" + c("atMs") + "), color-coded speakers (" + c("§e") + " Yellow for KDM, " + c("§b") + " Aqua for the interlocutor), interruption (" + c("--") + ") and overlap (" + c("\\n") + ") formatting, and automatic clearing when entering vlog mode, sleeping, or dying."
+                ]
+              }
+            ]
+          },
+          {
+            title: "4. New Item: Tongsis & Hp (" + c("fz:tongsis_hp") + ") & Sundanese " + c("en_US.lang") + " Easter Egg",
+            blocks: [
+              {
+                media: "mydaddih5",
+                preferGif: false,
+                paragraphs: [
+                  "<strong>Tongsis &amp; Hp (" + c("fz:tongsis_hp") + "):</strong> Available in Creative category " + c("\"items\"") + ", max stack size " + c("64") + ", and " + c("hand_equipped: true") + ". Used to trigger the " + c("\"Ngevlog\"") + " interaction on KDM.",
+                  "Includes " + c("id_ID.lang") + " (Indonesian) plus a full Sundanese Easter egg in " + c("en_US.lang") + " (" + c("\"Endog Bapak Aing (KDM)\"") + ", " + c("\"Tongsis Jeung Hape\"") + ", " + c("\"Hudangkeun Bapa Aing\"") + ")."
+                ]
+              }
+            ]
+          }
+        ],
+        installSteps: [
+          "Download the " + c(".mcaddon") + " file from the Direct Download section above.",
+          "Open the downloaded " + c(".mcaddon") + " file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.26.70 / 1.21+.",
+          "Create or edit a world, activate both packs, and turn ON " + c("Beta APIs") + " under Experiments.",
+          "Spawn KDM using the Spawn Egg or command " + cmdCopy("/summon fz:kdm") + ", pick up the dropped " + c("fz:tongsis_hp") + ", and interact (" + c("\"Ngevlog\"") + ") to start filming!"
+        ],
+        changelog: [
+          {
+            version: "[1.0.0] - My Daddih: King of Content (Initial Release)",
+            groups: [
+              {
+                label: "New Entities",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Bapak Aing (KDM) | ID: " + c("fz:kdm") + " — 100 HP, normal speed " + c("0.28") + " (" + c("0.14") + " in vlog mode), permanent nameplate (" + c("\"My Daddih\"") + "), type family " + c("[\"kdm_gub\", \"mob\"]") + ".",
+                  "AI Behavior (" + c("minecraft:dweller") + "): Walks around like a villager, opens/closes doors, goes indoors during night/rain, sleeps in beds, and can be woken up by players (" + c("\"Bangunkan KDM\"") + " / " + c("\"Hudangkeun Bapa Aing\"") + ").",
+                  "Spawn Drop: Automatically drops " + c("1× fz:tongsis_hp") + " when first spawned via Spawn Egg or " + c("/summon fz:kdm") + "."
+                ]
+              },
+              {
+                label: "New Items",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "Tongsis & Hp (Sundanese " + c("en_US") + ": " + c("\"Tongsis Jeung Hape\"") + ") | ID: " + c("fz:tongsis_hp") + " — Creative category " + c("\"items\"") + ", max stack size " + c("64") + ", " + c("hand_equipped: true") + ". Interacts with KDM (" + c("\"Ngevlog\"") + ") to trigger vlog mode and drops back when finished or if KDM dies mid-recording."
+                ]
+              },
+              {
+                label: "New Mechanics & Particles",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  "Sequential Vlog System: Plays Vlog 1 (~38.5s; 6 clips " + c("kdm.vlog_1a–1f") + ") and Vlog 2 (~26.5s; 4 clips " + c("kdm.vlog_2a–2d") + ") alternately without randomness.",
+                  "Flipbook HP Screen Particles: Added animated screen particles " + c("fz:vlog_screen_1") + " and " + c("fz:vlog_screen_2") + " attached to KDM's model locator facing KDM's look direction."
+                ]
+              },
+              {
+                label: "Audio & Dynamic Subtitles",
+                badgeClass: "bg-purple-950 text-purple-300 border-purple-600",
+                items: [
+                  "20 " + c(".ogg") + " Audio Clips (" + c("max_distance: 24.0") + "): 10 idle clips (" + c("kdm.idle_1a–1c") + ", " + c("kdm.idle_2a–2g") + ") and 10 vlog clips (" + c("kdm.vlog_1a–1f") + ", " + c("kdm.vlog_2a–2d") + ") played in segments following KDM's coordinates.",
+                  "Dynamic Actionbar Subtitles (Idle Mode): Displays subtitles above the hotbar within a 24-block radius with millisecond sub-timing (" + c("atMs") + "), speaker color coding (" + c("§e") + " Yellow for KDM, " + c("§b") + " Aqua for interlocutor), interrupting (" + c("--") + ") and overlapping (" + c("\\n") + ") dialogue formatting, plus auto-clearing on vlog mode, sleep, or death."
+                ]
+              },
+              {
+                label: "Localization & Updates",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Language Packs: Added " + c("id_ID.lang") + " (Indonesian) and full Sundanese Easter egg in " + c("en_US.lang") + " (" + c("\"Endog Bapak Aing (KDM)\"") + ", " + c("\"Tongsis Jeung Hape\"") + ", " + c("\"Hudangkeun Bapa Aing\"") + ").",
+                  "Official Link Update: Migrated links from Canva to https://firzaozft.github.io/#home in [BP] " + c("manifest.json") + ", [RP] " + c("manifest.json") + ", and " + c("LICENSE.txt") + "."
+                ]
+              }
+            ]
+          }
+        ],
+        spoilerIntro: "Confidential development blueprint for " + c("fz:kdm") + ". Peek into what is coming in future updates:",
+        spoilers: [
+          {
+            badge: "⚠️ Protocol: " + c("kdm_gub") + " Buzzer Summon (v1.0.1 – v1.0.4)",
+            text: "Attacking KDM in Survival triggers Combat Mode and Warden-style underground summoning of <strong>5 defender buzzers</strong>: <strong>Mas-mas Kaos Macan Putih</strong>, <strong>Bapak-bapak Gendut</strong>, <strong>Emak-emak TKW</strong>, <strong>Bocah Pesantren</strong>, and <strong>Bapak-bapak Judol</strong> (emissive glowing phone screen)."
+          },
+          {
+            badge: "🚨 Low HP Ulti & Fatal Consequence (v1.0.5)",
+            text: "Low HP triggers an ultimate skill, and defeating KDM traps the attacker in Cobwebs (" + c("keep") + "), triggers the " + c("PRITTT!") + " whistle, military encirclement, and screen warning: " + c("\"Anda dimasukin ke barak\"") + "."
+          },
+          {
+            badge: "📦 Upcoming Loot & Crossover Signal",
+            text: "New loot & armor (<strong>Koper Transferan Pamajikan</strong> spawning " + c("5× Gold Block") + ", <strong>Kopi Sachet</strong>, <strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>) and cross-add-on signal targeting " + c("zeus_petir") + "."
+          }
+        ],
+        credits: [
+          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
+          "Parody Note: Fictional comedy parody add-on inspired by viral Sundanese/Indonesian internet memes.",
+          "For Content Creators & Streamers: Free to showcase in your videos and livestreams—just credit Firza OZFT, tag @firza.ozft, and link back to https://firzaozft.github.io/#home. Do not re-upload or create direct mirror links."
+        ]
+      },
+      id: {
+        subtitle: "Add-on Parodi Bapak Aing (KDM) • Vlog Berurutan & Subtitle Dinamis",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: [
+          "Hadirkan parodi komedi Sunda viral <strong>Bapak Aing (KDM)</strong> (" + c("fz:kdm") + ", nameplate permanen " + c("\"My Daddih\"") + ") langsung ke dalam dunia Minecraft Bedrock kamu!",
+          "Dirancang untuk konten komedi, dunia survival, dan momen livestream kocak, add-on ini menghadirkan AI harian ala warga desa (" + c("minecraft:dweller") + "), 20 klip suara " + c(".ogg") + " kustom, sesi vlog flipbook berurutan, subtitle dinamis di Actionbar dalam radius 24 blok dengan akurasi milidetik, serta Easter egg Bahasa Sunda penuh pada " + c("en_US.lang") + ".",
+          "Sudah diuji dan berjalan mulus di <strong>Minecraft Bedrock 1.26.70</strong> (juga kompatibel dengan <strong>1.21+</strong>)."
+        ],
+        expWarning: "PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, subtitle Actionbar milidetik (" + c("atMs") + "), filter jarak 24 blok, partikel layar vlog (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), dan auto-drop " + c("fz:tongsis_hp") + " tidak akan berfungsi.",
+        features: [
+          {
+            title: "1. Entitas Utama: Bapak Aing / KDM (" + c("fz:kdm") + ") & AI Harian",
+            blocks: [
+              {
+                media: "mydaddih2",
+                preferGif: true,
+                paragraphs: [
+                  "Memiliki <strong>100 HP</strong>, kecepatan gerak normal " + c("0.28") + " (melambat ke " + c("0.14") + " saat mode vlog), nameplate permanen " + c("\"My Daddih\"") + ", serta type family " + c("[\"kdm_gub\", \"mob\"]") + ".",
+                  "Berperilaku layaknya warga desa (" + c("minecraft:dweller") + "): berjalan santai, membuka dan menutup pintu, masuk ke dalam ruangan saat malam/hujan, tidur di kasur, serta dapat dibangunkan pemain lewat interaksi " + c("\"Bangunkan KDM\"") + " / " + c("\"Hudangkeun Bapa Aing\"") + ". Otomatis menjatuhkan " + c("1× fz:tongsis_hp") + " saat pertama kali di-spawn via Spawn Egg atau " + c("/summon fz:kdm") + "."
+                ]
+              }
+            ]
+          },
+          {
+            title: "2. Sistem Vlog Berurutan & Layar HP Flipbook (" + c("fz:vlog_screen_1") + " & " + c("fz:vlog_screen_2") + ")",
+            blocks: [
+              {
+                media: "mydaddih3",
+                preferGif: true,
+                paragraphs: [
+                  "Berinteraksi dengan KDM saat memegang " + c("fz:tongsis_hp") + " (tombol interaksi " + c("\"Ngevlog\"") + ") untuk memicu mode vlog pada kecepatan " + c("0.14") + ". Memutar <strong>Vlog 1</strong> (~38,5 detik; 6 klip " + c("kdm.vlog_1a–1f") + ") dan <strong>Vlog 2</strong> (~26,5 detik; 4 klip " + c("kdm.vlog_2a–2d") + ") secara bergantian berurutan tanpa acak.",
+                  "Memunculkan partikel animasi layar vlog " + c("fz:vlog_screen_1") + " dan " + c("fz:vlog_screen_2") + " yang menempel pada locator model KDM menghadap arah pandangan KDM, lalu menjatuhkan kembali " + c("fz:tongsis_hp") + " setelah sesi berakhir atau jika KDM mati di tengah rekaman."
+                ]
+              }
+            ]
+          },
+          {
+            title: "3. 20 Klip Suara " + c(".ogg") + " & Subtitle Dinamis Actionbar (Radius 24 Blok)",
+            blocks: [
+              {
+                media: "mydaddih4",
+                preferGif: true,
+                paragraphs: [
+                  "Terdiri dari <strong>20 klip audio " + c(".ogg") + "</strong> (" + c("max_distance: 24.0") + "): 10 klip idle (" + c("kdm.idle_1a–1c") + ", " + c("kdm.idle_2a–2g") + ") dan 10 klip vlog (" + c("kdm.vlog_1a–1f") + ", " + c("kdm.vlog_2a–2d") + ") yang diputar bersegmen agar sumber suara terus mengikuti koordinat KDM saat berjalan.",
+                  "Menampilkan teks subtitle dinamis di atas hotbar dalam <strong>radius 24 blok</strong> dari KDM dengan sub-timing milidetik (" + c("atMs") + "), pembeda warna pembicara (" + c("§e") + " Kuning untuk KDM, " + c("§b") + " Biru Muda untuk lawan bicara), format dialog menyela (" + c("--") + ") &amp; tumpang tindih (" + c("\\n") + "), serta pembersihan otomatis saat masuk mode vlog, tidur, atau mati."
+                ]
+              }
+            ]
+          },
+          {
+            title: "4. Item Baru: Tongsis & Hp (" + c("fz:tongsis_hp") + ") & Easter Egg Sunda di " + c("en_US.lang"),
+            blocks: [
+              {
+                media: "mydaddih5",
+                preferGif: false,
+                paragraphs: [
+                  "<strong>Tongsis &amp; Hp (" + c("fz:tongsis_hp") + "):</strong> Tersedia di kategori Creative " + c("\"items\"") + ", max stack size " + c("64") + ", dan " + c("hand_equipped: true") + ". Digunakan untuk memicu interaksi " + c("\"Ngevlog\"") + " ke KDM.",
+                  "Menambahkan " + c("id_ID.lang") + " (Bahasa Indonesia) serta Easter egg Bahasa Sunda penuh pada " + c("en_US.lang") + " (" + c("\"Endog Bapak Aing (KDM)\"") + ", " + c("\"Tongsis Jeung Hape\"") + ", " + c("\"Hudangkeun Bapa Aing\"") + ")."
+                ]
+              }
+            ]
+          }
+        ],
+        installSteps: [
+          "Unduh file " + c(".mcaddon") + " dari bagian Direct Download di atas.",
+          "Buka file " + c(".mcaddon") + " hasil unduhan untuk mengimpor Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70 / 1.21+.",
+          "Buat atau edit dunia, aktifkan kedua pack tersebut, lalu aktifkan " + c("Beta APIs") + " di menu Experiments.",
+          "Spawn KDM menggunakan Spawn Egg atau perintah " + cmdCopy("/summon fz:kdm") + ", ambil " + c("fz:tongsis_hp") + " yang jatuh, lalu klik tombol " + c("\"Ngevlog\"") + " untuk mulai ngonten!"
+        ],
+        changelog: [
+          {
+            version: "[1.0.0] - My Daddih: King of Content (Rilis Perdana)",
+            groups: [
+              {
+                label: "Entitas Baru",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Bapak Aing (KDM) | ID: " + c("fz:kdm") + " — 100 HP, kecepatan gerak normal " + c("0.28") + " (" + c("0.14") + " saat mode vlog), nameplate permanen (" + c("\"My Daddih\"") + "), type family " + c("[\"kdm_gub\", \"mob\"]") + ".",
+                  "Perilaku AI (" + c("minecraft:dweller") + "): Berjalan santai layaknya warga desa, membuka dan menutup pintu, masuk ke dalam ruangan saat malam/hujan, serta dapat tidur di kasur dan dibangunkan pemain (interaksi " + c("\"Bangunkan KDM\"") + " / " + c("\"Hudangkeun Bapa Aing\"") + ").",
+                  "Spawn Drop: Otomatis menjatuhkan " + c("1× fz:tongsis_hp") + " saat pertama kali di-spawn via Spawn Egg atau " + c("/summon fz:kdm") + "."
+                ]
+              },
+              {
+                label: "Item Baru",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "Tongsis & Hp (Sunda " + c("en_US") + ": " + c("\"Tongsis Jeung Hape\"") + ") | ID: " + c("fz:tongsis_hp") + " — Kategori Creative " + c("\"items\"") + ", max stack size " + c("64") + ", " + c("hand_equipped: true") + ". Digunakan untuk berinteraksi ke KDM (tombol " + c("\"Ngevlog\"") + ") guna memicu mode vlog dan otomatis dijatuhkan kembali setelah sesi vlog berakhir atau jika KDM mati di tengah rekaman."
+                ]
+              },
+              {
+                label: "Mekanik & Partikel Baru",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  "Sistem Vlog Berurutan: Memutar Vlog 1 (~38,5 detik; 6 klip " + c("kdm.vlog_1a–1f") + ") dan Vlog 2 (~26,5 detik; 4 klip " + c("kdm.vlog_2a–2d") + ") secara bergantian tanpa acak setiap kali KDM diajak ngonten.",
+                  "Partikel Layar HP Flipbook: Menambahkan partikel animasi layar vlog " + c("fz:vlog_screen_1") + " dan " + c("fz:vlog_screen_2") + " yang menempel pada locator model KDM dan menghadap sesuai arah pandangan KDM."
+                ]
+              },
+              {
+                label: "Audio & Subtitle Dinamis",
+                badgeClass: "bg-purple-950 text-purple-300 border-purple-600",
+                items: [
+                  "20 Klip Audio " + c(".ogg") + " (" + c("max_distance: 24.0") + "): Terdiri dari 10 klip idle (" + c("kdm.idle_1a–1c") + ", " + c("kdm.idle_2a–2g") + ") dan 10 klip vlog (" + c("kdm.vlog_1a–1f") + ", " + c("kdm.vlog_2a–2d") + ") yang diputar bersegmen agar sumber suara terus mengikuti koordinat KDM saat berjalan.",
+                  "Subtitle Dinamis Actionbar (Mode Idle): Menampilkan teks dialog di atas hotbar dalam radius 24 blok dari KDM dengan sub-timing milidetik (" + c("atMs") + "), pembeda warna pembicara (" + c("§e") + " Kuning untuk KDM, " + c("§b") + " Biru Muda untuk lawan bicara), format dialog menyela (" + c("--") + ") &amp; tumpang tindih (" + c("\\n") + "), serta pembersihan otomatis saat masuk mode vlog, tidur, atau mati."
+                ]
+              },
+              {
+                label: "Lokalisasi & Pembaruan",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Paket Bahasa: Menambahkan " + c("id_ID.lang") + " (Bahasa Indonesia) serta Easter egg Bahasa Sunda penuh pada " + c("en_US.lang") + " (" + c("\"Endog Bapak Aing (KDM)\"") + ", " + c("\"Tongsis Jeung Hape\"") + ", " + c("\"Hudangkeun Bapa Aing\"") + ").",
+                  "Pembaruan Tautan Resmi: Mengganti URL distribusi dari tautan Canva lama ke https://firzaozft.github.io/#home pada [BP] " + c("manifest.json") + ", [RP] " + c("manifest.json") + ", dan " + c("LICENSE.txt") + "."
+                ]
+              }
+            ]
+          }
+        ],
+        spoilerIntro: "Blueprint rahasia pengembangan " + c("fz:kdm") + ". Intip bocoran fitur gila yang bakal hadir di update berikutnya:",
+        spoilers: [
+          {
+            badge: "⚠️ Protocol: " + c("kdm_gub") + " Buzzer Summon (v1.0.1 – v1.0.4)",
+            text: "Menyerang KDM di mode Survival akan memicu Mode Kombat dan animasi summon dari bawah tanah ala Warden yang memanggil <strong>5 pasukan buzzer pembela</strong>: <strong>Mas-mas Kaos Macan Putih</strong>, <strong>Bapak-bapak Gendut</strong>, <strong>Emak-emak TKW</strong>, <strong>Bocah Pesantren</strong>, dan <strong>Bapak-bapak Judol</strong> (layar HP menyala terang dalam gelap)."
+          },
+          {
+            badge: "🚨 Low HP Ulti & Fatal Consequence (v1.0.5)",
+            text: "Saat HP sekarat memicu skill ulti, dan mengalahkan KDM menjebak penyerang dengan Cobweb (" + c("keep") + "), memutar suara peluit " + c("PRITTT!") + ", memunculkan kepungan militer, dan peringatan layar: " + c("\"Anda dimasukin ke barak\"") + "."
+          },
+          {
+            badge: "📦 Upcoming Loot & Crossover Signal",
+            text: "Loot & armor baru (<strong>Koper Transferan Pamajikan</strong> memunculkan " + c("5× Gold Block") + ", <strong>Kopi Sachet</strong>, <strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>) serta sinyal lintas add-on menuju " + c("zeus_petir") + "."
+          }
+        ],
+        credits: [
+          "Dibuat oleh Firza OZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
+          "Catatan Parodi: Add-on parodi komedi fiktif yang terinspirasi dari meme internet Sunda/Indonesia yang viral.",
+          "Untuk Konten Kreator & Streamer: Bebas digunakan untuk video maupun live stream—cukup cantumkan kredit Firza OZFT, tag @firza.ozft, dan sertakan link ke https://firzaozft.github.io/#home. Dilarang mengunggah ulang atau membuat link mirror langsung."
+        ]
+      }
+    };
+
     const MAS_RIAN_L10N = {
       en: {
         subtitle: "The infamous Indonesian streamer mediashare trap meme, now in Minecraft Bedrock.",
@@ -1010,12 +1326,12 @@
           "Whether you want to prank friends on a realm or surprise viewers during a stream, Mas Rian comes with a custom 3D witch hat, original voice dubbing, neutral combat AI, villager-style sleeping behavior, a full 43-second musical performance, and the new 20.4-second Christmas Update show.",
           "Tested and working smoothly on Minecraft Bedrock 1.26.70 (also compatible with 1.21+)."
         ],
-        expWarning: `IMPORTANT: Before loading your world, you MUST turn ON ${c("Beta APIs")} under World Settings &gt; Experiments. If you leave it off, the Green Apple nausea trap, Christmas Gift loot, stage fireworks, dynamic nametags, and custom bat explosions will not work.`,
+        expWarning: "IMPORTANT: Before loading your world, you MUST turn ON " + c("Beta APIs") + " under World Settings &gt; Experiments. If you leave it off, the Green Apple nausea trap, Christmas Gift loot, stage fireworks, dynamic nametags, and custom bat explosions will not work.",
         versionsIntro: "Check the download links above to grab the version that fits your device best. Both v1.0.0 files contain the exact same 3D model, audio, and behaviors (only activate one version at a time in your world):",
         versions: [
           {
             file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)",
-            desc: `Latest release. Includes both the classic Defying Gravity show and the new 20.4-second Santa Claus Christmas performance (${c("fz:christmas_gift")}) with red-and-white fireworks.`
+            desc: "Latest release. Includes both the classic Defying Gravity show and the new 20.4-second Santa Claus Christmas performance (" + c("fz:christmas_gift") + ") with red-and-white fireworks."
           },
           {
             file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)",
@@ -1041,13 +1357,13 @@
                 media: "MasRian3",
                 preferGif: true,
                 paragraphs: [
-                  `Interact with Mas Rian using a Christmas Gift (${c("fz:christmas_gift")}) to trigger a 20.4-second Christmas performance (${c("variant: 2")}, 16×16 flipbook grid, 245 frames @ 12 FPS, 3:4 ratio) wearing a Santa Claus outfit with red-and-white fireworks and parody audio of "All I Want For Christmas Is You". Once finished, he drops 2× Christmas Gifts.`
+                  "Interact with Mas Rian using a Christmas Gift (" + c("fz:christmas_gift") + ") to trigger a 20.4-second Christmas performance (" + c("variant: 2") + ", 16×16 flipbook grid, 245 frames @ 12 FPS, 3:4 ratio) wearing a Santa Claus outfit with red-and-white fireworks and parody audio of \"All I Want For Christmas Is You\". Once finished, he drops 2× Christmas Gifts."
                 ]
               }
             ]
           },
           {
-            title: `2. New Items: Green Apple (${c("fz:green_apple")}) & Christmas Gift (${c("fz:christmas_gift")})`,
+            title: "2. New Items: Green Apple (" + c("fz:green_apple") + ") & Christmas Gift (" + c("fz:christmas_gift") + ")",
             blocks: [
               {
                 media: "MasRian4",
@@ -1060,14 +1376,14 @@
                 media: "MasRian5",
                 preferGif: true,
                 paragraphs: [
-                  `<strong>Green Apple (${c("fz:green_apple")}):</strong> Mas Rian drops 1× ${c("fz:green_apple")} the moment he spawns, and 2× more every time he finishes the classic show. Players can eat ${c("fz:green_apple")} anytime even with a full hunger bar, though doing so hits you with Nausea II for 10 seconds.`
+                  "<strong>Green Apple (" + c("fz:green_apple") + "):</strong> Mas Rian drops 1× " + c("fz:green_apple") + " the moment he spawns, and 2× more every time he finishes the classic show. Players can eat " + c("fz:green_apple") + " anytime even with a full hunger bar, though doing so hits you with Nausea II for 10 seconds."
                 ]
               },
               {
                 media: "MasRian6",
                 preferGif: true,
                 paragraphs: [
-                  `<strong>Christmas Gift (${c("fz:christmas_gift")}):</strong> Features a custom 64×64 tattered/rotten Christmas gift pixel icon. Mas Rian drops 1× ${c("fz:christmas_gift")} upon spawning and 2× after completing the Christmas performance. Hold interact for 0.8 seconds to open the gift, triggering red-and-white fireworks and 4 random loot chances (25% each): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} of Poison, or 1–3× ${c("minecraft:poisonous_potato")}.`
+                  "<strong>Christmas Gift (" + c("fz:christmas_gift") + "):</strong> Features a custom 64×64 tattered/rotten Christmas gift pixel icon. Mas Rian drops 1× " + c("fz:christmas_gift") + " upon spawning and 2× after completing the Christmas performance. Hold interact for 0.8 seconds to open the gift, triggering red-and-white fireworks and 4 random loot chances (25% each): 3–10× " + c("fz:green_apple") + ", 8–64× " + c("minecraft:dirt") + ", 1× " + c("minecraft:splash_potion") + " of Poison, or 1–3× " + c("minecraft:poisonous_potato") + "."
                 ]
               }
             ]
@@ -1105,10 +1421,10 @@
           }
         ],
         installSteps: [
-          `Download ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), or ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) from the download section above.`,
+          "Download " + c("MasRianChristmas.mcaddon") + ", " + c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB), or " + c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB) from the download section above.",
           "Open the downloaded file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.26.70.",
-          `Create or edit a world, activate both packs, and turn ON ${c("Beta APIs")} under Experiments.`,
-          `Spawn Mas Rian using his Spawn Egg (or use the command ${cmdCopy("/summon fz:mas_rian")}), pick up the ${c("fz:green_apple")} or ${c("fz:christmas_gift")} he drops, and interact with him to start the show.`
+          "Create or edit a world, activate both packs, and turn ON " + c("Beta APIs") + " under Experiments.",
+          "Spawn Mas Rian using his Spawn Egg (or use the command " + cmdCopy("/summon fz:mas_rian") + "), pick up the " + c("fz:green_apple") + " or " + c("fz:christmas_gift") + " he drops, and interact with him to start the show."
         ],
         changelog: [
           {
@@ -1118,27 +1434,27 @@
                 label: "Added",
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
-                  `Christmas Special Concert Mode (${c("variant: 2")}): Interacting with Mas Rian using a Christmas Gift triggers a 20.4-second Christmas show (16×16 grid, 245 frames @ 12 FPS, 3:4 ratio) with a Santa Claus outfit and parody audio of "All I Want For Christmas Is You".`,
-                  `New Item — Christmas Gift (${c("fz:christmas_gift")}): Custom 64×64 tattered Christmas gift pixel art icon; automatically drops 1× ${c("fz:christmas_gift")} alongside 1× ${c("fz:green_apple")} on spawn, plus 2× ${c("fz:christmas_gift")} after the Christmas show.`,
-                  `Gift Opening Mechanic (Hold 0.8s): Spawns red-and-white fireworks and rolls 4 random loot outcomes (25% chance each): 1) 3–10× ${c("fz:green_apple")}, 2) 8–64× ${c("minecraft:dirt")}, 3) 1× ${c("minecraft:splash_potion")} (throwable Poison), 4) 1–3× ${c("minecraft:poisonous_potato")}.`,
+                  "Christmas Special Concert Mode (" + c("variant: 2") + "): Interacting with Mas Rian using a Christmas Gift triggers a 20.4-second Christmas show (16×16 grid, 245 frames @ 12 FPS, 3:4 ratio) with a Santa Claus outfit and parody audio of \"All I Want For Christmas Is You\".",
+                  "New Item — Christmas Gift (" + c("fz:christmas_gift") + "): Custom 64×64 tattered Christmas gift pixel art icon; automatically drops 1× " + c("fz:christmas_gift") + " alongside 1× " + c("fz:green_apple") + " on spawn, plus 2× " + c("fz:christmas_gift") + " after the Christmas show.",
+                  "Gift Opening Mechanic (Hold 0.8s): Spawns red-and-white fireworks and rolls 4 random loot outcomes (25% chance each): 1) 3–10× " + c("fz:green_apple") + ", 2) 8–64× " + c("minecraft:dirt") + ", 3) 1× " + c("minecraft:splash_potion") + " (throwable Poison), 4) 1–3× " + c("minecraft:poisonous_potato") + ".",
                   "Christmas Fireworks Effect: Added red-and-white firework bursts at both the start and end of the Christmas performance.",
-                  `Language Localization (${c(".lang")}): Added item name localization for ${c("fz:christmas_gift")} and Christmas interact button text in ${c("id_ID.lang")} and ${c("en_US.lang")}.`
+                  "Language Localization (" + c(".lang") + "): Added item name localization for " + c("fz:christmas_gift") + " and Christmas interact button text in " + c("id_ID.lang") + " and " + c("en_US.lang") + "."
                 ]
               },
               {
                 label: "Changed",
                 badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
                 items: [
-                  `Classic Mode Closing Fireworks: Regular Defying Gravity show (${c("variant: 1")}) now also triggers purple-green-white fireworks upon completion.`,
-                  `Audio Loudness Balancing (${c("christmas.ogg")}): Normalized Christmas song volume to match the main performance audio (${c("nyanyi.ogg")}).`,
-                  `Pack Icon & Release Identity: Updated ${c("pack_icon.png")} to the Christmas Update edition, bumped UUID & version in ${c("manifest.json")} to 1.1.0, and updated official links in ${c("manifest.json")} and ${c("LICENSE.txt")} to https://firzaozft.github.io/#home.`
+                  "Classic Mode Closing Fireworks: Regular Defying Gravity show (" + c("variant: 1") + ") now also triggers purple-green-white fireworks upon completion.",
+                  "Audio Loudness Balancing (" + c("christmas.ogg") + "): Normalized Christmas song volume to match the main performance audio (" + c("nyanyi.ogg") + ").",
+                  "Pack Icon & Release Identity: Updated " + c("pack_icon.png") + " to the Christmas Update edition, bumped UUID & version in " + c("manifest.json") + " to 1.1.0, and updated official links in " + c("manifest.json") + " and " + c("LICENSE.txt") + " to https://firzaozft.github.io/#home."
                 ]
               },
               {
                 label: "Fixed",
                 badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
                 items: [
-                  `Fixed a desync bug when opening the first ${c("fz:christmas_gift")} in a stack that prevented loot from spawning (moved logic to the ${c("onConsume")} cycle with 0 nutrition ${c("minecraft:food")}).`
+                  "Fixed a desync bug when opening the first " + c("fz:christmas_gift") + " in a stack that prevented loot from spawning (moved logic to the " + c("onConsume") + " cycle with 0 nutrition " + c("minecraft:food") + ")."
                 ]
               }
             ]
@@ -1151,9 +1467,9 @@
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
                   "Initial Lite Variant Release (~8 MB): Lightweight version without floating lyric text for smooth performance on low-end mobile devices.",
-                  `Mas Rian Entity (${c("fz:mas_rian")}): Custom 3D witch hat model (${c("geometry.mas_rian")}) with player proportions (0.9375), village dweller AI, custom ambient voice lines, and custom sleeping animation (${c("animation.mas_rian.sleep")}).`,
-                  `Concert Mode (${c("variant: 1")}): Interacting with ${c("fz:green_apple")} or a regular apple triggers campfire smoke, two waves of purple-green-white fireworks, and a 43-second particle flipbook show (23×23 grid, 520 frames @ 12 FPS, 1:1 ratio) with "Defying Gravity" parody audio, full damage/knockback immunity, hidden nametag, and 2× ${c("fz:green_apple")} drop afterward.`,
-                  `Green Apple Item (${c("fz:green_apple")}): Drops 1× when ${c("fz:mas_rian")} spawns; edible anytime even at full hunger, inflicting Nausea II for 10 seconds.`,
+                  "Mas Rian Entity (" + c("fz:mas_rian") + "): Custom 3D witch hat model (" + c("geometry.mas_rian") + ") with player proportions (0.9375), village dweller AI, custom ambient voice lines, and custom sleeping animation (" + c("animation.mas_rian.sleep") + ").",
+                  "Concert Mode (" + c("variant: 1") + "): Interacting with " + c("fz:green_apple") + " or a regular apple triggers campfire smoke, two waves of purple-green-white fireworks, and a 43-second particle flipbook show (23×23 grid, 520 frames @ 12 FPS, 1:1 ratio) with \"Defying Gravity\" parody audio, full damage/knockback immunity, hidden nametag, and 2× " + c("fz:green_apple") + " drop afterward.",
+                  "Green Apple Item (" + c("fz:green_apple") + "): Drops 1× when " + c("fz:mas_rian") + " spawns; edible anytime even at full hunger, inflicting Nausea II for 10 seconds.",
                   "Neutral Smoke Combat & Death Sequence: Enters rage mode for 25s when attacked (7 damage, 1.3× speed, smoke bursts every 0.6s); upon death plays custom scream audio, green splash particles, 25 EXP, and spawns 5 bats that scatter for 5s before exploding into purple-green-white fireworks."
                 ]
               }
@@ -1166,7 +1482,7 @@
                 label: "Added",
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
-                  `Initial Main Variant Release (~16 MB): Includes all features, 3D model, audio, ${c("fz:green_apple")}, combat AI, and death mechanics from the No Lyrics version, plus pixel-sharp floating lyrics above ${c("fz:mas_rian")} throughout the 43-second Defying Gravity performance.`
+                  "Initial Main Variant Release (~16 MB): Includes all features, 3D model, audio, " + c("fz:green_apple") + ", combat AI, and death mechanics from the No Lyrics version, plus pixel-sharp floating lyrics above " + c("fz:mas_rian") + " throughout the 43-second Defying Gravity performance."
                 ]
               }
             ]
@@ -1191,12 +1507,12 @@
           "Baik untuk mengerjai teman di Realm maupun mengejutkan penonton saat live streaming, Mas Rian hadir lengkap dengan model 3D topi penyihir kustom, sulih suara original, AI kombat netral, perilaku tidur ala villager, pertunjukan musik 43 detik penuh, serta pertunjukan spesial Christmas Update berdurasi 20,4 detik.",
           "Sudah diuji dan berjalan lancar di Minecraft Bedrock 1.26.70 (juga kompatibel dengan versi 1.21+)."
         ],
-        expWarning: `PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan ${c("Beta APIs")} di bawah World Settings &gt; Experiments. Jika dimatikan, jebakan Nausea Apel Hijau, loot Kado Natal, kembang api panggung, nametag dinamis, dan ledakan kelelawar tidak akan berfungsi.`,
+        expWarning: "PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, jebakan Nausea Apel Hijau, loot Kado Natal, kembang api panggung, nametag dinamis, dan ledakan kelelawar tidak akan berfungsi.",
         versionsIntro: "Pilih file download di atas sesuai spesifikasi perangkat kamu. Kedua versi v1.0.0 memiliki model 3D, audio, dan perilaku yang sama persis (aktifkan satu versi saja dalam satu world):",
         versions: [
           {
             file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)",
-            desc: `Rilis terbaru. Memuat pertunjukan klasik Defying Gravity sekaligus pertunjukan spesial Natal Santa Claus 20,4 detik (${c("fz:christmas_gift")}) dengan kembang api merah-putih.`
+            desc: "Rilis terbaru. Memuat pertunjukan klasik Defying Gravity sekaligus pertunjukan spesial Natal Santa Claus 20,4 detik (" + c("fz:christmas_gift") + ") dengan kembang api merah-putih."
           },
           {
             file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)",
@@ -1222,13 +1538,13 @@
                 media: "MasRian3",
                 preferGif: true,
                 paragraphs: [
-                  `Berinteraksi dengan Mas Rian menggunakan Kado Natal (${c("fz:christmas_gift")}) untuk memicu pertunjukan spesial Natal berdurasi 20,4 detik (${c("variant: 2")}, grid flipbook 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus, kembang api merah-putih, dan audio parodi "All I Want For Christmas Is You". Setelah selesai, ia menjatuhkan 2× Kado Natal.`
+                  "Berinteraksi dengan Mas Rian menggunakan Kado Natal (" + c("fz:christmas_gift") + ") untuk memicu pertunjukan spesial Natal berdurasi 20,4 detik (" + c("variant: 2") + ", grid flipbook 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus, kembang api merah-putih, dan audio parodi \"All I Want For Christmas Is You\". Setelah selesai, ia menjatuhkan 2× Kado Natal."
                 ]
               }
             ]
           },
           {
-            title: `2. Item Baru: Apel Hijau (${c("fz:green_apple")}) & Kado Natal (${c("fz:christmas_gift")})`,
+            title: "2. Item Baru: Apel Hijau (" + c("fz:green_apple") + ") & Kado Natal (" + c("fz:christmas_gift") + ")",
             blocks: [
               {
                 media: "MasRian4",
@@ -1241,14 +1557,14 @@
                 media: "MasRian5",
                 preferGif: true,
                 paragraphs: [
-                  `<strong>Apel Hijau (${c("fz:green_apple")}):</strong> Mas Rian otomatis menjatuhkan 1× ${c("fz:green_apple")} saat pertama kali di-spawn, dan 2× lagi setiap kali selesai tampil di mode klasik. Pemain bisa memakan ${c("fz:green_apple")} kapan saja meski bar lapar penuh, namun akan terkena efek jebakan Nausea II selama 10 detik.`
+                  "<strong>Apel Hijau (" + c("fz:green_apple") + "):</strong> Mas Rian otomatis menjatuhkan 1× " + c("fz:green_apple") + " saat pertama kali di-spawn, dan 2× lagi setiap kali selesai tampil di mode klasik. Pemain bisa memakan " + c("fz:green_apple") + " kapan saja meski bar lapar penuh, namun akan terkena efek jebakan Nausea II selama 10 detik."
                 ]
               },
               {
                 media: "MasRian6",
                 preferGif: true,
                 paragraphs: [
-                  `<strong>Kado Natal (${c("fz:christmas_gift")}):</strong> Memiliki ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk. Otomatis drop 1× ${c("fz:christmas_gift")} saat Mas Rian di-spawn serta drop 2× setelah pertunjukan Natal selesai. Tahan interaksi selama 0,8 detik untuk membuka kado, memunculkan kembang api merah-putih dan 4 peluang loot acak (masing-masing 25%): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} (Poison), atau 1–3× ${c("minecraft:poisonous_potato")}.`
+                  "<strong>Kado Natal (" + c("fz:christmas_gift") + "):</strong> Memiliki ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk. Otomatis drop 1× " + c("fz:christmas_gift") + " saat Mas Rian di-spawn serta drop 2× setelah pertunjukan Natal selesai. Tahan interaksi selama 0,8 detik untuk membuka kado, memunculkan kembang api merah-putih dan 4 peluang loot acak (masing-masing 25%): 3–10× " + c("fz:green_apple") + ", 8–64× " + c("minecraft:dirt") + ", 1× " + c("minecraft:splash_potion") + " (Poison), atau 1–3× " + c("minecraft:poisonous_potato") + "."
                 ]
               }
             ]
@@ -1286,10 +1602,10 @@
           }
         ],
         installSteps: [
-          `Download file ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), atau ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) dari bagian download di atas.`,
+          "Download file " + c("MasRianChristmas.mcaddon") + ", " + c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB), atau " + c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB) dari bagian download di atas.",
           "Buka file yang sudah diunduh untuk mengimpor Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70.",
-          `Buat atau edit dunia, aktifkan kedua pack tersebut, lalu aktifkan ${c("Beta APIs")} di menu Experiments.`,
-          `Spawn Mas Rian menggunakan Spawn Egg (atau jalankan command ${cmdCopy("/summon fz:mas_rian")}), ambil ${c("fz:green_apple")} atau ${c("fz:christmas_gift")} yang dijatuhkan, lalu berinteraksi dengannya untuk memulai pertunjukan.`
+          "Buat atau edit dunia, aktifkan kedua pack tersebut, lalu aktifkan " + c("Beta APIs") + " di menu Experiments.",
+          "Spawn Mas Rian menggunakan Spawn Egg (atau jalankan command " + cmdCopy("/summon fz:mas_rian") + "), ambil " + c("fz:green_apple") + " atau " + c("fz:christmas_gift") + " yang dijatuhkan, lalu berinteraksi dengannya untuk memulai pertunjukan."
         ],
         changelog: [
           {
@@ -1299,27 +1615,27 @@
                 label: "Added",
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
-                  `Mode Unjuk Bakat Spesial Natal (${c("variant: 2")}): Interaksi dengan Mas Rian menggunakan Kado Natal memicu pertunjukan spesial Natal berdurasi 20,4 detik (grid 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus dan audio parodi "All I Want For Christmas Is You".`,
-                  `Item Baru — Kado Natal (${c("fz:christmas_gift")}): Ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk; otomatis drop 1× ${c("fz:christmas_gift")} bersamaan dengan 1× ${c("fz:green_apple")} saat Mas Rian pertama kali di-spawn, serta drop 2× ${c("fz:christmas_gift")} setelah pertunjukan Natal selesai.`,
-                  `Mekanik Buka Kado (Tahan 0,8 detik): Membuka kado memunculkan ledakan kembang api merah-putih dan memberikan 4 peluang loot acak (masing-masing 25%): 1) 3–10× ${c("fz:green_apple")}, 2) 8–64× ${c("minecraft:dirt")}, 3) 1× ${c("minecraft:splash_potion")} (bisa dilempar), 4) 1–3× ${c("minecraft:poisonous_potato")}.`,
+                  "Mode Unjuk Bakat Spesial Natal (" + c("variant: 2") + "): Interaksi dengan Mas Rian menggunakan Kado Natal memicu pertunjukan spesial Natal berdurasi 20,4 detik (grid 16×16, 245 frame @ 12 FPS, rasio 3:4) dengan kostum Santa Claus dan audio parodi \"All I Want For Christmas Is You\".",
+                  "Item Baru — Kado Natal (" + c("fz:christmas_gift") + "): Ikon pixel art kustom 64×64 bertema kado Natal lusuh/busuk; otomatis drop 1× " + c("fz:christmas_gift") + " bersamaan dengan 1× " + c("fz:green_apple") + " saat Mas Rian pertama kali di-spawn, serta drop 2× " + c("fz:christmas_gift") + " setelah pertunjukan Natal selesai.",
+                  "Mekanik Buka Kado (Tahan 0,8 detik): Membuka kado memunculkan ledakan kembang api merah-putih dan memberikan 4 peluang loot acak (masing-masing 25%): 1) 3–10× " + c("fz:green_apple") + ", 2) 8–64× " + c("minecraft:dirt") + ", 3) 1× " + c("minecraft:splash_potion") + " (bisa dilempar), 4) 1–3× " + c("minecraft:poisonous_potato") + ".",
                   "Efek Kembang Api Natal: Menambahkan ledakan kembang api bertema Merah & Putih saat pertunjukan Natal dimulai maupun selesai.",
-                  `Dukungan Bahasa (${c(".lang")}): Menambahkan lokalisasi nama item ${c("fz:christmas_gift")} dan tombol interaksi Natal pada ${c("id_ID.lang")} serta ${c("en_US.lang")}.`
+                  "Dukungan Bahasa (" + c(".lang") + "): Menambahkan lokalisasi nama item " + c("fz:christmas_gift") + " dan tombol interaksi Natal pada " + c("id_ID.lang") + " serta " + c("en_US.lang") + "."
                 ]
               },
               {
                 label: "Changed",
                 badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
                 items: [
-                  `Kembang Api Penutup Mode Klasik: Pertunjukan reguler Defying Gravity (${c("variant: 1")}) kini juga memunculkan ledakan kembang api ungu-hijau-putih saat animasi selesai (sebelumnya hanya muncul saat pembukaan).`,
-                  `Penyeimbangan Volume Audio (${c("christmas.ogg")}): Menyamakan level loudness audio lagu Natal agar seimbang dengan volume audio lagu utama (${c("nyanyi.ogg")}).`,
-                  `Pack Icon & Identitas Rilis: Memperbarui ${c("pack_icon.png")} ke edisi Christmas Update, memperbarui UUID & versi ${c("manifest.json")} ke 1.1.0, serta memperbarui tautan resmi di ${c("manifest.json")} dan ${c("LICENSE.txt")} ke https://firzaozft.github.io/#home.`
+                  "Kembang Api Penutup Mode Klasik: Pertunjukan reguler Defying Gravity (" + c("variant: 1") + ") kini juga memunculkan ledakan kembang api ungu-hijau-putih saat animasi selesai (sebelumnya hanya muncul saat pembukaan).",
+                  "Penyeimbangan Volume Audio (" + c("christmas.ogg") + "): Menyamakan level loudness audio lagu Natal agar seimbang dengan volume audio lagu utama (" + c("nyanyi.ogg") + ").",
+                  "Pack Icon & Identitas Rilis: Memperbarui " + c("pack_icon.png") + " ke edisi Christmas Update, memperbarui UUID & versi " + c("manifest.json") + " ke 1.1.0, serta memperbarui tautan resmi di " + c("manifest.json") + " dan " + c("LICENSE.txt") + " ke https://firzaozft.github.io/#home."
                 ]
               },
               {
                 label: "Fixed",
                 badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
                 items: [
-                  `Memperbaiki bug desync saat membuka ${c("fz:christmas_gift")} pertama dalam satu stack yang menyebabkan loot gagal keluar (dipindahkan ke siklus ${c("onConsume")} dengan komponen ${c("minecraft:food")} bernilai 0 nutrisi).`
+                  "Memperbaiki bug desync saat membuka " + c("fz:christmas_gift") + " pertama dalam satu stack yang menyebabkan loot gagal keluar (dipindahkan ke siklus " + c("onConsume") + " dengan komponen " + c("minecraft:food") + " bernilai 0 nutrisi)."
                 ]
               }
             ]
@@ -1332,9 +1648,9 @@
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
                   "Rilis Perdana Varian Lite (~8 MB): Versi ringan tanpa teks lirik melayang untuk performa stabil di perangkat mobile berspesifikasi rendah.",
-                  `Entity Mas Rian (${c("fz:mas_rian")}): Model 3D topi penyihir kustom (${c("geometry.mas_rian")}) dengan proporsi player (0.9375), AI dweller desa, ambient voice kustom, serta animasi tidur khusus (${c("animation.mas_rian.sleep")}) yang disesuaikan dengan hierarki bone kepala-badan.`,
-                  `Mode Unjuk Bakat (${c("variant: 1")}): Interaksi menggunakan ${c("fz:green_apple")} atau apel biasa memicu asap campfire, dua gelombang kembang api ungu-hijau-putih, dan pertunjukan flipbook partikel 43 detik (grid 23×23, 520 frame @ 12 FPS, rasio 1:1) dengan lagu parodi "Defying Gravity", kebal damage/knockback, nametag tersembunyi sementara, serta drop 2× ${c("fz:green_apple")} setelah selesai.`,
-                  `Item Apel Hijau (${c("fz:green_apple")}): Drop 1× saat ${c("fz:mas_rian")} spawn; dapat dimakan kapan saja walau hunger bar penuh dengan efek jebakan Nausea II selama 10 detik.`,
+                  "Entity Mas Rian (" + c("fz:mas_rian") + "): Model 3D topi penyihir kustom (" + c("geometry.mas_rian") + ") dengan proporsi player (0.9375), AI dweller desa, ambient voice kustom, serta animasi tidur khusus (" + c("animation.mas_rian.sleep") + ") yang disesuaikan dengan hierarki bone kepala-badan.",
+                  "Mode Unjuk Bakat (" + c("variant: 1") + "): Interaksi menggunakan " + c("fz:green_apple") + " atau apel biasa memicu asap campfire, dua gelombang kembang api ungu-hijau-putih, dan pertunjukan flipbook partikel 43 detik (grid 23×23, 520 frame @ 12 FPS, rasio 1:1) dengan lagu parodi \"Defying Gravity\", kebal damage/knockback, nametag tersembunyi sementara, serta drop 2× " + c("fz:green_apple") + " setelah selesai.",
+                  "Item Apel Hijau (" + c("fz:green_apple") + "): Drop 1× saat " + c("fz:mas_rian") + " spawn; dapat dimakan kapan saja walau hunger bar penuh dengan efek jebakan Nausea II selama 10 detik.",
                   "AI Kombat Netral & Sekuens Kematian: Masuk mode marah selama 25 detik saat diserang (7 damage, kecepatan 1,3×, dengan partikel letupan asap tiap 0,6 detik); saat mati memutar suara teriakan kustom, percikan hijau, 25 EXP, serta memunculkan 5 kelelawar yang menyebar selama 5 detik sebelum meledak menjadi kembang api ungu-hijau-putih."
                 ]
               }
@@ -1347,7 +1663,7 @@
                 label: "Added",
                 badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
                 items: [
-                  `Rilis Perdana Varian Utama (~16 MB): Memuat seluruh fitur, model 3D, audio, item ${c("fz:green_apple")}, AI kombat, dan mekanik kematian yang sama dengan versi No Lyrics, ditambah tampilan lirik lagu melayang di atas ${c("fz:mas_rian")} selama pertunjukan Defying Gravity 43 detik berlangsung.`
+                  "Rilis Perdana Varian Utama (~16 MB): Memuat seluruh fitur, model 3D, audio, item " + c("fz:green_apple") + ", AI kombat, dan mekanik kematian yang sama dengan versi No Lyrics, ditambah tampilan lirik lagu melayang di atas " + c("fz:mas_rian") + " selama pertunjukan Defying Gravity 43 detik berlangsung."
                 ]
               }
             ]
@@ -1372,8 +1688,8 @@
         ],
         howToUse: [
           "Make sure Cheats are enabled in your world settings.",
-          `Open the in-game chat and run: ${cmdCopy("/function orpvpboss")}`,
-          `The recreated structure will automatically spawn right next to your character at coordinate ${c("Z = +1")}.`
+          "Open the in-game chat and run: " + cmdCopy("/function orpvpboss"),
+          "The recreated structure will automatically spawn right next to your character at coordinate " + c("Z = +1") + "."
         ],
         settingsIntro: "Inside the spawned structure, you will find built-in controls to manage the chaos easily:",
         settings: [
@@ -1396,8 +1712,8 @@
         ],
         howToUse: [
           "Pastikan Cheats sudah diaktifkan di pengaturan dunia (World Settings) kamu.",
-          `Buka chat di dalam game lalu jalankan: ${cmdCopy("/function orpvpboss")}`,
-          `Struktur bangunan akan otomatis muncul tepat di sebelah karaktermu pada koordinat ${c("Z = +1")}.`
+          "Buka chat di dalam game lalu jalankan: " + cmdCopy("/function orpvpboss"),
+          "Struktur bangunan akan otomatis muncul tepat di sebelah karaktermu pada koordinat " + c("Z = +1") + "."
         ],
         settingsIntro: "Di dalam struktur yang muncul, tersedia tombol kontrol bawaan untuk mengatur kekacauan dengan mudah:",
         settings: [
@@ -1413,138 +1729,127 @@
       }
     };
 
-    // Provide full localized detail translations for ms, es, pt, tl, vi, th, ja as well
+    Object.assign(MY_DADDIH_L10N, {
+      ms: {
+        subtitle: "Add-on Parodi Bapak Aing (KDM) • Vlog Berurutan & Sarikata Dinamik",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.id.about,
+        expWarning: "PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments.",
+        features: MY_DADDIH_L10N.id.features,
+        installSteps: MY_DADDIH_L10N.id.installSteps,
+        changelog: MY_DADDIH_L10N.id.changelog,
+        spoilerIntro: MY_DADDIH_L10N.id.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.id.spoilers,
+        credits: MY_DADDIH_L10N.id.credits
+      },
+      es: {
+        subtitle: "Add-on Parodia Bapak Aing (KDM) • Vlogs Secuenciales y Subtítulos Dinámicos",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: "IMPORTANTE: Antes de cargar tu mundo, DEBES activar " + c("Beta APIs") + " en World Settings &gt; Experiments.",
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      },
+      pt: {
+        subtitle: "Add-on Paródia Bapak Aing (KDM) • Vlogs Sequenciais e Legendas Dinâmicas",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: "IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar " + c("Beta APIs") + " em World Settings &gt; Experiments.",
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      },
+      tl: {
+        subtitle: "Bapak Aing (KDM) Parody Add-on • Sequential Vlogs & Dynamic Subtitles",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: MY_DADDIH_L10N.en.expWarning,
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      },
+      vi: {
+        subtitle: "Add-on Nhại Bapak Aing (KDM) • Vlog Tuần Tự & Phụ Đề Động",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: "QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT " + c("Beta APIs") + " trong World Settings &gt; Experiments.",
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      },
+      th: {
+        subtitle: "แอดออนล้อเลียน Bapak Aing (KDM) • ระบบถ่าย Vlog ต่อเนื่องและซับไตเติลไดนามิก",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: "สำคัญ: ก่อนเข้าเล่นโลก คุณต้องเปิด " + c("Beta APIs") + " ใน World Settings &gt; Experiments",
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      },
+      ja: {
+        subtitle: "Bapak Aing (KDM) パロディアドオン • 連続Vlog＆動的字幕システム",
+        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        about: MY_DADDIH_L10N.en.about,
+        expWarning: "重要：ワールドを読み込む前に World Settings &gt; Experiments 内の " + c("Beta APIs") + " を必ずオンにしてください。",
+        features: MY_DADDIH_L10N.en.features,
+        installSteps: MY_DADDIH_L10N.en.installSteps,
+        changelog: MY_DADDIH_L10N.en.changelog,
+        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
+        spoilers: MY_DADDIH_L10N.en.spoilers,
+        credits: MY_DADDIH_L10N.en.credits
+      }
+    });
+
     Object.assign(MAS_RIAN_L10N, {
       ms: {
         subtitle: "Meme perangkap mediashare streamer Indonesia yang tular, kini dalam Minecraft Bedrock.",
         dlLabels: ["Christmas Update (v1.1.0)", "Original Dengan Lirik (16 MB)", "Original Tanpa Lirik (8 MB)"],
-        about: [
-          "Jika anda pernah menonton livestreamer Indonesia terkena troll sumbangan mediashare, anda pasti tahu suasana meme ini. Diinspirasikan oleh parodi cosplay ahli sihir hijau tular (digelar \"Mas Rian\"), add-on ini membawa kekacauan komedi terus ke dunia survival atau multiplayer anda.",
-          "Sama ada untuk mengusik rakan di Realm atau mengejutkan penonton semasa strim, Mas Rian hadir dengan topi ahli sihir 3D tersuai, alih suara asal, AI tempur neutral, kelakuan tidur seperti villager, persembahan muzik 43 saat penuh, dan persembahan istimewa Christmas Update 20.4 saat.",
-          "Diuji dan berjalan lancar pada Minecraft Bedrock 1.26.70 (juga serasi dengan 1.21+)."
-        ],
-        expWarning: `PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan ${c("Beta APIs")} di bawah World Settings &gt; Experiments. Jika dimatikan, perangkap Nausea Epal Hijau, ganjaran Hadiah Krismas, bunga api pentas, nametag dinamik, dan letupan kelawar tidak akan berfungsi.`,
-        versionsIntro: "Pilih pautan muat turun di atas mengikut peranti anda. Kedua-dua fail v1.0.0 mempunyai model 3D, audio, dan kelakuan yang sama (aktifkan satu versi sahaja pada satu masa):",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Keluaran terkini. Merangkumi persembahan klasik Defying Gravity dan persembahan istimewa Santa Claus 20.4 saat (${c("fz:christmas_gift")}) dengan bunga api merah-putih.` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versi utama. Memaparkan lirik terapung tajam di atas Mas Rian semasa persembahan 43 saat." },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versi ringan (Lite). Membuang teks lirik terapung untuk saiz fail lebih kecil, sesuai untuk telefon berspesifikasi rendah." }
-        ],
+        about: MAS_RIAN_L10N.id.about,
+        expWarning: MAS_RIAN_L10N.id.expWarning,
+        versionsIntro: MAS_RIAN_L10N.id.versionsIntro,
+        versions: MAS_RIAN_L10N.id.versions,
         features: MAS_RIAN_L10N.id.features,
-        installSteps: [
-          `Muat turun fail ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), atau ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) di atas.`,
-          "Buka fail yang dimuat turun untuk mengimport Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70.",
-          `Cipta atau sunting dunia, aktifkan kedua-dua pek, dan hidupkan ${c("Beta APIs")} di bawah Experiments.`,
-          `Munculkan Mas Rian menggunakan Spawn Egg (atau jalankan ${cmdCopy("/summon fz:mas_rian")}), ambil ${c("fz:green_apple")} atau ${c("fz:christmas_gift")} yang dijatuhkan, dan berinteraksi dengannya untuk memulakan persembahan.`
-        ],
+        installSteps: MAS_RIAN_L10N.id.installSteps,
         changelog: MAS_RIAN_L10N.id.changelog,
         credits: MAS_RIAN_L10N.id.credits
       },
       es: {
         subtitle: "El famoso meme indonesio de trampa mediashare en streams, ahora en Minecraft Bedrock.",
         dlLabels: ["Actualización de Navidad (v1.1.0)", "Original Con Letras (16 MB)", "Original Sin Letras (8 MB)"],
-        about: [
-          "Si alguna vez viste a streamers indonesios ser troleados con donaciones de mediashare, ya conoces la vibra exacta de este meme. Inspirado en la parodia viral del cosplay de bruja verde (apodado \"Mas Rian\"), este add-on trae puro caos cómico a tu mundo survival o multijugador.",
-          "Ya sea para hacer bromas a amigos en un Realm o sorprender a espectadores en directo, Mas Rian incluye un sombrero de bruja 3D personalizado, doblaje original, IA de combate neutral, comportamiento de sueño tipo aldeano, un espectáculo musical de 43 segundos y el nuevo show navideño de 20.4 segundos.",
-          "Probado y funcionando sin problemas en Minecraft Bedrock 1.26.70 (también compatible con 1.21+)."
-        ],
-        expWarning: `IMPORTANTE: Antes de cargar tu mundo, DEBES activar ${c("Beta APIs")} en World Settings &gt; Experiments. Si lo dejas desactivado, la trampa de Náusea de la Manzana Verde, el botín del Regalo de Navidad, los fuegos artificiales y las explosiones de murciélagos no funcionarán.`,
-        versionsIntro: "Elige la versión que mejor se adapte a tu dispositivo (activa solo una versión a la vez en tu mundo):",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Última versión. Incluye tanto el show clásico Defying Gravity como el nuevo espectáculo navideño de Santa Claus de 20.4s (${c("fz:christmas_gift")}) con fuegos artificiales rojos y blancos.` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versión principal. Incluye letras flotantes nítidas sobre Mas Rian durante su actuación de 43 segundos." },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versión ligera. Elimina las letras flotantes para reducir el tamaño del archivo en dispositivos móviles de gama baja." }
-        ],
-        features: [
-          {
-            title: "1. Modo Concierto (Unjuk Bakat — Clásico y Especial de Navidad)",
-            blocks: [
-              { media: "MasRian2", preferGif: true, paragraphs: ["Dale a Mas Rian una Manzana Verde (o una manzana normal) para iniciar el show. Humo de fogata y dos oleadas de fuegos artificiales morados, verdes y blancos estallarán a su alrededor antes de hacer su pose invertida durante 43 segundos cantando Defying Gravity. Mientras actúa es 100% inmune al daño y empuje, y al terminar suelta 2 Manzanas Verdes."] },
-              { media: "MasRian3", preferGif: true, paragraphs: [`Interactúa con Mas Rian usando un Regalo de Navidad (${c("fz:christmas_gift")}) para activar un espectáculo navideño de 20.4 segundos (${c("variant: 2")}, cuadrícula 16×16, 245 fotogramas @ 12 FPS, proporción 3:4) con traje de Santa Claus, fuegos artificiales rojos y blancos y audio parodia de "All I Want For Christmas Is You". Al finalizar suelta 2× Regalos de Navidad.`] }
-            ]
-          },
-          {
-            title: `2. Nuevos Objetos: Manzana Verde (${c("fz:green_apple")}) y Regalo de Navidad (${c("fz:christmas_gift")})`,
-            blocks: [
-              { media: "MasRian4", preferGif: false, paragraphs: ["Según el objeto que sostengas al acercarte a Mas Rian, el botón de interacción cambia entre el espectáculo clásico (sosteniendo una Manzana) y el Especial de Navidad (sosteniendo un Regalo de Navidad)."] },
-              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>Manzana Verde (${c("fz:green_apple")}):</strong> Mas Rian suelta 1× ${c("fz:green_apple")} al aparecer y 2× más tras cada show clásico. Se puede comer en cualquier momento incluso con el hambre llena, aplicando Náusea II durante 10 segundos.`] },
-              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>Regalo de Navidad (${c("fz:christmas_gift")}):</strong> Icono pixel art personalizado de 64×64. Suelta 1× al aparecer y 2× tras el show navideño. Mantén pulsado 0.8s para abrirlo con fuegos artificiales rojos y blancos y 4 recompensas aleatorias (25% cada una): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} de Veneno o 1–3× ${c("minecraft:poisonous_potato")}.`] }
-            ]
-          },
-          {
-            title: "3. Combate Neutral con Humo y Muerte Explosiva",
-            blocks: [
-              { media: "MasRian7", preferGif: true, paragraphs: ["Al igual que un Gólem de Hierro, Mas Rian es pacífico si no lo provocas. Golpéalo una vez y entrará en Modo Combate durante 25 segundos, emitiendo humo cada 0.6s mientras corre a 1.3× velocidad e inflige 7 de daño."] },
-              { media: "MasRian8", preferGif: true, paragraphs: ["Derrotarlo activa un grito de terror personalizado, partículas verdes, 25 EXP y 5 murciélagos que se dispersan durante 5 segundos antes de explotar en fuegos artificiales morados, verdes y blancos."] }
-            ]
-          },
-          {
-            title: "4. Rutina Diaria y Voces Personalizadas",
-            blocks: [
-              { media: "MasRian9", preferGif: true, paragraphs: ["Mientras camina, Mas Rian habla ocasionalmente con voz aguda pidiendo su manzana verde. Por la noche abre puertas, busca una cama y duerme. Puedes despertarlo pacíficamente con el botón Wake Up."] }
-            ]
-          }
-        ],
-        installSteps: [
-          `Descarga ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) o ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
-          "Abre el archivo descargado para importar el Behavior Pack y Resource Pack en Minecraft Bedrock 1.26.70.",
-          `Crea o edita un mundo, activa ambos paquetes y enciende ${c("Beta APIs")} en Experiments.`,
-          `Invoca a Mas Rian con su huevo generador (o usa ${cmdCopy("/summon fz:mas_rian")}), recoge ${c("fz:green_apple")} o ${c("fz:christmas_gift")} e interactúa con él.`
-        ],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
+        versions: MAS_RIAN_L10N.en.versions,
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       },
       pt: {
         subtitle: "O famoso meme indonésio de armadilha mediashare em lives, agora no Minecraft Bedrock.",
         dlLabels: ["Atualização de Natal (v1.1.0)", "Original Com Letras (16 MB)", "Original Sem Letras (8 MB)"],
-        about: [
-          "Se você já viu streamers indonésios sendo trollados com doações de mediashare, já conhece exatamente a vibe desse meme. Inspirado na paródia viral de cosplay de bruxa verde (apelidado de \"Mas Rian\"), este add-on traz puro caos cômico para o seu mundo survival ou multiplayer.",
-          "Seja para trollar amigos em um Realm ou surpreender espectadores em uma live, Mas Rian vem com chapéu de bruxa 3D personalizado, dublagem original, IA de combate neutra, comportamento de sono estilo aldeão, um show musical completo de 43 segundos e o novo show de Natal de 20,4 segundos.",
-          "Testado e funcionando perfeitamente no Minecraft Bedrock 1.26.70 (também compatível com 1.21+)."
-        ],
-        expWarning: `IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar ${c("Beta APIs")} em World Settings &gt; Experiments. Se deixar desativado, a armadilha de Náusea da Maçã Verde, os itens do Presente de Natal, fogos de artifício e explosões de morcegos não funcionarão.`,
-        versionsIntro: "Escolha a versão ideal para o seu dispositivo (ative apenas uma versão por vez no mundo):",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Lançamento mais recente. Inclui o show clássico Defying Gravity e o novo show de Natal de 20,4s (${c("fz:christmas_gift")}) com fogos vermelhos e brancos.` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Versão principal. Inclui letras flutuantes nítidas acima do Mas Rian durante a apresentação de 43 segundos." },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Versão leve. Remove as letras flutuantes para um arquivo menor, ideal para celulares mais fracos." }
-        ],
-        features: [
-          {
-            title: "1. Modo Show (Unjuk Bakat — Clássico e Especial de Natal)",
-            blocks: [
-              { media: "MasRian2", preferGif: true, paragraphs: ["Dê ao Mas Rian uma Maçã Verde (ou maçã comum) para iniciar o show. Fumaça de fogueira e duas ondas de fogos roxos, verdes e brancos explodem ao redor dele antes de travar na pose invertida por 43 segundos cantando Defying Gravity. Durante o show ele fica 100% imune a dano e knockback, e ao terminar dropa 2 Maçãs Verdes."] },
-              { media: "MasRian3", preferGif: true, paragraphs: [`Interaja com Mas Rian usando um Presente de Natal (${c("fz:christmas_gift")}) para iniciar um show natalino de 20,4 segundos (${c("variant: 2")}, grade 16×16, 245 frames @ 12 FPS, proporção 3:4) com roupa de Papai Noel, fogos vermelhos e brancos e áudio paródia de "All I Want For Christmas Is You". Ao terminar, dropa 2× Presentes de Natal.`] }
-            ]
-          },
-          {
-            title: `2. Novos Itens: Maçã Verde (${c("fz:green_apple")}) e Presente de Natal (${c("fz:christmas_gift")})`,
-            blocks: [
-              { media: "MasRian4", preferGif: false, paragraphs: ["Dependendo do item que você segura ao se aproximar do Mas Rian, o botão de interação alterna entre o show clássico (segurando Maçã) e o Especial de Natal (segurando Presente de Natal)."] },
-              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>Maçã Verde (${c("fz:green_apple")}):</strong> Mas Rian dropa 1× ${c("fz:green_apple")} ao nascer e mais 2× após cada show clássico. Pode ser comida a qualquer momento mesmo com a fome cheia, causando Náusea II por 10 segundos.`] },
-              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>Presente de Natal (${c("fz:christmas_gift")}):</strong> Ícone pixel art personalizado 64×64. Dropa 1× ao nascer e 2× após o show de Natal. Segure por 0,8s para abrir com fogos vermelhos e brancos e 4 chances aleatórias (25% cada): 3–10× ${c("fz:green_apple")}, 8–64× ${c("minecraft:dirt")}, 1× ${c("minecraft:splash_potion")} de Veneno ou 1–3× ${c("minecraft:poisonous_potato")}.`] }
-            ]
-          },
-          {
-            title: "3. Combate Neutro com Fumaça e Morte Explosiva",
-            blocks: [
-              { media: "MasRian7", preferGif: true, paragraphs: ["Assim como um Golem de Ferro, Mas Rian é pacífico até ser atacado. Bata nele uma vez para ativar o Modo Combate por 25s, soltando fumaça a cada 0,6s enquanto corre a 1,3× velocidade e causa 7 de dano."] },
-              { media: "MasRian8", preferGif: true, paragraphs: ["Derrotá-lo ativa um grito de terror personalizado, partículas verdes, 25 EXP e 5 morcegos que se espalham por 5s antes de explodir em fogos roxos, verdes e brancos."] }
-            ]
-          },
-          {
-            title: "4. Rotina Diária e Falas Personalizadas",
-            blocks: [
-              { media: "MasRian9", preferGif: true, paragraphs: ["Enquanto anda, Mas Rian fala com voz aguda pedindo sua maçã verde de volta. À noite, abre portas, encontra uma cama e dorme. Você pode acordá-lo sem irritá-lo usando o botão Wake Up."] }
-            ]
-          }
-        ],
-        installSteps: [
-          `Baixe ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) ou ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
-          "Abra o arquivo baixado para importar o Behavior Pack e o Resource Pack no Minecraft Bedrock 1.26.70.",
-          `Crie ou edite um mundo, ative ambos os pacotes e ligue ${c("Beta APIs")} em Experiments.`,
-          `Invoque Mas Rian com seu Ovo Gerador (ou use ${cmdCopy("/summon fz:mas_rian")}), pegue ${c("fz:green_apple")} ou ${c("fz:christmas_gift")} e interaja com ele.`
-        ],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
+        versions: MAS_RIAN_L10N.en.versions,
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       },
@@ -1552,120 +1857,47 @@
         subtitle: "Ang sikat na Indonesian streamer mediashare trap meme, nasa Minecraft Bedrock na ngayon.",
         dlLabels: ["Christmas Update (v1.1.0)", "Original With Lyrics (16 MB)", "Original No Lyrics (8 MB)"],
         about: MAS_RIAN_L10N.en.about,
-        expWarning: `MAHALAGA: Bago i-load ang iyong mundo, DAPAT mong i-ON ang ${c("Beta APIs")} sa World Settings &gt; Experiments. Kung naka-off ito, hindi gagana ang Green Apple nausea trap, Christmas Gift loot, fireworks, at bat explosions.`,
-        versionsIntro: "Piliin ang bersyon na akma sa iyong device (isang bersyon lang ang i-activate sa isang mundo):",
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
         versions: MAS_RIAN_L10N.en.versions,
         features: MAS_RIAN_L10N.en.features,
-        installSteps: [
-          `I-download ang ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), o ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB).`,
-          "Buksan ang na-download na file upang ma-import ang Behavior Pack at Resource Pack sa Minecraft Bedrock 1.26.70.",
-          `Gumawa o mag-edit ng mundo, i-activate ang parehong pack, at i-ON ang ${c("Beta APIs")} sa Experiments.`,
-          `I-spawn si Mas Rian gamit ang Spawn Egg (o i-type ang ${cmdCopy("/summon fz:mas_rian")}), kunin ang ${c("fz:green_apple")} o ${c("fz:christmas_gift")}, at makipag-interact sa kanya.`
-        ],
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       },
       vi: {
         subtitle: "Meme bẫy mediashare nổi tiếng của streamer Indonesia, nay đã có mặt trong Minecraft Bedrock.",
         dlLabels: ["Bản Cập Nhật Giáng Sinh (v1.1.0)", "Bản Gốc Có Lời (16 MB)", "Bản Gốc Không Lời (8 MB)"],
-        about: [
-          "Nếu bạn từng xem các streamer Indonesia bị troll bằng donate mediashare, chắc chắn bạn sẽ nhận ra ngay meme huyền thoại này. Lấy cảm hứng từ màn cosplay phù thủy xanh viral (biệt danh \"Mas Rian\"), add-on này mang đến sự hài hước hỗn loạn cho thế giới sinh tồn hoặc nhiều người chơi của bạn.",
-          "Dù dùng để troll bạn bè trong Realm hay tạo bất ngờ khi livestream, Mas Rian sở hữu mũ phù thủy 3D tùy chỉnh, lồng tiếng gốc, AI chiến đấu trung lập, hành vi ngủ giống dân làng, màn biểu diễn âm nhạc 43 giây và màn diễn Giáng Sinh 20,4 giây mới.",
-          "Đã kiểm tra hoạt động mượt mà trên Minecraft Bedrock 1.26.70 (tương thích cả 1.21+)."
-        ],
-        expWarning: `QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT ${c("Beta APIs")} trong World Settings &gt; Experiments. Nếu tắt, bẫy buồn nôn Táo Xanh, phần thưởng Quà Giáng Sinh, pháo hoa và dơi phát nổ sẽ không hoạt động.`,
-        versionsIntro: "Chọn phiên bản phù hợp với thiết bị của bạn (chỉ kích hoạt một phiên bản tại một thời điểm):",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `Bản phát hành mới nhất. Bao gồm cả màn diễn Defying Gravity cổ điển lẫn màn diễn Ông Già Noel 20,4 giây (${c("fz:christmas_gift")}) với pháo hoa đỏ-trắng.` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "Phiên bản chính. Hiển thị lời bài hát nổi sắc nét phía trên Mas Rian trong suốt 43 giây biểu diễn." },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "Phiên bản nhẹ (Lite). Loại bỏ lời bài hát nổi để giảm dung lượng, tối ưu cho điện thoại cấu hình thấp." }
-        ],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
+        versions: MAS_RIAN_L10N.en.versions,
         features: MAS_RIAN_L10N.en.features,
-        installSteps: [
-          `Tải xuống ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB), hoặc ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) ở phần tải phía trên.`,
-          "Mở tệp vừa tải để nhập Behavior Pack và Resource Pack vào Minecraft Bedrock 1.26.70.",
-          `Tạo hoặc chỉnh sửa thế giới, kích hoạt cả hai gói và BẬT ${c("Beta APIs")} trong mục Experiments.`,
-          `Triệu hồi Mas Rian bằng Trứng Triệu Hồi (hoặc dùng lệnh ${cmdCopy("/summon fz:mas_rian")}), nhặt ${c("fz:green_apple")} hoặc ${c("fz:christmas_gift")} và tương tác với anh ấy.`
-        ],
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       },
       th: {
         subtitle: "มีมกับดักโดเนท mediashare สุดปั่นของสตรีมเมอร์อินโดนีเซีย มาอยู่ใน Minecraft Bedrock แล้ว",
         dlLabels: ["อัปเดตคริสต์มาส (v1.1.0)", "เวอร์ชันมีเนื้อเพลง (16 MB)", "เวอร์ชันไม่มีเนื้อเพลง (8 MB)"],
-        about: [
-          "หากคุณเคยดูสตรีมเมอร์อินโดนีเซียโดนแกล้งด้วยโดเนท mediashare คุณจะเข้าใจความฮาของมีมนี้ทันที ได้แรงบันดาลใจจากคอสเพลย์แม่มดเขียวสุดไวรัล (ฉายา \"Mas Rian\") แอดออนนี้นำความปั่นป่วนสุดฮามาสู่โลกเอาชีวิตรอดหรือเล่นกับเพื่อนของคุณ",
-          "ไม่ว่าจะเอาไว้แกล้งเพื่อนใน Realm หรือเซอร์ไพรส์คนดูระหว่างสตรีม Mas Rian มาพร้อมหมวกแม่มด 3D เสียงพากย์ต้นฉบับ AI ต่อสู้แบบเป็นกลาง พฤติกรรมการนอนแบบชาวบ้าน โชว์ร้องเพลงเต็ม 43 วินาที และโชว์พิเศษคริสต์มาสใหม่ 20.4 วินาที",
-          "ทดสอบแล้วว่าทำงานลื่นไหลบน Minecraft Bedrock 1.26.70 (รองรับ 1.21+ ด้วย)"
-        ],
-        expWarning: `สำคัญ: ก่อนเข้าเล่นโลกของคุณ คุณต้องเปิดใช้งาน ${c("Beta APIs")} ใน World Settings &gt; Experiments หากปิดไว้ กับดักคลื่นไส้จากแอปเปิลเขียว ของรางวัลกล่องคริสต์มาส พลุเวที และค้างคาวระเบิดจะไม่ทำงาน`,
-        versionsIntro: "เลือกไฟล์เวอร์ชันที่เหมาะกับอุปกรณ์ของคุณ (เปิดใช้งานทีละหนึ่งเวอร์ชันเท่านั้น):",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `เวอร์ชันล่าสุด รวมทั้งโชว์คลาสสิก Defying Gravity และโชว์ซานตาคลอสพิเศษ 20.4 วินาที (${c("fz:christmas_gift")}) พร้อมพลุสีแดง-ขาว` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "เวอร์ชันหลัก มีเนื้อเพลงลอยเหนือหัว Mas Rian ตลอดการแสดง 43 วินาที" },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "เวอร์ชันเบา (Lite) ตัดเนื้อเพลงลอยออกเพื่อลดขนาดไฟล์ เหมาะสำหรับมือถือสเปกต่ำ" }
-        ],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
+        versions: MAS_RIAN_L10N.en.versions,
         features: MAS_RIAN_L10N.en.features,
-        installSteps: [
-          `ดาวน์โหลดไฟล์ ${c("MasRianChristmas.mcaddon")}, ${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")} (16 MB) หรือ ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")} (8 MB) ด้านบน`,
-          "เปิดไฟล์ที่ดาวน์โหลดเพื่อนำเข้า Behavior Pack และ Resource Pack สู่ Minecraft Bedrock 1.26.70",
-          `สร้างหรือแก้ไขโลก เปิดใช้งานทั้งสองแพ็ก และเปิด ${c("Beta APIs")} ในเมนู Experiments`,
-          `เสก Mas Rian ด้วย Spawn Egg (หรือใช้คำสั่ง ${cmdCopy("/summon fz:mas_rian")}) เก็บ ${c("fz:green_apple")} หรือ ${c("fz:christmas_gift")} ที่ดรอป แล้วกดโต้ตอบเพื่อเริ่มการแสดง`
-        ],
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       },
       ja: {
         subtitle: "インドネシアの配信者メディアシェア罠ミームがMinecraft Bedrockに登場！",
         dlLabels: ["クリスマスアップデート (v1.1.0)", "オリジナル歌詞あり版 (16 MB)", "オリジナル歌詞なし版 (8 MB)"],
-        about: [
-          "インドネシアのライブ配信者がメディアシェアのドネーションでトロールされるミームをご存知なら、このアドオンの雰囲気はすぐに分かるはずです。話題になった緑の魔女コスプレパロディ（通称「Mas Rian」）にインスパイアされた本アドオンは、サバイバルやマルチプレイの世界に純粋なコメディ的カオスをもたらします。",
-          "Realmで友達にドッキリを仕掛けたり、配信中に視聴者を驚かせたりするのに最適で、カスタム3D魔女帽子、オリジナル音声吹替、中立戦闘AI、村人風の睡眠行動、43秒間のフル歌唱パフォーマンス、さらに新しい20.4秒間のクリスマス限定ショーを搭載しています。",
-          "Minecraft Bedrock 1.26.70で動作確認済み（1.21+にも対応）。"
-        ],
-        expWarning: `重要：ワールドを読み込む前に、World Settings &gt; Experiments 内の ${c("Beta APIs")} を必ずオンにしてください。オフのままにすると、青リンゴの吐き気トラップ、クリスマスプレゼントの報酬、ステージ花火、動的ネームタグ、コウモリ爆発が機能しません。`,
-        versionsIntro: "お使いの端末に最適なバージョンをダウンロードしてください（ワールド内では1つのバージョンのみ有効にしてください）：",
-        versions: [
-          { file: c("MasRianChristmas.mcaddon") + " (v1.1.0 — Christmas Update)", desc: `最新リリース。従来のDefying Gravityショーに加え、サンタ衣装と赤白の花火が上がる20.4秒間のクリスマス特別ショー（${c("fz:christmas_gift")}）を収録。` },
-          { file: c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon") + " (16 MB)", desc: "メイン版。43秒間のパフォーマンス中にMas Rianの頭上にピクセル調の歌詞が浮かび上がります。" },
-          { file: c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon") + " (8 MB)", desc: "軽量版。浮かぶ歌詞テキストを省いてファイルサイズを軽量化し、低スペック端末でも快適に動作します。" }
-        ],
-        features: [
-          {
-            title: "1. コンサートモード（Unjuk Bakat — 通常版 & クリスマス特別版）",
-            blocks: [
-              { media: "MasRian2", preferGif: true, paragraphs: ["Mas Rianに青リンゴ（または通常のリンゴ）を渡すとショーが始まります。焚き火の煙と2波の紫・緑・白の花火が打ち上がった後、逆立ち開脚ポーズで43秒間「Defying Gravity」を熱唱します。パフォーマンス中はダメージ・ノックバック完全無効となり、終了後に青リンゴを2個ドロップします。"] },
-              { media: "MasRian3", preferGif: true, paragraphs: [`クリスマスプレゼント（${c("fz:christmas_gift")}）を使ってMas Rianに話しかけると、サンタ衣装・赤白の花火・「All I Want For Christmas Is You」パロディ音声付きの20.4秒間クリスマス特別ショー（${c("variant: 2")}、16×16グリッド、245フレーム @ 12 FPS、3:4比率）が始まります。終了後にクリスマスプレゼントを2個ドロップします。`] }
-            ]
-          },
-          {
-            title: `2. 新アイテム：青リンゴ（${c("fz:green_apple")}）＆ クリスマスプレゼント（${c("fz:christmas_gift")}）`,
-            blocks: [
-              { media: "MasRian4", preferGif: false, paragraphs: ["Mas Rianに近づいた際に手に持っているアイテムによって、通常ショー（リンゴ所持時）とクリスマス特別ショー（クリスマスプレゼント所持時）のインタラクトボタンが切り替わります。"] },
-              { media: "MasRian5", preferGif: true, paragraphs: [`<strong>青リンゴ（${c("fz:green_apple")}）：</strong>スポーン時に1個、通常ショー終了ごとに2個ドロップします。満腹時でもいつでも食べられますが、食べると10秒間吐き気II（Nausea II）を受けます。`] },
-              { media: "MasRian6", preferGif: true, paragraphs: [`<strong>クリスマスプレゼント（${c("fz:christmas_gift")}）：</strong>64×64のカスタムピクセルアイコン付き。スポーン時に1個、クリスマスショー終了後に2個ドロップします。0.8秒長押しで開封すると赤白の花火と共に4種類のランダム報酬（各25%：${c("fz:green_apple")} 3〜10個、${c("minecraft:dirt")} 8〜64個、毒の${c("minecraft:splash_potion")} 1個、または${c("minecraft:poisonous_potato")} 1〜3個）が出現します。`] }
-            ]
-          },
-          {
-            title: "3. 中立スモーク戦闘 ＆ 爆発デス演出",
-            blocks: [
-              { media: "MasRian7", preferGif: true, paragraphs: ["アイアンゴーレムと同様、攻撃しない限り中立です。一度攻撃すると25秒間戦闘モードに入り、0.6秒ごとに煙を出しながらプレイヤーの1.3倍速で走り、1撃7ダメージを与えます。"] },
-              { media: "MasRian8", preferGif: true, paragraphs: ["倒すと専用の絶叫ボイス、緑の飛沫パーティクル、25 EXPとともに5匹のコウモリが出現し、5秒後に紫・緑・白の花火となって爆発します。"] }
-            ]
-          },
-          {
-            title: "4. 日常ルーティン ＆ カスタムボイス",
-            blocks: [
-              { media: "MasRian9", preferGif: true, paragraphs: ["歩き回りながら高い声で青リンゴを返すよう喋ります。夜になるとドアを開けて近くのベッドで眠り、Wake Upボタンで怒らせずに起こすことも可能です。"] }
-            ]
-          }
-        ],
-        installSteps: [
-          `上のダウンロード欄から ${c("MasRianChristmas.mcaddon")}、${c("MasRian_UnjukBakat_v1.0.0_Lyrics.mcaddon")}（16 MB）、または ${c("MasRian_UnjukBakat_v1.0.0_NoLyrics.mcaddon")}（8 MB）をダウンロードします。`,
-          "ダウンロードしたファイルを開き、Minecraft Bedrock 1.26.70にBehavior PackとResource Packをインポートします。",
-          `ワールドを作成または編集し、両方のパックを有効化してExperiments内の ${c("Beta APIs")} をオンにします。`,
-          `スポーンエッグ（またはコマンド ${cmdCopy("/summon fz:mas_rian")}）でMas Rianを召喚し、ドロップした ${c("fz:green_apple")} や ${c("fz:christmas_gift")} を拾ってインタラクトしてください。`
-        ],
+        about: MAS_RIAN_L10N.en.about,
+        expWarning: MAS_RIAN_L10N.en.expWarning,
+        versionsIntro: MAS_RIAN_L10N.en.versionsIntro,
+        versions: MAS_RIAN_L10N.en.versions,
+        features: MAS_RIAN_L10N.en.features,
+        installSteps: MAS_RIAN_L10N.en.installSteps,
         changelog: MAS_RIAN_L10N.en.changelog,
         credits: MAS_RIAN_L10N.en.credits
       }
@@ -1675,75 +1907,38 @@
       ms: {
         subtitle: "Meme Pengambilan GRW Team • Pengimport Struktur MC Bedrock",
         dlLabels: ["Pautan Terus (MediaFire)"],
-        about: [
-          "Bawa meme lagenda Minecraft \"Or PvP Boss\" oleh GRW Team terus ke dunia Minecraft Bedrock anda!",
-          "Dalam video pengambilan asal GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), kesilapan command block pada babak \"Or PvP Boss\" mencetuskan tindak balas berantai yang kelakar apabila setiap zombi yang muncul memijak pressure plate yang sama berulang kali."
-        ],
-        howToUse: [
-          "Pastikan Cheats diaktifkan dalam tetapan dunia anda.",
-          `Buka sembang dalam permainan dan jalankan: ${cmdCopy("/function orpvpboss")}`,
-          `Struktur yang dibina semula akan muncul secara automatik di sebelah watak anda pada koordinat ${c("Z = +1")}.`
-        ],
-        settingsIntro: "Di dalam struktur yang muncul, terdapat kawalan terbina dalam untuk menguruskan kekacauan dengan mudah:",
-        settings: [
-          { title: "Reset Structure", desc: "Memulihkan keseluruhan binaan kembali ke keadaan asal yang bersih serta-merta." },
-          { title: "Eliminate Excess Zombies", desc: "Menghapuskan zombi yang berlebihan dengan pantas apabila tindak balas berantai terlalu sesak." },
-          { title: "Quick Game Mode Switch", desc: "Tukar mod permainan dengan mudah tanpa menaip arahan." }
-        ],
+        about: OR_PVP_L10N.id.about,
+        howToUse: OR_PVP_L10N.id.howToUse,
+        settingsIntro: OR_PVP_L10N.id.settingsIntro,
+        settings: OR_PVP_L10N.id.settings,
         rules: OR_PVP_L10N.id.rules,
-        credits: "Dibina semula dari awal, 100% diinspirasikan oleh video meme pengambilan asal \"Or PvP Boss\" oleh GRW Team."
+        credits: OR_PVP_L10N.id.credits
       },
       es: {
         subtitle: "Meme de Reclutamiento de GRW Team • Importador de Estructuras MC Bedrock",
         dlLabels: ["Enlace Directo (MediaFire)"],
-        about: [
-          "¡Trae el icónico meme de Minecraft \"Or PvP Boss\" de GRW Team directamente a tu mundo de Bedrock!",
-          "En el video original de reclutamiento de GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), un error de bloque de comandos en la escena \"Or PvP Boss\" provocó una divertida reacción en cadena donde cada zombi pisaba la misma placa de presión una y otra vez."
-        ],
-        howToUse: [
-          "Asegúrate de que los Trucos (Cheats) estén activados en la configuración de tu mundo.",
-          `Abre el chat del juego y ejecuta: ${cmdCopy("/function orpvpboss")}`,
-          `La estructura recreada aparecerá automáticamente junto a tu personaje en la coordenada ${c("Z = +1")}.`
-        ],
-        settingsIntro: "Dentro de la estructura generada encontrarás controles integrados para gestionar el caos fácilmente:",
-        settings: [
-          { title: "Reset Structure", desc: "Restaura al instante toda la construcción a su estado limpio original." },
-          { title: "Eliminate Excess Zombies", desc: "Elimina rápidamente el exceso de zombis cuando la reacción en cadena se llena demasiado." },
-          { title: "Quick Game Mode Switch", desc: "Cambia entre modos de juego sin esfuerzo y sin escribir comandos." }
-        ],
+        about: OR_PVP_L10N.en.about,
+        howToUse: OR_PVP_L10N.en.howToUse,
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
-        credits: "Recreado desde cero, 100% inspirado en el video meme original de reclutamiento \"Or PvP Boss\" de GRW Team."
+        credits: OR_PVP_L10N.en.credits
       },
       pt: {
         subtitle: "Meme de Recrutamento da GRW Team • Importador de Estruturas MC Bedrock",
         dlLabels: ["Link Direto (MediaFire)"],
-        about: [
-          "Traga o icônico meme de Minecraft \"Or PvP Boss\" da GRW Team diretamente para o seu mundo Bedrock!",
-          "No vídeo original de recrutamento da GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), um erro de command block na cena \"Or PvP Boss\" causou uma reação em cadeia hilária em que cada zumbi pisava na mesma placa de pressão repetidamente."
-        ],
-        howToUse: [
-          "Certifique-se de que os Cheats estejam ativados nas configurações do seu mundo.",
-          `Abra o chat do jogo e execute: ${cmdCopy("/function orpvpboss")}`,
-          `A estrutura recriada aparecerá automaticamente ao lado do seu personagem na coordenada ${c("Z = +1")}.`
-        ],
-        settingsIntro: "Dentro da estrutura gerada há controles integrados para gerenciar o caos facilmente:",
-        settings: [
-          { title: "Reset Structure", desc: "Restaura instantaneamente toda a construção ao estado original limpo." },
-          { title: "Eliminate Excess Zombies", desc: "Limpa rapidamente o excesso de zumbis quando a reação em cadeia fica lotada demais." },
-          { title: "Quick Game Mode Switch", desc: "Alterne entre modos de jogo facilmente sem digitar comandos." }
-        ],
+        about: OR_PVP_L10N.en.about,
+        howToUse: OR_PVP_L10N.en.howToUse,
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
-        credits: "Recriado do zero, 100% inspirado no vídeo meme original de recrutamento \"Or PvP Boss\" da GRW Team."
+        credits: OR_PVP_L10N.en.credits
       },
       tl: {
         subtitle: "GRW Team Recruitment Meme • MC Bedrock Structure Importer",
         dlLabels: ["Direct Link (MediaFire)"],
         about: OR_PVP_L10N.en.about,
-        howToUse: [
-          "Siguraduhing naka-enable ang Cheats sa iyong world settings.",
-          `Buksan ang in-game chat at i-type ang: ${cmdCopy("/function orpvpboss")}`,
-          `Awtomatikong lalabas ang structure sa tabi mismo ng iyong character sa coordinate na ${c("Z = +1")}.`
-        ],
+        howToUse: OR_PVP_L10N.en.howToUse,
         settingsIntro: OR_PVP_L10N.en.settingsIntro,
         settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
@@ -1752,65 +1947,32 @@
       vi: {
         subtitle: "Meme Tuyển Dụng GRW Team • Trình Nhập Cấu Trúc MC Bedrock",
         dlLabels: ["Link Trực Tiếp (MediaFire)"],
-        about: [
-          "Mang meme Minecraft huyền thoại \"Or PvP Boss\" của GRW Team vào thẳng thế giới Bedrock của bạn!",
-          "Trong video tuyển dụng gốc của GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\"), một lỗi command block ở cảnh \"Or PvP Boss\" đã gây ra phản ứng dây chuyền cực hài hước khi mỗi zombie xuất hiện lại giẫm lên chính tấm áp lực đó."
-        ],
-        howToUse: [
-          "Đảm bảo đã bật Cheats trong cài đặt thế giới của bạn.",
-          `Mở khung chat trong game và chạy lệnh: ${cmdCopy("/function orpvpboss")}`,
-          `Cấu trúc được tái tạo sẽ tự động xuất hiện ngay cạnh nhân vật của bạn tại tọa độ ${c("Z = +1")}.`
-        ],
-        settingsIntro: "Bên trong cấu trúc có sẵn các nút điều khiển tích hợp giúp bạn dễ dàng kiểm soát sự hỗn loạn:",
-        settings: [
-          { title: "Reset Structure", desc: "Khôi phục ngay toàn bộ công trình về trạng thái sạch ban đầu." },
-          { title: "Eliminate Excess Zombies", desc: "Dọn sạch nhanh lượng zombie quá tải khi phản ứng dây chuyền quá đông." },
-          { title: "Quick Game Mode Switch", desc: "Chuyển đổi chế độ chơi nhanh chóng mà không cần gõ lệnh." }
-        ],
+        about: OR_PVP_L10N.en.about,
+        howToUse: OR_PVP_L10N.en.howToUse,
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
-        credits: "Được tái tạo từ đầu, lấy cảm hứng 100% từ video meme tuyển dụng gốc \"Or PvP Boss\" của GRW Team."
+        credits: OR_PVP_L10N.en.credits
       },
       th: {
         subtitle: "มีมรับสมัครงาน GRW Team • ตัวนำเข้าโครงสร้าง MC Bedrock",
         dlLabels: ["ลิงก์ตรง (MediaFire)"],
-        about: [
-          "นำมีม Minecraft สุดโด่งดัง \"Or PvP Boss\" โดย GRW Team มาไว้ในโลก Bedrock ของคุณโดยตรง!",
-          "ในวิดีโอรับสมัครงานต้นฉบับของ GRW Team (\"Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...\") ความผิดพลาดของบล็อกคำสั่งในฉาก \"Or PvP Boss\" ทำให้ซอมบี้ที่เกิดใหม่เหยียบแป้นเหยียบเดิมซ้ำๆ จนเต็มพื้นที่พร้อมข้อความ \"Or PvP Boss\" เด้งรัวๆ"
-        ],
-        howToUse: [
-          "ตรวจสอบให้แน่ใจว่าได้เปิด Cheats ในการตั้งค่าโลกของคุณแล้ว",
-          `เปิดแชตในเกมแล้วพิมพ์คำสั่ง: ${cmdCopy("/function orpvpboss")}`,
-          `โครงสร้างที่สร้างขึ้นใหม่จะปรากฏขึ้นข้างตัวละครของคุณทันทีที่พิกัด ${c("Z = +1")}`
-        ],
-        settingsIntro: "ภายในโครงสร้างมีปุ่มควบคุมในตัวเพื่อให้จัดการความวุ่นวายได้อย่างง่ายดาย:",
-        settings: [
-          { title: "Reset Structure", desc: "รีเซ็ตสิ่งปลูกสร้างทั้งหมดกลับสู่สภาพเดิมที่สะอาดทันที" },
-          { title: "Eliminate Excess Zombies", desc: "กำจัดซอมบี้ที่ล้นเกินอย่างรวดเร็วเมื่อเกิดปฏิกิริยาลูกโซ่มากเกินไป" },
-          { title: "Quick Game Mode Switch", desc: "สลับโหมดเกมได้อย่างสะดวกโดยไม่ต้องพิมพ์คำสั่ง" }
-        ],
+        about: OR_PVP_L10N.en.about,
+        howToUse: OR_PVP_L10N.en.howToUse,
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
-        credits: "สร้างขึ้นใหม่ทั้งหมด โดยได้รับแรงบันดาลใจ 100% จากวิดีโอมีมรับสมัครงานต้นฉบับ \"Or PvP Boss\" โดย GRW Team"
+        credits: OR_PVP_L10N.en.credits
       },
       ja: {
         subtitle: "GRW Team 募集ミーム • MC Bedrock ストラクチャーインポーター",
         dlLabels: ["ダイレクトリンク (MediaFire)"],
-        about: [
-          "GRW Teamによる伝説的なMinecraftミーム「Or PvP Boss」をあなたのBedrockワールドにそのまま再現！",
-          "GRW Teamの元祖募集動画（「Hello stranger, GRW Team is recruiting... whether you are a parkour god, survival master, or PvP boss...」）において、「Or PvP Boss」のシーンでコマンドブロックのミスが発生し、スポーンしたゾンビが同じ感圧板を踏み続けてゾンビとタイトル表示が無限増殖する爆笑の連鎖反応を引き起こしました。"
-        ],
-        howToUse: [
-          "ワールド設定でチート（Cheats）が有効になっていることを確認してください。",
-          `ゲーム内チャットを開いて次のコマンドを実行します： ${cmdCopy("/function orpvpboss")}`,
-          `再現されたストラクチャーがプレイヤーのすぐ隣（座標 ${c("Z = +1")}）に自動生成されます。`
-        ],
-        settingsIntro: "生成されたストラクチャー内部には、カオスを簡単に管理できる内蔵コントロールが備わっています：",
-        settings: [
-          { title: "Reset Structure", desc: "建築物全体を瞬時に元の綺麗な状態へリセットします。" },
-          { title: "Eliminate Excess Zombies", desc: "連鎖反応で増えすぎたゾンビを素早く一掃します。" },
-          { title: "Quick Game Mode Switch", desc: "コマンドを入力せずにゲームモードを簡単に切り替えられます。" }
-        ],
+        about: OR_PVP_L10N.en.about,
+        howToUse: OR_PVP_L10N.en.howToUse,
+        settingsIntro: OR_PVP_L10N.en.settingsIntro,
+        settings: OR_PVP_L10N.en.settings,
         rules: OR_PVP_L10N.en.rules,
-        credits: "GRW Teamによる元祖「Or PvP Boss」募集ミーム動画に100%インスパイアされてゼロから再制作しました。"
+        credits: OR_PVP_L10N.en.credits
       }
     });
 
@@ -1839,29 +2001,20 @@
       if (!listEl) return;
       listEl.innerHTML = SUPPORTED_LANGUAGES.map(lang => {
         const isSelected = lang.code === currentLang;
-        return `
-          <button
-            type="button"
-            onclick="playMcClick(); selectLanguage('${lang.code}');"
-            class="w-full px-3 py-2 text-left text-xs font-bold flex items-center justify-between gap-2 transition cursor-pointer ${
-              isSelected
-                ? "bg-[#F6BE16] text-[#111111]"
-                : "text-zinc-200 hover:bg-zinc-800"
-            }"
-          >
-            <span class="flex items-center gap-2">
-              <span class="text-sm leading-none">${lang.flag}</span>
-              <span>${lang.name}</span>
-            </span>
-            ${isSelected ? '<span class="text-[10px] font-black">✓</span>' : ""}
-          </button>
-        `;
+        return '<button type="button" onclick="playMcClick(); selectLanguage(\'' + lang.code + '\');" class="w-full px-3 py-2 text-left text-xs font-bold flex items-center justify-between gap-2 transition cursor-pointer ' +
+          (isSelected ? "bg-[#F6BE16] text-[#111111]" : "text-zinc-200 hover:bg-zinc-800") + '">' +
+          '<span class="flex items-center gap-2">' +
+          '<span class="text-sm leading-none">' + lang.flag + '</span>' +
+          '<span>' + lang.name + '</span>' +
+          '</span>' +
+          (isSelected ? '<span class="text-[10px] font-black">✓</span>' : "") +
+          '</button>';
       }).join("");
 
       const activeObj = SUPPORTED_LANGUAGES.find(l => l.code === currentLang);
       const displayEl = document.getElementById("current-lang-display");
       if (displayEl) {
-        displayEl.textContent = activeObj ? `${activeObj.flag} ${activeObj.name}` : `🌐 ${t("selectLanguage")}`;
+        displayEl.textContent = activeObj ? (activeObj.flag + " " + activeObj.name) : ("🌐 " + t("selectLanguage"));
       }
       const headerEl = document.getElementById("lang-menu-header");
       if (headerEl) headerEl.textContent = t("selectLanguage");
@@ -1961,6 +2114,32 @@
        ========================================================================= */
     const ADDONS = [
       {
+        id: "my-daddih-king-of-content",
+        cardTitle: "MY DADDIH: KING OF CONTENT",
+        detailTitle: "[ADD-ON] MY DADDIH: KING OF CONTENT",
+        image: "my-daddih.jpg",
+        category: "ADD-ON",
+        isMyCreation: true,
+        externalUrl: "",
+        creator: "FirzaOZFT",
+        mcVersion: "Bedrock 1.26.70 / 1.21+",
+        latestRelease: "v1.0.0",
+        fileFormat: ".mcaddon (BP + RP)",
+        directUrls: ["https://www.mediafire.com/file/36qmt5ran98blrj/My+Daddih+V.+1.0.0.mcaddon/file"],
+        curseforgeUrl: "",
+        mcpedlUrl: "",
+        experimentalImage: "mydaddih1",
+        galleryNewestFirst: [
+          "mydaddih6",
+          "mydaddih7",
+          "mydaddih8",
+          "mydaddih9",
+          "mydaddih10",
+          "mydaddih11",
+          "mydaddih12"
+        ]
+      },
+      {
         id: "mas-rian-unjuk-bakat",
         cardTitle: "MAS RIAN UNJUK BAKAT",
         detailTitle: "[ADD-ON] MAS RIAN: UNJUK BAKAT",
@@ -1980,7 +2159,6 @@
         curseforgeUrl: "https://www.curseforge.com/minecraft-bedrock/addons/mas-rian-unjuk-bakat-defying-gravity-meme",
         mcpedlUrl: "",
         experimentalImage: "MasRian1",
-        // 11 Gallery items: MasRian10..MasRian18 (9 older, 10=oldest..18) + MasRian19..MasRian20 (2 newest, 20=newest)
         galleryOldestFirst: [
           "MasRian10",
           "MasRian11",
@@ -2024,7 +2202,6 @@
         aboutImage: "OrPvPboss1",
         settingsImage: "OrPvPboss2",
         youtubeEmbedUrl: "https://www.youtube.com/embed/Mx0iYQ-Zg0s",
-        // 7 Gallery items: OrPvPboss3 (newest) to OrPvPboss9 (oldest)
         galleryNewestFirst: [
           "OrPvPboss3",
           "OrPvPboss4",
@@ -2160,7 +2337,7 @@
       }
 
       ["archive", "home", "creations"].forEach(key => {
-        const btn = document.getElementById(`tab-${key}`);
+        const btn = document.getElementById("tab-" + key);
         if (!btn) return;
         if (key === tabName) {
           btn.style.background = "rgba(246, 190, 22, 0.14)";
@@ -2187,13 +2364,11 @@
     }
 
     function buildPlaceholderHtml(filename) {
-      return `
-        <div class="w-full h-full upload-fallback flex flex-col items-center justify-center p-3 text-center">
-          <div class="border-2 border-[#F6BE16] rounded-lg px-3 py-2 bg-black/85 shadow-lg">
-            <p class="font-pixel text-[9px] sm:text-[10px] text-[#F6BE16] break-all">${filename}</p>
-          </div>
-        </div>
-      `;
+      return '<div class="w-full h-full upload-fallback flex flex-col items-center justify-center p-3 text-center">' +
+        '<div class="border-2 border-[#F6BE16] rounded-lg px-3 py-2 bg-black/85 shadow-lg">' +
+        '<p class="font-pixel text-[9px] sm:text-[10px] text-[#F6BE16] break-all">' + filename + '</p>' +
+        '</div>' +
+        '</div>';
     }
 
     function replaceWithPlaceholder(imgEl, filename) {
@@ -2212,7 +2387,7 @@
       const container = document.getElementById("cards-container");
       if (!container) return;
 
-      let items = ADDONS.filter(item => {
+      const items = ADDONS.filter(item => {
         if (currentTab === "archive" && item.isMyCreation) return false;
         if (currentTab === "creations" && !item.isMyCreation) return false;
         if (activeCat !== "ALL" && item.category !== activeCat) return false;
@@ -2222,16 +2397,12 @@
         return true;
       });
 
-      if (currentTab === "home") {
-        items = items.slice(0, 3);
-      }
-
-      const displayList = items.map(item => ({ ...item, isComingSoon: false }));
+      const displayList = items.map(item => Object.assign({}, item, { isComingSoon: false }));
 
       if (currentTab === "archive" && activeCat === "ALL" && !searchText) {
         for (let i = 0; i < 2; i++) {
           displayList.push({
-            id: `archive-soon-${i}`,
+            id: "archive-soon-" + i,
             cardTitle: t("btnComingSoon"),
             image: SITE_CONFIG.archiveComingSoonImage,
             isComingSoon: true
@@ -2249,80 +2420,104 @@
       }
 
       if (displayList.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full bg-[#111111] rounded-xl border-2 border-[#0D0D0D] p-8 text-center">
-            <p class="font-pixel text-xs text-[#F6BE16]">${t("notFoundTitle")}</p>
-            <p class="text-xs text-zinc-400 mt-2">${t("notFoundDesc")}</p>
-          </div>
-        `;
+        container.innerHTML = '<div class="col-span-full bg-[#111111] rounded-xl border-2 border-[#0D0D0D] p-8 text-center">' +
+          '<p class="font-pixel text-xs text-[#F6BE16]">' + t("notFoundTitle") + '</p>' +
+          '<p class="text-xs text-zinc-400 mt-2">' + t("notFoundDesc") + '</p>' +
+          '</div>';
         return;
       }
 
       container.innerHTML = displayList.map(card => {
         const badgeHtml = card.isComingSoon
-          ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-zinc-900/95 border border-zinc-600 font-extrabold text-[10px] text-zinc-300 tracking-wide">${t("badgeSoon")}</span>`
+          ? '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-zinc-900/95 border border-zinc-600 font-extrabold text-[10px] text-zinc-300 tracking-wide">' + t("badgeSoon") + '</span>'
           : card.isMyCreation
-            ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0E2918]/95 border border-emerald-500 font-extrabold text-[10px] text-emerald-300 tracking-wide">${t("badgeCreation")}</span>`
-            : `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0F233C]/95 border border-sky-400 font-extrabold text-[10px] text-sky-300 tracking-wide">${t("badgeReviewed")}</span>`;
+            ? '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0E2918]/95 border border-emerald-500 font-extrabold text-[10px] text-emerald-300 tracking-wide">' + t("badgeCreation") + '</span>'
+            : '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0F233C]/95 border border-sky-400 font-extrabold text-[10px] text-sky-300 tracking-wide">' + t("badgeReviewed") + '</span>';
 
         let actionBtnHtml = "";
         if (card.isComingSoon) {
-          actionBtnHtml = `
-            <button type="button" disabled class="mc-btn w-full py-3.5 px-3 font-extrabold text-sm uppercase tracking-wider">
-              ${t("btnComingSoon")}
-            </button>
-          `;
+          actionBtnHtml = '<button type="button" disabled class="mc-btn w-full py-3.5 px-3 font-extrabold text-sm uppercase tracking-wider">' + t("btnComingSoon") + '</button>';
         } else if (card.externalUrl) {
-          actionBtnHtml = `
-            <a href="${card.externalUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
-               class="mc-btn w-full py-2.5 px-3 flex flex-col items-center justify-center leading-tight text-center">
-              <span class="font-extrabold text-[11px] uppercase tracking-wider text-zinc-800">${t("btnDownload")}</span>
-              <span class="font-black text-xs sm:text-sm uppercase underline decoration-2 underline-offset-2 text-[#111111] mt-0.5">${card.cardTitle}</span>
-            </a>
-          `;
+          actionBtnHtml = '<a href="' + card.externalUrl + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-2.5 px-3 flex flex-col items-center justify-center leading-tight text-center">' +
+            '<span class="font-extrabold text-[11px] uppercase tracking-wider text-zinc-800">' + t("btnDownload") + '</span>' +
+            '<span class="font-black text-xs sm:text-sm uppercase underline decoration-2 underline-offset-2 text-[#111111] mt-0.5">' + card.cardTitle + '</span>' +
+            '</a>';
         } else {
-          actionBtnHtml = `
-            <button type="button" onclick="playMcClick(); openDetail('${card.id}', true);"
-                    class="mc-btn w-full py-2.5 px-3 flex flex-col items-center justify-center leading-tight">
-              <span class="font-extrabold text-[11px] uppercase tracking-wider text-zinc-800">${t("btnDownload")}</span>
-              <span class="font-black text-xs sm:text-sm uppercase underline decoration-2 underline-offset-2 text-[#111111] mt-0.5">${card.cardTitle}</span>
-            </button>
-          `;
+          actionBtnHtml = '<button type="button" onclick="playMcClick(); openDetail(\'' + card.id + '\', true);" class="mc-btn w-full py-2.5 px-3 flex flex-col items-center justify-center leading-tight">' +
+            '<span class="font-extrabold text-[11px] uppercase tracking-wider text-zinc-800">' + t("btnDownload") + '</span>' +
+            '<span class="font-black text-xs sm:text-sm uppercase underline decoration-2 underline-offset-2 text-[#111111] mt-0.5">' + card.cardTitle + '</span>' +
+            '</button>';
         }
 
-        return `
-          <article class="flex flex-col gap-3">
-            <div class="thumb-box relative w-full aspect-video overflow-hidden">
-              <img
-                src="${card.image}"
-                alt="${card.cardTitle}"
-                class="w-full h-full object-cover"
-                onerror="replaceWithPlaceholder(this, '${card.image}')"
-              />
-              ${badgeHtml}
-            </div>
-            ${actionBtnHtml}
-          </article>
-        `;
+        return '<article class="flex flex-col gap-3">' +
+          '<div class="thumb-box relative w-full aspect-video overflow-hidden">' +
+          '<img src="' + card.image + '" alt="' + card.cardTitle + '" class="w-full h-full object-cover" onerror="replaceWithPlaceholder(this, \'' + card.image + '\')" />' +
+          badgeHtml +
+          '</div>' +
+          actionBtnHtml +
+          '</article>';
       }).join("");
     }
 
     /* =========================================================================
-       7. SMART MEDIA EXTENSION FALLBACK + SEPARATE ZOOM LIGHTBOXES + SORTABLE GALLERY
+       7. SMART MEDIA EXTENSION FALLBACK + MYSTERY SILHOUETTE + SEPARATE LIGHTBOXES
        ========================================================================= */
+    function buildMysterySilhouetteHtml() {
+      return '<div class="w-full h-full bg-[#09090B] relative flex items-center justify-center overflow-hidden">' +
+        '<svg viewBox="0 0 400 225" class="w-full h-full block">' +
+        '<defs>' +
+        '<radialGradient id="daddihMysteryGlow" cx="50%" cy="50%" r="55%">' +
+        '<stop offset="0%" stop-color="#F6BE16" stop-opacity="0.22"/>' +
+        '<stop offset="65%" stop-color="#141417" stop-opacity="0.92"/>' +
+        '<stop offset="100%" stop-color="#050505" stop-opacity="1"/>' +
+        '</radialGradient>' +
+        '</defs>' +
+        '<rect width="400" height="225" fill="url(#daddihMysteryGlow)"/>' +
+        '<g fill="#050505" stroke="#27272A" stroke-width="1.5">' +
+        '<rect x="46" y="90" width="38" height="115" rx="2"/>' +
+        '<rect x="51" y="58" width="28" height="28" rx="2"/>' +
+        '<rect x="112" y="80" width="44" height="125" rx="2"/>' +
+        '<rect x="120" y="48" width="28" height="28" rx="2"/>' +
+        '<rect x="178" y="64" width="44" height="141" rx="2"/>' +
+        '<rect x="186" y="30" width="28" height="30" rx="2"/>' +
+        '<rect x="246" y="86" width="40" height="119" rx="2"/>' +
+        '<rect x="252" y="56" width="28" height="26" rx="2"/>' +
+        '<rect x="314" y="114" width="32" height="91" rx="2"/>' +
+        '<rect x="318" y="88" width="24" height="24" rx="2"/>' +
+        '</g>' +
+        '<rect x="35" y="120" width="11" height="17" rx="1" fill="#F6BE16" opacity="0.85"/>' +
+        '<text x="200" y="140" text-anchor="middle" fill="#F6BE16" font-family="\'Press Start 2P\', monospace" font-size="66">?</text>' +
+        '</svg>' +
+        '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-red-950/95 border border-red-500 font-pixel text-[9px] text-red-200 tracking-wider">CLASSIFIED</span>' +
+        '</div>';
+    }
+
+    function replaceWithMysterySilhouette(imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.onerror = null;
+      const div = document.createElement("div");
+      div.className = "w-full h-full";
+      div.innerHTML = buildMysterySilhouetteHtml();
+      imgEl.replaceWith(div);
+    }
+
     function handleSmartMediaError(imgEl, baseName, preferGif) {
       const order = preferGif ? ["gif", "jpg", "png"] : ["jpg", "png", "gif"];
       const step = parseInt(imgEl.dataset.extStep || "0", 10) + 1;
       if (step < order.length) {
         imgEl.dataset.extStep = String(step);
-        imgEl.src = `${baseName}.${order[step]}`;
+        imgEl.src = baseName + "." + order[step];
         return;
       }
-      replaceWithPlaceholder(imgEl, `${baseName}.jpg / .gif`);
+      if (baseName === "mydaddih6") {
+        replaceWithMysterySilhouette(imgEl);
+        return;
+      }
+      replaceWithPlaceholder(imgEl, baseName + ".jpg / .gif");
     }
 
     function getInitialMediaSrc(baseName, preferGif) {
-      return preferGif ? `${baseName}.gif` : `${baseName}.jpg`;
+      return preferGif ? (baseName + ".gif") : (baseName + ".jpg");
     }
 
     // --- SEPARATE MODAL 1: SINGLE DESCRIPTION IMAGE ZOOM (#descLightbox) ---
@@ -2339,17 +2534,17 @@
     }
 
     // --- SEPARATE MODAL 2: GALLERY MULTI-IMAGE LIGHTBOX (#galleryLightbox) ---
-    let currentGallerySort = "newest"; // "newest" | "oldest"
+    let currentGallerySort = "newest";
     let currentSortedGalleryList = [];
     let galleryLightboxIndex = 0;
 
     function getSortedGallery(item) {
       if (item.galleryOldestFirst) {
-        const oldestFirst = [...item.galleryOldestFirst];
+        const oldestFirst = item.galleryOldestFirst.slice();
         return currentGallerySort === "newest" ? oldestFirst.reverse() : oldestFirst;
       }
       if (item.galleryNewestFirst) {
-        const newestFirst = [...item.galleryNewestFirst];
+        const newestFirst = item.galleryNewestFirst.slice();
         return currentGallerySort === "newest" ? newestFirst : newestFirst.reverse();
       }
       return [];
@@ -2379,21 +2574,12 @@
       const gridEl = document.getElementById("detail-gallery-grid");
       if (!gridEl) return;
 
-      // ZERO captions below any gallery image
-      gridEl.innerHTML = currentSortedGalleryList.map((baseName, idx) => `
-        <div onclick="playMcClick(); openGalleryLightbox(${idx});"
-             class="thumb-box relative w-full aspect-video overflow-hidden cursor-pointer group">
-          <img
-            src="${baseName}.jpg"
-            alt=""
-            class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-200"
-            onerror="handleSmartMediaError(this, '${baseName}', false)"
-          />
-          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">
-            🔍 ZOOM
-          </span>
-        </div>
-      `).join("");
+      gridEl.innerHTML = currentSortedGalleryList.map((baseName, idx) =>
+        '<div onclick="playMcClick(); openGalleryLightbox(' + idx + ');" class="thumb-box relative w-full aspect-video overflow-hidden cursor-pointer group">' +
+        '<img src="' + baseName + '.jpg" alt="" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-200" onerror="handleSmartMediaError(this, \'' + baseName + '\', false)" />' +
+        '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">🔍 ZOOM</span>' +
+        '</div>'
+      ).join("");
     }
 
     function openGalleryLightbox(index) {
@@ -2416,12 +2602,33 @@
     function updateGalleryLightboxDisplay() {
       const baseName = currentSortedGalleryList[galleryLightboxIndex];
       const imgEl = document.getElementById("gallery-lightbox-img");
+      const container = imgEl.parentElement;
+      const existingMystery = container.querySelector(".mystery-lb-fallback");
+      if (existingMystery) existingMystery.remove();
+      imgEl.classList.remove("hidden");
+
       imgEl.dataset.extStep = "0";
       imgEl.onerror = function () {
-        handleSmartMediaError(this, baseName, false);
+        const order = ["jpg", "png", "gif"];
+        const step = parseInt(this.dataset.extStep || "0", 10) + 1;
+        if (step < order.length) {
+          this.dataset.extStep = String(step);
+          this.src = baseName + "." + order[step];
+          return;
+        }
+        if (baseName === "mydaddih6") {
+          this.onerror = null;
+          this.classList.add("hidden");
+          const wrap = document.createElement("div");
+          wrap.className = "mystery-lb-fallback w-full aspect-video";
+          wrap.innerHTML = buildMysterySilhouetteHtml();
+          container.appendChild(wrap);
+          return;
+        }
+        replaceWithPlaceholder(this, baseName + ".jpg / .gif");
       };
-      imgEl.src = `${baseName}.jpg`;
-      document.getElementById("gallery-lightbox-counter").textContent = `${galleryLightboxIndex + 1} / ${currentSortedGalleryList.length}`;
+      imgEl.src = baseName + ".jpg";
+      document.getElementById("gallery-lightbox-counter").textContent = (galleryLightboxIndex + 1) + " / " + currentSortedGalleryList.length;
     }
 
     document.addEventListener("keydown", function (e) {
@@ -2436,34 +2643,40 @@
       }
     });
 
-    // Helper for inline description images/GIFs (ZERO captions, single-image zoom only)
-    function renderDescriptionMediaHtml(baseName, preferGif = false) {
-      const initialSrc = getInitialMediaSrc(baseName, preferGif);
-      return `
-        <div onclick="playMcClick(); const img = this.querySelector('img'); if(img) openDescLightbox(img.currentSrc || img.src);"
-             class="thumb-box relative w-full overflow-hidden cursor-pointer group my-2">
-          <img
-            src="${initialSrc}"
-            alt=""
-            class="w-full h-auto max-h-[480px] object-contain mx-auto bg-black block group-hover:scale-[1.01] transition duration-200"
-            onerror="handleSmartMediaError(this, '${baseName}', ${preferGif})"
-          />
-          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">
-            🔍 ZOOM
-          </span>
-        </div>
-      `;
+    function renderDescriptionMediaHtml(baseName, preferGif) {
+      const isGif = Boolean(preferGif);
+      const initialSrc = getInitialMediaSrc(baseName, isGif);
+      return '<div onclick="playMcClick(); const img = this.querySelector(\'img\'); if(img) openDescLightbox(img.currentSrc || img.src);" class="thumb-box relative w-full overflow-hidden cursor-pointer group my-2">' +
+        '<img src="' + initialSrc + '" alt="" class="w-full h-auto max-h-[480px] object-contain mx-auto bg-black block group-hover:scale-[1.01] transition duration-200" onerror="handleSmartMediaError(this, \'' + baseName + '\', ' + isGif + ')" />' +
+        '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">🔍 ZOOM</span>' +
+        '</div>';
     }
 
     /* =========================================================================
        8. CURSEFORGE-STYLE DETAIL VIEW RENDERER (FULLY TRANSLATED)
        ========================================================================= */
-    function openDetail(addonId, resetScroll = true) {
+    let spoilerExpanded = true;
+
+    function toggleSpoilerVisibility() {
+      spoilerExpanded = !spoilerExpanded;
+      const contentEl = document.getElementById("classified-spoiler-content");
+      const btnTextEl = document.getElementById("classified-spoiler-btn-text");
+      if (contentEl) {
+        contentEl.classList.toggle("hidden", !spoilerExpanded);
+      }
+      if (btnTextEl) {
+        btnTextEl.textContent = spoilerExpanded ? t("spoilerHideBtn") : t("spoilerRevealBtn");
+      }
+    }
+
+    function openDetail(addonId, resetScroll) {
+      if (resetScroll === undefined) resetScroll = true;
       const item = ADDONS.find(a => a.id === addonId);
       if (!item) return;
 
       activeDetailAddonId = addonId;
       currentGallerySort = "newest";
+      spoilerExpanded = true;
 
       document.getElementById("hub-list-view").classList.add("hidden");
       document.getElementById("hub-detail-view").classList.remove("hidden");
@@ -2472,314 +2685,270 @@
       let directDownloadsHtml = "";
       let descriptionSectionsHtml = "";
 
-      if (item.id === "mas-rian-unjuk-bakat") {
+      if (item.id === "my-daddih-king-of-content") {
+        const l10n = MY_DADDIH_L10N[currentLang] || MY_DADDIH_L10N.en;
+        subtitleText = l10n.subtitle;
+
+        directDownloadsHtml = item.directUrls.map((url, idx) => {
+          const label = l10n.dlLabels[idx] || "Download v1.0.0 (MediaFire)";
+          return '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' + label + '</a>';
+        }).join("");
+
+        descriptionSectionsHtml =
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secAboutAddon") + '</h2>' +
+            l10n.about.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secRequiredExp") + '</h2>' +
+            renderDescriptionMediaHtml(item.experimentalImage, false) +
+            '<div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">' + l10n.expWarning + '</div>' +
+          '</div>' +
+          '<div class="space-y-4">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secKeyFeatures") + '</h2>' +
+            l10n.features.map(feat =>
+              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
+                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
+                feat.blocks.map(blk =>
+                  '<div class="space-y-2">' +
+                    renderDescriptionMediaHtml(blk.media, blk.preferGif) +
+                    blk.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            ).join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secHowToInstall") + '</h2>' +
+            '<ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.installSteps.map(step => '<li>' + step + '</li>').join("") +
+            '</ol>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secChangelog") + '</h2>' +
+            '<div class="space-y-4">' +
+              l10n.changelog.map(rel =>
+                '<div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">' +
+                  '<h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">' + rel.version + '</h3>' +
+                  rel.groups.map(grp =>
+                    '<div class="space-y-1.5">' +
+                      '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ' + grp.badgeClass + '">' + grp.label + '</span>' +
+                      '<ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed pt-1">' +
+                        grp.items.map(line => '<li>' + line + '</li>').join("") +
+                      '</ul>' +
+                    '</div>'
+                  ).join("") +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="classified-dossier rounded-xl p-4 sm:p-5 space-y-3">' +
+            '<div class="flex items-center justify-between gap-2 flex-wrap border-b border-red-900/70 pb-2.5">' +
+              '<span class="px-2.5 py-1 rounded bg-red-950 border border-red-500 font-pixel text-[9px] sm:text-[10px] text-red-200">🔒 ' + t("secClassified") + '</span>' +
+              '<button type="button" onclick="playMcClick(); toggleSpoilerVisibility();" class="mc-btn px-3 py-1.5 font-extrabold text-[10px] sm:text-[11px] uppercase">' +
+                '<span id="classified-spoiler-btn-text">' + t("spoilerHideBtn") + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + l10n.spoilerIntro + '</p>' +
+            '<div id="classified-spoiler-content" class="space-y-2.5">' +
+              l10n.spoilers.map(sp =>
+                '<div class="bg-black/75 border border-zinc-800 rounded-lg p-3 space-y-1">' +
+                  '<div class="font-bold text-xs sm:text-sm text-[#F6BE16]">' + sp.badge + '</div>' +
+                  '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + sp.text + '</p>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-2.5 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secCredits") + '</h2>' +
+            '<ul class="space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.credits.map(line => '<li>• ' + line + '</li>').join("") +
+            '</ul>' +
+          '</div>';
+      } else if (item.id === "mas-rian-unjuk-bakat") {
         const l10n = MAS_RIAN_L10N[currentLang] || MAS_RIAN_L10N.en;
         subtitleText = l10n.subtitle;
 
-        directDownloadsHtml = item.directUrls.map((url, idx) => `
-          <a href="${url}" target="_blank" rel="noopener" onclick="playMcClick();"
-             class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
-            ${l10n.dlLabels[idx]}
-          </a>
-        `).join("");
+        directDownloadsHtml = item.directUrls.map((url, idx) =>
+          '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' +
+          l10n.dlLabels[idx] +
+          '</a>'
+        ).join("");
 
-        descriptionSectionsHtml = `
-          <!-- About This Add-on -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secAboutAddon")}</h2>
-            ${l10n.about.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
-          </div>
-
-          <!-- Required Experimental Setting -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secRequiredExp")}</h2>
-            ${renderDescriptionMediaHtml(item.experimentalImage, false)}
-            <div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">
-              ${l10n.expWarning}
-            </div>
-          </div>
-
-          <!-- Choose Your Version -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secChooseVersion")}</h2>
-            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.versionsIntro}</p>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${l10n.versions.map(v => `
-                <li class="bg-[#1B1B1F] border border-zinc-800 rounded-lg p-3">
-                  <strong class="text-[#F6BE16] block mb-0.5">${v.file}</strong>
-                  <span>${v.desc}</span>
-                </li>
-              `).join("")}
-            </ul>
-          </div>
-
-          <!-- Key Features -->
-          <div class="space-y-4">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secKeyFeatures")}</h2>
-            ${l10n.features.map(feat => `
-              <div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">
-                <h3 class="font-bold text-sm sm:text-base text-white">${feat.title}</h3>
-                ${feat.blocks.map(blk => `
-                  <div class="space-y-2">
-                    ${renderDescriptionMediaHtml(blk.media, blk.preferGif)}
-                    ${blk.paragraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
-                  </div>
-                `).join("")}
-              </div>
-            `).join("")}
-          </div>
-
-          <!-- How to Install -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secHowToInstall")}</h2>
-            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${l10n.installSteps.map(step => `<li>${step}</li>`).join("")}
-            </ol>
-          </div>
-
-          <!-- Changelog -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secChangelog")}</h2>
-            <div class="space-y-4">
-              ${l10n.changelog.map(rel => `
-                <div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">
-                  <h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">${rel.version}</h3>
-                  ${rel.groups.map(grp => `
-                    <div class="space-y-1.5">
-                      <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ${grp.badgeClass}">
-                        ${grp.label}
-                      </span>
-                      <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed pt-1">
-                        ${grp.items.map(line => `<li>${line}</li>`).join("")}
-                      </ul>
-                    </div>
-                  `).join("")}
-                </div>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Credits & Creator Guidelines -->
-          <div class="space-y-2.5 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secCredits")}</h2>
-            <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${l10n.credits.map(line => `<li>• ${line}</li>`).join("")}
-            </ul>
-          </div>
-        `;
+        descriptionSectionsHtml =
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secAboutAddon") + '</h2>' +
+            l10n.about.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secRequiredExp") + '</h2>' +
+            renderDescriptionMediaHtml(item.experimentalImage, false) +
+            '<div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">' + l10n.expWarning + '</div>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secChooseVersion") + '</h2>' +
+            '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + l10n.versionsIntro + '</p>' +
+            '<ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.versions.map(v =>
+                '<li class="bg-[#1B1B1F] border border-zinc-800 rounded-lg p-3">' +
+                  '<strong class="text-[#F6BE16] block mb-0.5">' + v.file + '</strong>' +
+                  '<span>' + v.desc + '</span>' +
+                '</li>'
+              ).join("") +
+            '</ul>' +
+          '</div>' +
+          '<div class="space-y-4">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secKeyFeatures") + '</h2>' +
+            l10n.features.map(feat =>
+              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
+                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
+                feat.blocks.map(blk =>
+                  '<div class="space-y-2">' +
+                    renderDescriptionMediaHtml(blk.media, blk.preferGif) +
+                    blk.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            ).join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secHowToInstall") + '</h2>' +
+            '<ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.installSteps.map(step => '<li>' + step + '</li>').join("") +
+            '</ol>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secChangelog") + '</h2>' +
+            '<div class="space-y-4">' +
+              l10n.changelog.map(rel =>
+                '<div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">' +
+                  '<h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">' + rel.version + '</h3>' +
+                  rel.groups.map(grp =>
+                    '<div class="space-y-1.5">' +
+                      '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ' + grp.badgeClass + '">' + grp.label + '</span>' +
+                      '<ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed pt-1">' +
+                        grp.items.map(line => '<li>' + line + '</li>').join("") +
+                      '</ul>' +
+                    '</div>'
+                  ).join("") +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-2.5 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secCredits") + '</h2>' +
+            '<ul class="space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.credits.map(line => '<li>• ' + line + '</li>').join("") +
+            '</ul>' +
+          '</div>';
       } else {
         const l10n = OR_PVP_L10N[currentLang] || OR_PVP_L10N.en;
         subtitleText = l10n.subtitle;
 
-        directDownloadsHtml = item.directUrls.map((url, idx) => `
-          <a href="${url}" target="_blank" rel="noopener" onclick="playMcClick();"
-             class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
-            ${l10n.dlLabels[idx]}
-          </a>
-        `).join("");
+        directDownloadsHtml = item.directUrls.map((url, idx) =>
+          '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' +
+          l10n.dlLabels[idx] +
+          '</a>'
+        ).join("");
 
-        descriptionSectionsHtml = `
-          <!-- About Add-on -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secAboutAddon")}</h2>
-            ${l10n.about.map(p => `<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${p}</p>`).join("")}
-            ${item.aboutImage ? renderDescriptionMediaHtml(item.aboutImage, false) : ""}
-          </div>
-
-          <!-- How to Use -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secHowToUse")}</h2>
-            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${l10n.howToUse.map(step => `<li>${step}</li>`).join("")}
-            </ol>
-          </div>
-
-          <!-- Built-in Structure Settings -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secStructureSettings")}</h2>
-            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.settingsIntro}</p>
-            <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              ${l10n.settings.map(s => `<li><strong class="text-white">${s.title}:</strong> ${s.desc}</li>`).join("")}
-            </ul>
-            ${item.settingsImage ? renderDescriptionMediaHtml(item.settingsImage, false) : ""}
-          </div>
-
-          <!-- Customization & Content Creation Rules -->
-          <div class="space-y-3">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secRules")}</h2>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              <li class="bg-[#0F2417] border border-emerald-700/70 rounded-lg p-3">
-                <strong class="text-emerald-400">• Allowed:</strong> ${l10n.rules.allowed}
-              </li>
-              <li class="bg-[#271113] border border-rose-700/70 rounded-lg p-3">
-                <strong class="text-rose-400">• Strictly Prohibited:</strong> ${l10n.rules.prohibited}
-              </li>
-            </ul>
-          </div>
-
-          <!-- Credits + Embedded Reference YouTube Video -->
-          <div class="space-y-3 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">${t("secCredits")}</h2>
-            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${l10n.credits}</p>
-            ${item.youtubeEmbedUrl ? `
-              <div class="thumb-box w-full aspect-video overflow-hidden mt-2">
-                <iframe
-                  src="${item.youtubeEmbedUrl}"
-                  title="Original Reference Video"
-                  class="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            ` : ""}
-          </div>
-        `;
+        descriptionSectionsHtml =
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secAboutAddon") + '</h2>' +
+            l10n.about.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+            (item.aboutImage ? renderDescriptionMediaHtml(item.aboutImage, false) : "") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secHowToUse") + '</h2>' +
+            '<ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.howToUse.map(step => '<li>' + step + '</li>').join("") +
+            '</ol>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secStructureSettings") + '</h2>' +
+            '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + l10n.settingsIntro + '</p>' +
+            '<ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.settings.map(s => '<li><strong class="text-white">' + s.title + ':</strong> ' + s.desc + '</li>').join("") +
+            '</ul>' +
+            (item.settingsImage ? renderDescriptionMediaHtml(item.settingsImage, false) : "") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secRules") + '</h2>' +
+            '<ul class="space-y-2.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              '<li class="bg-[#0F2417] border border-emerald-700/70 rounded-lg p-3"><strong class="text-emerald-400">• Allowed:</strong> ' + l10n.rules.allowed + '</li>' +
+              '<li class="bg-[#271113] border border-rose-700/70 rounded-lg p-3"><strong class="text-rose-400">• Strictly Prohibited:</strong> ' + l10n.rules.prohibited + '</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="space-y-3 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secCredits") + '</h2>' +
+            '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + l10n.credits + '</p>' +
+            (item.youtubeEmbedUrl ? '<div class="thumb-box w-full aspect-video overflow-hidden mt-2"><iframe src="' + item.youtubeEmbedUrl + '" title="Original Reference Video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' : "") +
+          '</div>';
       }
 
       const initialSortedGallery = getSortedGallery(item);
-      const gallerySectionHtml = initialSortedGallery.length > 0 ? `
-        <section class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 sm:p-6 space-y-4 shadow-lg">
-          <div class="flex items-center justify-between gap-3 flex-wrap border-b border-zinc-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded bg-[#F6BE16] text-[#111111] font-pixel text-[10px]">${t("secGallery")}</span>
-              <span class="px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700 font-extrabold text-[11px] text-[#F6BE16]">
-                ${initialSortedGallery.length} ${t("screenshotsLabel")}
-              </span>
-            </div>
+      const gallerySectionHtml = initialSortedGallery.length > 0
+        ? '<section class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 sm:p-6 space-y-4 shadow-lg">' +
+            '<div class="flex items-center justify-between gap-3 flex-wrap border-b border-zinc-800 pb-3">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="px-2.5 py-1 rounded bg-[#F6BE16] text-[#111111] font-pixel text-[10px]">' + t("secGallery") + '</span>' +
+                '<span class="px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700 font-extrabold text-[11px] text-[#F6BE16]">' + initialSortedGallery.length + ' ' + t("screenshotsLabel") + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button id="sort-newest-btn" type="button" onclick="playMcClick(); setGallerySort(\'newest\');" class="mc-btn mc-btn-active px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortNewest") + '</button>' +
+                '<button id="sort-oldest-btn" type="button" onclick="playMcClick(); setGallerySort(\'oldest\');" class="mc-btn px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortOldest") + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="detail-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>' +
+          '</section>'
+        : "";
 
-            <!-- Sort Controls: Newest (Default) / Oldest -->
-            <div class="flex items-center gap-2">
-              <button
-                id="sort-newest-btn"
-                type="button"
-                onclick="playMcClick(); setGallerySort('newest');"
-                class="mc-btn mc-btn-active px-3 py-1.5 font-extrabold text-[11px] uppercase"
-              >
-                ${t("sortNewest")}
-              </button>
-              <button
-                id="sort-oldest-btn"
-                type="button"
-                onclick="playMcClick(); setGallerySort('oldest');"
-                class="mc-btn px-3 py-1.5 font-extrabold text-[11px] uppercase"
-              >
-                ${t("sortOldest")}
-              </button>
-            </div>
-          </div>
+      const curseforgeBtnHtml = item.curseforgeUrl
+        ? '<a href="' + item.curseforgeUrl + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">CURSEFORGE OFFICIAL</a>'
+        : '<button type="button" disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">CURSEFORGE (SOON)</button>';
 
-          <div id="detail-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Populated cleanly with zero captions -->
-          </div>
-        </section>
-      ` : "";
+      const mcpedlBtnHtml = item.mcpedlUrl
+        ? '<a href="' + item.mcpedlUrl + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">MCPEDL</a>'
+        : '<button type="button" disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">MCPEDL (SOON)</button>';
 
       const detailBody = document.getElementById("detail-body");
-      detailBody.innerHTML = `
-        <!-- 1. TITLE BANNER -->
-        <div class="bg-[#111111] rounded-xl border-2 border-[#FFFFFF] px-5 py-4 shadow-md">
-          <div class="flex items-center gap-2 flex-wrap mb-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-950 text-emerald-300 border border-emerald-500">
-              ${t("badgeCreation")}
-            </span>
-            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-zinc-800 text-[#F6BE16] border border-zinc-700">
-              ${item.category}
-            </span>
-          </div>
-          <h1 class="font-pixel text-xs sm:text-base text-[#F6BE16] leading-relaxed">
-            ${item.detailTitle}
-          </h1>
-          <p class="text-xs text-zinc-400 mt-1">${subtitleText}</p>
-        </div>
-
-        <!-- 2. HEADER CARD: 16:9 THUMBNAIL (LEFT) + PROJECT INFO (RIGHT) -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-          <div class="md:col-span-7">
-            <div class="thumb-box relative w-full aspect-video overflow-hidden">
-              <img
-                src="${item.image}"
-                alt="${item.cardTitle}"
-                class="w-full h-full object-cover"
-                onerror="replaceWithPlaceholder(this, '${item.image}')"
-              />
-            </div>
-          </div>
-
-          <div class="md:col-span-5 bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 flex flex-col justify-between space-y-3 shadow-lg">
-            <h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">
-              ${t("secProjectInfo")}
-            </h2>
-            <div class="space-y-2.5 text-xs flex-grow flex flex-col justify-center">
-              <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">${t("lblCreator")}</span>
-                <span class="font-bold text-white text-right">${item.creator}</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">${t("lblCategory")}</span>
-                <span class="font-bold text-[#F6BE16]">${item.category}</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">${t("lblMcVersion")}</span>
-                <span class="font-bold text-white text-right">${item.mcVersion}</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">${t("lblLatestRelease")}</span>
-                <span class="font-bold text-white text-right">${item.latestRelease}</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-zinc-400">${t("lblFormat")}</span>
-                <span class="font-bold text-zinc-200 text-right">${item.fileFormat}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. DOWNLOAD SECTION -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">
-            <h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">
-              ${t("secDirectDownload")}
-            </h2>
-            <div class="space-y-3 pt-1">
-              ${directDownloadsHtml}
-            </div>
-          </div>
-
-          <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">
-            <h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">
-              ${t("secOfficialPlatform")}
-            </h2>
-            <div class="space-y-3 pt-1">
-              ${item.curseforgeUrl
-                ? `<a href="${item.curseforgeUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
-                      class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
-                     CURSEFORGE OFFICIAL
-                   </a>`
-                : `<button type="button" disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">
-                     CURSEFORGE (SOON)
-                   </button>`
-              }
-              ${item.mcpedlUrl
-                ? `<a href="${item.mcpedlUrl}" target="_blank" rel="noopener" onclick="playMcClick();"
-                      class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">
-                     MCPEDL
-                   </a>`
-                : `<button type="button" disabled class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase">
-                     MCPEDL (SOON)
-                   </button>`
-              }
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. FULL DESCRIPTION / CHANGELOG / CREDITS -->
-        <div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 sm:p-6 space-y-6 shadow-lg">
-          ${descriptionSectionsHtml}
-        </div>
-
-        <!-- 5. SORTABLE GALLERY SECTION (ZERO CAPTIONS) -->
-        ${gallerySectionHtml}
-      `;
+      detailBody.innerHTML =
+        '<div class="bg-[#111111] rounded-xl border-2 border-[#FFFFFF] px-5 py-4 shadow-md">' +
+          '<div class="flex items-center gap-2 flex-wrap mb-1.5">' +
+            '<span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-950 text-emerald-300 border border-emerald-500">' + t("badgeCreation") + '</span>' +
+            '<span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-zinc-800 text-[#F6BE16] border border-zinc-700">' + item.category + '</span>' +
+          '</div>' +
+          '<h1 class="font-pixel text-xs sm:text-base text-[#F6BE16] leading-relaxed">' + item.detailTitle + '</h1>' +
+          '<p class="text-xs text-zinc-400 mt-1">' + subtitleText + '</p>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">' +
+          '<div class="md:col-span-7">' +
+            '<div class="thumb-box relative w-full aspect-video overflow-hidden">' +
+              '<img src="' + item.image + '" alt="' + item.cardTitle + '" class="w-full h-full object-cover" onerror="replaceWithPlaceholder(this, \'' + item.image + '\')" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="md:col-span-5 bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 flex flex-col justify-between space-y-3 shadow-lg">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secProjectInfo") + '</h2>' +
+            '<div class="space-y-2.5 text-xs flex-grow flex flex-col justify-center">' +
+              '<div class="flex justify-between gap-2"><span class="text-zinc-400">' + t("lblCreator") + '</span><span class="font-bold text-white text-right">' + item.creator + '</span></div>' +
+              '<div class="flex justify-between gap-2"><span class="text-zinc-400">' + t("lblCategory") + '</span><span class="font-bold text-[#F6BE16]">' + item.category + '</span></div>' +
+              '<div class="flex justify-between gap-2"><span class="text-zinc-400">' + t("lblMcVersion") + '</span><span class="font-bold text-white text-right">' + item.mcVersion + '</span></div>' +
+              '<div class="flex justify-between gap-2"><span class="text-zinc-400">' + t("lblLatestRelease") + '</span><span class="font-bold text-white text-right">' + item.latestRelease + '</span></div>' +
+              '<div class="flex justify-between gap-2"><span class="text-zinc-400">' + t("lblFormat") + '</span><span class="font-bold text-zinc-200 text-right">' + item.fileFormat + '</span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+          '<div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">' + t("secDirectDownload") + '</h2>' +
+            '<div class="space-y-3 pt-1">' + directDownloadsHtml + '</div>' +
+          '</div>' +
+          '<div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 space-y-3 shadow-lg">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] text-center border-b border-zinc-800 pb-2.5">' + t("secOfficialPlatform") + '</h2>' +
+            '<div class="space-y-3 pt-1">' + curseforgeBtnHtml + mcpedlBtnHtml + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 sm:p-6 space-y-6 shadow-lg">' + descriptionSectionsHtml + '</div>' +
+        gallerySectionHtml;
 
       renderGalleryGridOnly(item);
 
