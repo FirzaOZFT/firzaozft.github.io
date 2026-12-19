@@ -89,7 +89,7 @@
       cursor: not-allowed;
     }
 
-    /* Active Sort Button Highlight */
+    /* Active Sort / Version Button Highlight */
     .mc-btn-active {
       background-color: #F6BE16 !important;
       color: #111111 !important;
@@ -97,6 +97,79 @@
       border-left: 3px solid #FFE27A !important;
       border-right: 3px solid #9E7400 !important;
       border-bottom: 3px solid #9E7400 !important;
+    }
+
+    /* Branded Tactile Minecraft Bevel Buttons (Donate & Community) */
+    .mc-btn-saweria {
+      background-color: #FAAD14;
+      color: #111111;
+      border-top: 3px solid #FFE58F;
+      border-left: 3px solid #FFE58F;
+      border-right: 3px solid #AD6800;
+      border-bottom: 3px solid #AD6800;
+    }
+    .mc-btn-saweria:hover:not(:disabled) {
+      background-color: #FFC53D;
+    }
+    .mc-btn-saweria:active:not(:disabled) {
+      border-top: 3px solid #AD6800;
+      border-left: 3px solid #AD6800;
+      border-right: 3px solid #FFE58F;
+      border-bottom: 3px solid #FFE58F;
+    }
+
+    .mc-btn-kofi {
+      background-color: #C93B38;
+      color: #FFFFFF;
+      border-top: 3px solid #F07B78;
+      border-left: 3px solid #F07B78;
+      border-right: 3px solid #7A1E1C;
+      border-bottom: 3px solid #7A1E1C;
+    }
+    .mc-btn-kofi:hover:not(:disabled) {
+      background-color: #DC4A47;
+    }
+    .mc-btn-kofi:active:not(:disabled) {
+      border-top: 3px solid #7A1E1C;
+      border-left: 3px solid #7A1E1C;
+      border-right: 3px solid #F07B78;
+      border-bottom: 3px solid #F07B78;
+    }
+
+    .mc-btn-whatsapp {
+      background-color: #1F8A4C;
+      color: #FFFFFF;
+      border-top: 3px solid #4ED181;
+      border-left: 3px solid #4ED181;
+      border-right: 3px solid #12522C;
+      border-bottom: 3px solid #12522C;
+    }
+    .mc-btn-whatsapp:hover:not(:disabled) {
+      background-color: #25A159;
+    }
+    .mc-btn-whatsapp:active:not(:disabled) {
+      border-top: 3px solid #12522C;
+      border-left: 3px solid #12522C;
+      border-right: 3px solid #4ED181;
+      border-bottom: 3px solid #4ED181;
+    }
+
+    .mc-btn-curseforge {
+      background-color: #C25216;
+      color: #FFFFFF;
+      border-top: 3px solid #F18B54;
+      border-left: 3px solid #F18B54;
+      border-right: 3px solid #752F0A;
+      border-bottom: 3px solid #752F0A;
+    }
+    .mc-btn-curseforge:hover:not(:disabled) {
+      background-color: #D9601F;
+    }
+    .mc-btn-curseforge:active:not(:disabled) {
+      border-top: 3px solid #752F0A;
+      border-left: 3px solid #752F0A;
+      border-right: 3px solid #F18B54;
+      border-bottom: 3px solid #F18B54;
     }
 
     /* Crisp White Inner + Dark Outer Thumbnail Frame */
@@ -225,22 +298,22 @@
       <!-- Right Column: 2x2 Social Media Icon Grid -->
       <div class="grid grid-cols-2 gap-1.5 shrink-0 pt-0.5">
         <!-- Instagram -->
-        <a id="link-instagram" href="https://www.instagram.com/firza.ozft?hvrq=NWlnMThobzAyNHBs" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Instagram"
+        <a id="link-instagram" href="https://www.instagram.com/firza.ozft?hvrq=NWlnMThobzAyNHBs" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Instagram (@firza.ozft)" title="Instagram (@firza.ozft)"
            class="w-[34px] h-[34px] rounded-lg bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
         <!-- YouTube -->
-        <a id="link-youtube" href="https://www.youtube.com/@FirzaOZFT" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="YouTube"
+        <a id="link-youtube" href="https://www.youtube.com/@FirzaOZFT" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="YouTube (FirzaOZFT)" title="YouTube (FirzaOZFT)"
            class="w-[34px] h-[34px] rounded-lg bg-[#FF0000] flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
         <!-- TikTok -->
-        <a id="link-tiktok" href="https://tiktok.com/@firzaozft" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="TikTok"
+        <a id="link-tiktok" href="https://tiktok.com/@firzaozft" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="TikTok (@firza.ozft)" title="TikTok (@firza.ozft)"
            class="w-[34px] h-[34px] rounded-lg bg-[#161823] border border-zinc-700 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
         </a>
         <!-- Facebook -->
-        <a id="link-facebook" href="https://www.facebook.com/share/1LjBmpjxDX/" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Facebook"
+        <a id="link-facebook" href="https://www.facebook.com/share/1LjBmpjxDX/" target="_blank" rel="noopener" onclick="playMcClick();" aria-label="Facebook (FirzaOZFT)" title="Facebook (FirzaOZFT)"
            class="w-[34px] h-[34px] rounded-lg bg-[#1877F2] flex items-center justify-center text-white hover:scale-105 active:scale-95 transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
@@ -441,9 +514,131 @@
 
     </main>
 
+    <!-- DONATE, SOCIAL MEDIA & COMMUNITY HUB -->
+    <section id="hub-community-support" class="px-[16px] sm:px-6 pb-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+
+        <!-- DONATE CARD -->
+        <div class="bg-[#141414] rounded-xl border-2 border-[#0D0D0D] p-5 shadow-lg flex flex-col justify-between gap-4">
+          <div class="space-y-1.5 border-b border-zinc-800 pb-3">
+            <h2 id="sec-donate-title" class="font-pixel text-xs text-[#F6BE16] leading-relaxed">
+              SUPPORT &amp; DONATE
+            </h2>
+            <p id="sec-donate-desc" class="text-xs text-zinc-300 leading-relaxed">
+              Support FirzaOZFT to keep making free Minecraft Bedrock add-ons &amp; videos!
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Saweria -->
+            <a id="link-saweria" href="https://saweria.co/FirzaNJIR" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn mc-btn-saweria w-full px-3.5 py-3 flex items-center gap-3 text-left">
+              <span class="w-9 h-9 rounded-md bg-[#111111]/90 text-[#F6BE16] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+                </svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-sm uppercase tracking-wide">SAWERIA</span>
+                <span id="donate-saweria-sub" class="block text-[10px] font-bold text-[#2B1D00] mt-0.5 truncate">ID • QRIS / E-Wallet</span>
+              </span>
+            </a>
+
+            <!-- Ko-fi -->
+            <a id="link-kofi" href="https://ko-fi.com/firzaozft" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn mc-btn-kofi w-full px-3.5 py-3 flex items-center gap-3 text-left">
+              <span class="w-9 h-9 rounded-md bg-[#FFFFFF] text-[#C93B38] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+                </svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-sm uppercase tracking-wide">KO-FI</span>
+                <span id="donate-kofi-sub" class="block text-[10px] font-bold text-rose-100 mt-0.5 truncate">Global / International</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SOCIAL MEDIA CARD -->
+        <div class="bg-[#141414] rounded-xl border-2 border-[#0D0D0D] p-5 shadow-lg flex flex-col justify-between gap-4">
+          <div class="space-y-1.5 border-b border-zinc-800 pb-3">
+            <h2 id="sec-social-title" class="font-pixel text-xs text-[#F6BE16] leading-relaxed">
+              SOCIAL MEDIA
+            </h2>
+            <p id="sec-social-desc" class="text-xs text-zinc-300 leading-relaxed">
+              Follow FirzaOZFT (@firza.ozft) for previews, memes &amp; latest updates.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3.5">
+            <!-- Instagram -->
+            <a id="card-link-instagram" href="https://www.instagram.com/firza.ozft?hvrq=NWlnMThobzAyNHBs" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn px-3 py-2.5 flex items-center gap-2.5 text-left min-w-0">
+              <span class="w-8 h-8 rounded-md bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-xs uppercase text-[#111111] truncate">Instagram</span>
+                <span class="block text-[10px] font-bold text-zinc-700 truncate">@firza.ozft</span>
+              </span>
+            </a>
+
+            <!-- Facebook -->
+            <a id="card-link-facebook" href="https://www.facebook.com/share/1LjBmpjxDX/" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn px-3 py-2.5 flex items-center gap-2.5 text-left min-w-0">
+              <span class="w-8 h-8 rounded-md bg-[#1877F2] flex items-center justify-center text-white shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-xs uppercase text-[#111111] truncate">Facebook</span>
+                <span class="block text-[10px] font-bold text-zinc-700 truncate">FirzaOZFT</span>
+              </span>
+            </a>
+
+            <!-- YouTube -->
+            <a id="card-link-youtube" href="https://www.youtube.com/@FirzaOZFT" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn px-3 py-2.5 flex items-center gap-2.5 text-left min-w-0">
+              <span class="w-8 h-8 rounded-md bg-[#FF0000] flex items-center justify-center text-white shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-xs uppercase text-[#111111] truncate">YouTube</span>
+                <span class="block text-[10px] font-bold text-zinc-700 truncate">FirzaOZFT</span>
+              </span>
+            </a>
+
+            <!-- TikTok -->
+            <a id="card-link-tiktok" href="https://tiktok.com/@firzaozft" target="_blank" rel="noopener" onclick="playMcClick();"
+               class="mc-btn px-3 py-2.5 flex items-center gap-2.5 text-left min-w-0">
+              <span class="w-8 h-8 rounded-md bg-[#161823] border border-zinc-700 flex items-center justify-center text-white shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </span>
+              <span class="min-w-0 leading-tight">
+                <span class="block font-black text-xs uppercase text-[#111111] truncate">TikTok</span>
+                <span class="block text-[10px] font-bold text-zinc-700 truncate">@firza.ozft</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUNITY & PLATFORMS CARD (POPULATED DYNAMICALLY FROM SITE_CONFIG.communityLinks) -->
+      <div class="bg-[#141414] rounded-xl border-2 border-[#0D0D0D] p-5 shadow-lg space-y-4">
+        <div class="space-y-1.5 border-b border-zinc-800 pb-3">
+          <h2 id="sec-community-title" class="font-pixel text-xs text-[#F6BE16] leading-relaxed">
+            COMMUNITY &amp; PLATFORMS
+          </h2>
+          <p id="sec-community-desc" class="text-xs text-zinc-300 leading-relaxed">
+            Join the community channel &amp; check out official projects from FirzaOZFT.
+          </p>
+        </div>
+        <div id="community-links-active" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        <div id="community-links-soon" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
     <!-- OBSIDIAN BLACK FOOTER -->
     <footer class="bg-[#0D0D0D] border-t-4 border-[#111111] px-5 py-4 text-center">
-      <p class="font-pixel text-[10px] text-[#F6BE16]">FIRZA HUB &copy; 2026</p>
+      <p class="font-pixel text-[10px] text-[#F6BE16]">FIRZA HUB &copy; 2026 &bull; FirzaOZFT (@firza.ozft)</p>
       <p class="text-[11px] text-zinc-400 mt-1">Not an official Minecraft product. Not approved by or associated with Mojang.</p>
     </footer>
 
@@ -503,6 +698,17 @@
         youtube: "https://www.youtube.com/@FirzaOZFT",
         tiktok: "https://tiktok.com/@firzaozft",
         facebook: "https://www.facebook.com/share/1LjBmpjxDX/"
+      },
+      donateLinks: {
+        saweria: "https://saweria.co/FirzaNJIR",
+        kofi: "https://ko-fi.com/firzaozft"
+      },
+      communityLinks: {
+        whatsappChannel: "https://whatsapp.com/channel/0029VbEzoja0lwgiakd1xX1V",
+        curseforge: "https://www.curseforge.com/members/firza_ozft/projects",
+        instagramBroadcast: "",
+        discordServer: "",
+        mcpedl: ""
       }
     };
 
@@ -558,12 +764,17 @@
         secRequiredExp: "REQUIRED EXPERIMENTAL SETTING",
         secChooseVersion: "CHOOSE YOUR VERSION (FILES TAB)",
         secKeyFeatures: "KEY FEATURES",
+        tabV101Desc: "v1.0.1 (Latest — Combat)",
+        tabV100Desc: "v1.0.0 (Classic — Vlog)",
+        secKnownIssues: "KNOWN ISSUES",
+        secWarningV101: "IMPORTANT COMBAT WARNING (v1.0.1)",
+        filterAllVersions: "ALL",
         secHowToInstall: "HOW TO INSTALL",
         secHowToUse: "HOW TO USE",
         secStructureSettings: "BUILT-IN STRUCTURE SETTINGS",
         secRules: "CUSTOMIZATION & CONTENT CREATION RULES",
         secChangelog: "CHANGELOG",
-        secClassified: "CLASSIFIED ROADMAP (v1.0.1 – v1.0.5)",
+        secClassified: "CLASSIFIED ROADMAP (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 REVEAL UPCOMING SPOILERS",
         spoilerHideBtn: "🔒 HIDE SPOILERS",
         secCredits: "CREDITS & CREATOR GUIDELINES",
@@ -581,7 +792,23 @@
         migMore: "...read more",
         migLess: "...show less",
         migTitle: "FIRZA HUB WEBSITE MIGRATION NOTICE",
-        migBodyHtml: "<p>Welcome! <strong>FIRZA HUB</strong> has officially migrated from our previous Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) to our permanent home at <strong><code>https://firzaozft.github.io</code></strong>.</p><p><strong>Why We Migrated:</strong></p><ul class=\"list-disc list-inside space-y-1\"><li><strong>Permanent &amp; Reliable Hosting:</strong> Eliminates account expiration risks so every add-on link stays online permanently.</li><li><strong>Faster Mobile Experience:</strong> Lightweight responsive layout with CurseForge-style project pages and direct downloads.</li><li><strong>Enhanced Features:</strong> Built-in Minecraft UI click audio, sortable screenshot galleries, and multi-language support.</li></ul>"
+        migBodyHtml: "<p>Welcome! <strong>FIRZA HUB</strong> has officially migrated from our previous Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) to our permanent home at <strong><code>https://firzaozft.github.io</code></strong>.</p><p><strong>Why We Migrated:</strong></p><ul class=\"list-disc list-inside space-y-1\"><li><strong>Permanent &amp; Reliable Hosting:</strong> Eliminates account expiration risks so every add-on link stays online permanently.</li><li><strong>Faster Mobile Experience:</strong> Lightweight responsive layout with CurseForge-style project pages and direct downloads.</li><li><strong>Enhanced Features:</strong> Built-in Minecraft UI click audio, sortable screenshot galleries, and multi-language support.</li></ul>",
+        secDonate: "SUPPORT & DONATE",
+        donateDesc: "Support FirzaOZFT to keep making free Minecraft Bedrock add-ons & videos!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / International",
+        secSocial: "SOCIAL MEDIA",
+        socialDesc: "Follow FirzaOZFT (@firza.ozft) for previews, memes & latest updates.",
+        secCommunity: "COMMUNITY & PLATFORMS",
+        communityDesc: "Join the community channel & check out official projects from FirzaOZFT.",
+        lblWhatsappChannel: "WhatsApp Channel",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram Broadcast",
+        lblDiscordServer: "Discord Server",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "JOIN CHANNEL",
+        lblViewProjects: "VIEW PROJECTS",
+        lblSoonTag: "SOON"
       },
       id: {
         selectLanguage: "Pilih bahasa",
@@ -614,12 +841,17 @@
         secRequiredExp: "PENGATURAN EKSPERIMENTAL WAJIB",
         secChooseVersion: "PILIH VERSI KAMU",
         secKeyFeatures: "FITUR UTAMA",
+        tabV101Desc: "v1.0.1 (Terbaru — Combat)",
+        tabV100Desc: "v1.0.0 (Klasik — Vlog)",
+        secKnownIssues: "CATATAN KECIL (KNOWN ISSUES)",
+        secWarningV101: "PERINGATAN MODE KOMBAT (v1.0.1)",
+        filterAllVersions: "SEMUA",
         secHowToInstall: "CARA PEMASANGAN",
         secHowToUse: "CARA PENGGUNAAN",
         secStructureSettings: "PENGATURAN STRUKTUR BAWAAN",
         secRules: "ATURAN KUSTOMISASI & PEMBUATAN KONTEN",
         secChangelog: "CHANGELOG (RIWAYAT PEMBARUAN)",
-        secClassified: "CLASSIFIED ROADMAP — BOCORAN UPDATE (v1.0.1 – v1.0.5)",
+        secClassified: "CLASSIFIED ROADMAP — BOCORAN UPDATE (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 BUKA BOCORAN UPDATE BERIKUTNYA",
         spoilerHideBtn: "🔒 SEMBUNYIKAN BOCORAN",
         secCredits: "KREDIT & PANDUAN KREATOR",
@@ -637,7 +869,23 @@
         migMore: "...baca selengkapnya",
         migLess: "...baca lebih sedikit",
         migTitle: "INFORMASI MIGRASI WEBSITE FIRZA HUB",
-        migBodyHtml: "<p>Halo! Website resmi <strong>FIRZA HUB</strong> kini telah berpindah sepenuhnya dari situs lama Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ke domain permanen <strong><code>https://firzaozft.github.io</code></strong>.</p><p><strong>Tujuan &amp; Alasan Pindah:</strong></p><ul class=\"list-disc list-inside space-y-1\"><li><strong>Hosting Permanen &amp; Aman:</strong> Terbebas dari risiko akun Canva kedaluwarsa sehingga semua link add-on tetap aktif selamanya.</li><li><strong>Performa Lebih Cepat &amp; Responsif:</strong> Loading jauh lebih ringan di HP maupun PC dengan tampilan detail ala CurseForge.</li><li><strong>Fitur Interaktif Lengkap:</strong> Dilengkapi efek suara klik UI Minecraft otomatis, galeri screenshot dengan sortir Terbaru/Terlama, serta dukungan multi-bahasa.</li></ul>"
+        migBodyHtml: "<p>Halo! Website resmi <strong>FIRZA HUB</strong> kini telah berpindah sepenuhnya dari situs lama Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ke domain permanen <strong><code>https://firzaozft.github.io</code></strong>.</p><p><strong>Tujuan &amp; Alasan Pindah:</strong></p><ul class=\"list-disc list-inside space-y-1\"><li><strong>Hosting Permanen &amp; Aman:</strong> Terbebas dari risiko akun Canva kedaluwarsa sehingga semua link add-on tetap aktif selamanya.</li><li><strong>Performa Lebih Cepat &amp; Responsif:</strong> Loading jauh lebih ringan di HP maupun PC dengan tampilan detail ala CurseForge.</li><li><strong>Fitur Interaktif Lengkap:</strong> Dilengkapi efek suara klik UI Minecraft otomatis, galeri screenshot dengan sortir Terbaru/Terlama, serta dukungan multi-bahasa.</li></ul>",
+        secDonate: "DONATE & DUKUNG",
+        donateDesc: "Dukung FirzaOZFT supaya terus bikin add-on Minecraft Bedrock & konten gratis!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / Internasional",
+        secSocial: "SOCIAL MEDIA",
+        socialDesc: "Ikuti FirzaOZFT (@firza.ozft) untuk bocoran update, meme & konten terbaru.",
+        secCommunity: "KOMUNITAS & PLATFORM",
+        communityDesc: "Gabung channel komunitas & cek proyek resmi buatan FirzaOZFT.",
+        lblWhatsappChannel: "WhatsApp Channel",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram Broadcast",
+        lblDiscordServer: "Discord Server",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "GABUNG CHANNEL",
+        lblViewProjects: "LIHAT PROYEK",
+        lblSoonTag: "SOON"
       },
       ms: {
         selectLanguage: "Pilih bahasa",
@@ -670,12 +918,17 @@
         secRequiredExp: "TETAPAN EKSPERIMENTAL WAJIB",
         secChooseVersion: "PILIH VERSI ANDA",
         secKeyFeatures: "CIRI-CIRI UTAMA",
+        tabV101Desc: "v1.0.1 (Terbaru — Combat)",
+        tabV100Desc: "v1.0.0 (Klasik — Vlog)",
+        secKnownIssues: "ISU DIKETAHUI (KNOWN ISSUES)",
+        secWarningV101: "AMARAN MOD TEMPUR (v1.0.1)",
+        filterAllVersions: "SEMUA",
         secHowToInstall: "CARA PEMASANGAN",
         secHowToUse: "CARA PENGGUNAAN",
         secStructureSettings: "TETAPAN STRUKTUR TERBINA DALAM",
         secRules: "PERATURAN PENGUBAHSUAIAN & KANDUNGAN",
         secChangelog: "LOG PERUBAHAN (CHANGELOG)",
-        secClassified: "CLASSIFIED ROADMAP — BOCORAN KEMASKINI (v1.0.1 – v1.0.5)",
+        secClassified: "CLASSIFIED ROADMAP — BOCORAN KEMASKINI (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 DEDAHKAN BOCORAN KEMASKINI",
         spoilerHideBtn: "🔒 SEMBUNYI BOCORAN",
         secCredits: "KREDIT & GARIS PANDUAN",
@@ -693,7 +946,23 @@
         migMore: "...baca selengkapnya",
         migLess: "...baca lebih sedikit",
         migTitle: "MAKLUMAN PERPINDAHAN LAMAN WEB FIRZA HUB",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong> kini telah berpindah sepenuhnya dari laman Canva lama (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ke domain rasmi kekal <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Perpindahan ini memastikan semua pautan muat turun add-on kekal aktif selama-lamanya, lebih pantas dibuka di telefon pintar, dan dilengkapi galeri tangkap layar serta kesan bunyi UI Minecraft.</p>"
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> kini telah berpindah sepenuhnya dari laman Canva lama (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ke domain rasmi kekal <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Perpindahan ini memastikan semua pautan muat turun add-on kekal aktif selama-lamanya, lebih pantas dibuka di telefon pintar, dan dilengkapi galeri tangkap layar serta kesan bunyi UI Minecraft.</p>",
+        secDonate: "DERMA & SOKONGAN",
+        donateDesc: "Sokong FirzaOZFT untuk terus menghasilkan add-on Minecraft Bedrock & video percuma!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / Antarabangsa",
+        secSocial: "MEDIA SOSIAL",
+        socialDesc: "Ikuti FirzaOZFT (@firza.ozft) untuk pratonton, meme & kemas kini terkini.",
+        secCommunity: "KOMUNITI & PLATFORM",
+        communityDesc: "Sertai saluran komuniti & lihat projek rasmi daripada FirzaOZFT.",
+        lblWhatsappChannel: "WhatsApp Channel",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram Broadcast",
+        lblDiscordServer: "Discord Server",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "SERTAI SALURAN",
+        lblViewProjects: "LIHAT PROJEK",
+        lblSoonTag: "SOON"
       },
       es: {
         selectLanguage: "Seleccionar idioma",
@@ -726,12 +995,17 @@
         secRequiredExp: "AJUSTE EXPERIMENTAL REQUERIDO",
         secChooseVersion: "ELIGE TU VERSIÓN",
         secKeyFeatures: "CARACTERÍSTICAS CLAVE",
+        tabV101Desc: "v1.0.1 (Última — Combate)",
+        tabV100Desc: "v1.0.0 (Clásica — Vlog)",
+        secKnownIssues: "PROBLEMAS CONOCIDOS",
+        secWarningV101: "ADVERTENCIA DE COMBATE (v1.0.1)",
+        filterAllVersions: "TODO",
         secHowToInstall: "CÓMO INSTALAR",
         secHowToUse: "CÓMO USAR",
         secStructureSettings: "AJUSTES DE ESTRUCTURA INTEGRADOS",
         secRules: "REGLAS DE PERSONALIZACIÓN Y CREACIÓN",
         secChangelog: "REGISTRO DE CAMBIOS",
-        secClassified: "HOJA DE RUTA CLASIFICADA (v1.0.1 – v1.0.5)",
+        secClassified: "HOJA DE RUTA CLASIFICADA (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 REVELAR SPOILERS PRÓXIMOS",
         spoilerHideBtn: "🔒 OCULTAR SPOILERS",
         secCredits: "CRÉDITOS Y GUÍAS",
@@ -749,7 +1023,23 @@
         migMore: "...leer más",
         migLess: "...mostrar menos",
         migTitle: "AVISO DE MIGRACIÓN DE FIRZA HUB",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong> ha migrado oficialmente desde el antiguo sitio de Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) a nuestro dominio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Este cambio garantiza alojamiento permanente sin riesgo de expiración, carga más rápida en móviles, galerías ordenables y sonido de clic estilo Minecraft.</p>"
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> ha migrado oficialmente desde el antiguo sitio de Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) a nuestro dominio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Este cambio garantiza alojamiento permanente sin riesgo de expiración, carga más rápida en móviles, galerías ordenables y sonido de clic estilo Minecraft.</p>",
+        secDonate: "APOYO Y DONACIONES",
+        donateDesc: "¡Apoya a FirzaOZFT para seguir creando add-ons gratuitos de Minecraft Bedrock y videos!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / Internacional",
+        secSocial: "REDES SOCIALES",
+        socialDesc: "Sigue a FirzaOZFT (@firza.ozft) para adelantos, memes y novedades.",
+        secCommunity: "COMUNIDAD Y PLATAFORMAS",
+        communityDesc: "Únete al canal de la comunidad y explora los proyectos oficiales de FirzaOZFT.",
+        lblWhatsappChannel: "Canal de WhatsApp",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Canal de Instagram",
+        lblDiscordServer: "Servidor de Discord",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "UNIRSE",
+        lblViewProjects: "VER PROYECTOS",
+        lblSoonTag: "PRONTO"
       },
       pt: {
         selectLanguage: "Selecionar idioma",
@@ -782,12 +1072,17 @@
         secRequiredExp: "CONFIGURAÇÃO EXPERIMENTAL OBRIGATÓRIA",
         secChooseVersion: "ESCOLHA SUA VERSÃO",
         secKeyFeatures: "PRINCIPAIS RECURSOS",
+        tabV101Desc: "v1.0.1 (Mais recente — Combate)",
+        tabV100Desc: "v1.0.0 (Clássica — Vlog)",
+        secKnownIssues: "PROBLEMAS CONHECIDOS",
+        secWarningV101: "AVISO DE COMBATE (v1.0.1)",
+        filterAllVersions: "TODOS",
         secHowToInstall: "COMO INSTALAR",
         secHowToUse: "COMO USAR",
         secStructureSettings: "CONFIGURAÇÕES DA ESTRUTURA",
         secRules: "REGRAS DE PERSONALIZAÇÃO E CONTEÚDO",
         secChangelog: "CHANGELOG (ALTERAÇÕES)",
-        secClassified: "ROTEIRO CONFIDENCIAL (v1.0.1 – v1.0.5)",
+        secClassified: "ROTEIRO CONFIDENCIAL (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 REVELAR SPOILERS FUTUROS",
         spoilerHideBtn: "🔒 OCULTAR SPOILERS",
         secCredits: "CRÉDITOS E DIRETRIZES",
@@ -805,7 +1100,23 @@
         migMore: "...ler mais",
         migLess: "...mostrar menos",
         migTitle: "AVISO DE MIGRAÇÃO DO FIRZA HUB",
-        migBodyHtml: "<p>O <strong>FIRZA HUB</strong> migrou oficialmente do antigo site Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) para o domínio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Agora todos os links de add-ons permanecem ativos permanentemente, com carregamento muito mais rápido no celular e galeria completa.</p>"
+        migBodyHtml: "<p>O <strong>FIRZA HUB</strong> migrou oficialmente do antigo site Canva (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) para o domínio permanente <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Agora todos os links de add-ons permanecem ativos permanentemente, com carregamento muito mais rápido no celular e galeria completa.</p>",
+        secDonate: "APOIE & DOE",
+        donateDesc: "Apoie o FirzaOZFT para continuar criando add-ons grátis de Minecraft Bedrock e vídeos!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / Internacional",
+        secSocial: "REDES SOCIAIS",
+        socialDesc: "Siga FirzaOZFT (@firza.ozft) para prévias, memes e novidades.",
+        secCommunity: "COMUNIDADE & PLATAFORMAS",
+        communityDesc: "Entre no canal da comunidade e confira os projetos oficiais de FirzaOZFT.",
+        lblWhatsappChannel: "Canal do WhatsApp",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Canal do Instagram",
+        lblDiscordServer: "Servidor Discord",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "ENTRAR",
+        lblViewProjects: "VER PROJETOS",
+        lblSoonTag: "EM BREVE"
       },
       tl: {
         selectLanguage: "Pumili ng wika",
@@ -838,12 +1149,17 @@
         secRequiredExp: "KINAKAILANGANG EXPERIMENTAL SETTING",
         secChooseVersion: "PILIIN ANG IYONG BERSYON",
         secKeyFeatures: "MGA PANGUNAHING TAMPOK",
+        tabV101Desc: "v1.0.1 (Latest — Combat)",
+        tabV100Desc: "v1.0.0 (Classic — Vlog)",
+        secKnownIssues: "KNOWN ISSUES",
+        secWarningV101: "IMPORTANT COMBAT WARNING (v1.0.1)",
+        filterAllVersions: "ALL",
         secHowToInstall: "PAANO I-INSTALL",
         secHowToUse: "PAANO GAMITIN",
         secStructureSettings: "MGA SETTING NG STRUCTURE",
         secRules: "MGA PANUNTUNAN SA PAG-CUSTOMIZE",
         secChangelog: "CHANGELOG",
-        secClassified: "CLASSIFIED ROADMAP (v1.0.1 – v1.0.5)",
+        secClassified: "CLASSIFIED ROADMAP (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 BUKSAN ANG MGA SPOILER",
         spoilerHideBtn: "🔒 ITAGO ANG MGA SPOILER",
         secCredits: "MGA KREDITO AT GABAY",
@@ -861,7 +1177,23 @@
         migMore: "...magbasa pa",
         migLess: "...magpakita ng mas kaunti",
         migTitle: "PAALALA SA PAGLIPAT NG FIRZA HUB WEBSITE",
-        migBodyHtml: "<p>Opisyal nang lumipat ang <strong>FIRZA HUB</strong> mula sa dating Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) patungo sa permanenteng domain na <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Mas mabilis na ito sa mobile, hindi mawawala ang mga download link, at may kasamang Minecraft click audio at gallery sorting.</p>"
+        migBodyHtml: "<p>Opisyal nang lumipat ang <strong>FIRZA HUB</strong> mula sa dating Canva site (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) patungo sa permanenteng domain na <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Mas mabilis na ito sa mobile, hindi mawawala ang mga download link, at may kasamang Minecraft click audio at gallery sorting.</p>",
+        secDonate: "SUPPORT & DONATE",
+        donateDesc: "Suportahan si FirzaOZFT para patuloy na gumawa ng libreng add-ons at videos!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Global / International",
+        secSocial: "SOCIAL MEDIA",
+        socialDesc: "I-follow si FirzaOZFT (@firza.ozft) para sa previews, memes at updates.",
+        secCommunity: "KOMUNIDAD AT PLATFORM",
+        communityDesc: "Sumali sa community channel at tingnan ang opisyal na projects ni FirzaOZFT.",
+        lblWhatsappChannel: "WhatsApp Channel",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram Broadcast",
+        lblDiscordServer: "Discord Server",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "SUMALI",
+        lblViewProjects: "TINGNAN",
+        lblSoonTag: "SOON"
       },
       vi: {
         selectLanguage: "Chọn ngôn ngữ",
@@ -894,12 +1226,17 @@
         secRequiredExp: "CÀI ĐẶT THỬ NGHIỆM BẮT BUỘC",
         secChooseVersion: "CHỌN PHIÊN BẢN CỦA BẠN",
         secKeyFeatures: "TÍNH NĂNG CHÍNH",
+        tabV101Desc: "v1.0.1 (Mới nhất — Chiến đấu)",
+        tabV100Desc: "v1.0.0 (Cổ điển — Vlog)",
+        secKnownIssues: "LỖI ĐÃ BIẾT",
+        secWarningV101: "CẢNH BÁO CHIẾN ĐẤU (v1.0.1)",
+        filterAllVersions: "TẤT CẢ",
         secHowToInstall: "CÁCH CÀI ĐẶT",
         secHowToUse: "CÁCH SỬ DỤNG",
         secStructureSettings: "CÀI ĐẶT CẤU TRÚC TÍCH HỢP",
         secRules: "QUY TẮC TÙY CHỈNH & SÁNG TẠO NỘI DUNG",
         secChangelog: "NHẬT KÝ CẬP NHẬT (CHANGELOG)",
-        secClassified: "LỘ TRÌNH BÍ MẬT (v1.0.1 – v1.0.5)",
+        secClassified: "LỘ TRÌNH BÍ MẬT (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 MỞ KHÓA SPOILER SẮP TỚI",
         spoilerHideBtn: "🔒 ẨN SPOILER",
         secCredits: "GHI CÔNG & HƯỚNG DẪN",
@@ -917,7 +1254,23 @@
         migMore: "...đọc thêm",
         migLess: "...thu gọn",
         migTitle: "THÔNG BÁO CHUYỂN ĐỔI TRANG WEB FIRZA HUB",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong> đã chính thức chuyển từ trang Canva cũ (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) sang tên miền vĩnh viễn tại <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Việc chuyển đổi giúp lưu trữ vĩnh viễn không lo hết hạn tài khoản, tải trang trên điện thoại nhanh hơn và hỗ trợ thư viện ảnh cùng âm thanh Minecraft UI.</p>"
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> đã chính thức chuyển từ trang Canva cũ (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) sang tên miền vĩnh viễn tại <strong><code>https://firzaozft.github.io</code></strong>.</p><p>Việc chuyển đổi giúp lưu trữ vĩnh viễn không lo hết hạn tài khoản, tải trang trên điện thoại nhanh hơn và hỗ trợ thư viện ảnh cùng âm thanh Minecraft UI.</p>",
+        secDonate: "ỦNG HỘ & DONATE",
+        donateDesc: "Ủng hộ FirzaOZFT để tiếp tục tạo add-on Minecraft Bedrock & video miễn phí!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "Quốc tế / Global",
+        secSocial: "MẠNG XÃ HỘI",
+        socialDesc: "Theo dõi FirzaOZFT (@firza.ozft) để xem trước bản cập nhật, meme & tin mới nhất.",
+        secCommunity: "CỘNG ĐỒNG & NỀN TẢNG",
+        communityDesc: "Tham gia kênh cộng đồng & xem các dự án chính thức của FirzaOZFT.",
+        lblWhatsappChannel: "Kênh WhatsApp",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Kênh Instagram",
+        lblDiscordServer: "Máy chủ Discord",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "THAM GIA",
+        lblViewProjects: "XEM DỰ ÁN",
+        lblSoonTag: "SẮP RA"
       },
       th: {
         selectLanguage: "เลือกภาษา",
@@ -950,12 +1303,17 @@
         secRequiredExp: "การตั้งค่าทดลองที่จำเป็น",
         secChooseVersion: "เลือกเวอร์ชันของคุณ",
         secKeyFeatures: "ฟีเจอร์หลัก",
+        tabV101Desc: "v1.0.1 (ล่าสุด — ต่อสู้)",
+        tabV100Desc: "v1.0.0 (คลาสสิก — Vlog)",
+        secKnownIssues: "ปัญหาที่ทราบ",
+        secWarningV101: "คำเตือนโหมดต่อสู้ (v1.0.1)",
+        filterAllVersions: "ทั้งหมด",
         secHowToInstall: "วิธีการติดตั้ง",
         secHowToUse: "วิธีการใช้งาน",
         secStructureSettings: "การตั้งค่าโครงสร้างในตัว",
         secRules: "กฎการดัดแปลงและการสร้างคอนเทนต์",
         secChangelog: "ประวัติการอัปเดต (CHANGELOG)",
-        secClassified: "แผนพัฒนาลับ (v1.0.1 – v1.0.5)",
+        secClassified: "แผนพัฒนาลับ (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 เปิดเผยสปอยล์อัปเดตถัดไป",
         spoilerHideBtn: "🔒 ซ่อนสปอยล์",
         secCredits: "เครดิตและแนวทางสำหรับครีเอเตอร์",
@@ -973,7 +1331,23 @@
         migMore: "...อ่านเพิ่มเติม",
         migLess: "...ย่อลง",
         migTitle: "ประกาศการย้ายเว็บไซต์ FIRZA HUB",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong> ได้ย้ายจากเว็บไซต์ Canva เดิม (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ไปยังโดเมนถาวรที่ <strong><code>https://firzaozft.github.io</code></strong> อย่างเป็นทางการแล้ว</p><p>ช่วยให้ลิงก์ดาวน์โหลดแอดออนทั้งหมดใช้งานได้ถาวร โหลดบนมือถือได้รวดเร็วขึ้น พร้อมแกลเลอรีและเสียงคลิกสไตล์ Minecraft</p>"
+        migBodyHtml: "<p><strong>FIRZA HUB</strong> ได้ย้ายจากเว็บไซต์ Canva เดิม (<code>httpsjaje.my.canva.site/firzaozft-hub</code>) ไปยังโดเมนถาวรที่ <strong><code>https://firzaozft.github.io</code></strong> อย่างเป็นทางการแล้ว</p><p>ช่วยให้ลิงก์ดาวน์โหลดแอดออนทั้งหมดใช้งานได้ถาวร โหลดบนมือถือได้รวดเร็วขึ้น พร้อมแกลเลอรีและเสียงคลิกสไตล์ Minecraft</p>",
+        secDonate: "สนับสนุน & โดเนท",
+        donateDesc: "สนับสนุน FirzaOZFT เพื่อสร้างแอดออน Minecraft Bedrock และวิดีโอฟรีต่อไป!",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "ต่างประเทศ / Global",
+        secSocial: "โซเชียลมีเดีย",
+        socialDesc: "ติดตาม FirzaOZFT (@firza.ozft) เพื่อดูพรีวิว มีม และอัปเดตล่าสุด",
+        secCommunity: "ชุมชน & แพลตฟอร์ม",
+        communityDesc: "เข้าร่วมช่องชุมชนและดูโปรเจกต์ทางการจาก FirzaOZFT",
+        lblWhatsappChannel: "WhatsApp Channel",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram Broadcast",
+        lblDiscordServer: "Discord Server",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "เข้าร่วม",
+        lblViewProjects: "ดูโปรเจกต์",
+        lblSoonTag: "เร็วๆ นี้"
       },
       ja: {
         selectLanguage: "言語を選択",
@@ -1006,12 +1380,17 @@
         secRequiredExp: "必須の試験的機能設定",
         secChooseVersion: "バージョンの選択",
         secKeyFeatures: "主な特徴",
+        tabV101Desc: "v1.0.1 (最新 — 戦闘)",
+        tabV100Desc: "v1.0.0 (クラシック — Vlog)",
+        secKnownIssues: "既知の問題",
+        secWarningV101: "戦闘モードに関する警告 (v1.0.1)",
+        filterAllVersions: "すべて",
         secHowToInstall: "インストール方法",
         secHowToUse: "使い方",
         secStructureSettings: "ストラクチャー内蔵設定",
         secRules: "カスタマイズ・動画利用ルール",
         secChangelog: "更新履歴 (CHANGELOG)",
-        secClassified: "極秘ロードマップ (v1.0.1 – v1.0.5)",
+        secClassified: "極秘ロードマップ (v1.0.2 – v1.0.5)",
         spoilerRevealBtn: "🔓 今後のアップデートネタバレを見る",
         spoilerHideBtn: "🔒 ネタバレを隠す",
         secCredits: "クレジット・ガイドライン",
@@ -1029,7 +1408,23 @@
         migMore: "...続きを読む",
         migLess: "...閉じる",
         migTitle: "FIRZA HUB サイト移転のお知らせ",
-        migBodyHtml: "<p><strong>FIRZA HUB</strong>は旧Canvaサイト（<code>httpsjaje.my.canva.site/firzaozft-hub</code>）から恒久ドメイン <strong><code>https://firzaozft.github.io</code></strong> へ正式に移転しました。</p><p>アカウント期限切れの心配なくすべてのアドオンリンクが永久に利用可能になり、スマホでの表示速度やギャラリー機能も大幅に向上しました。</p>"
+        migBodyHtml: "<p><strong>FIRZA HUB</strong>は旧Canvaサイト（<code>httpsjaje.my.canva.site/firzaozft-hub</code>）から恒久ドメイン <strong><code>https://firzaozft.github.io</code></strong> へ正式に移転しました。</p><p>アカウント期限切れの心配なくすべてのアドオンリンクが永久に利用可能になり、スマホでの表示速度やギャラリー機能も大幅に向上しました。</p>",
+        secDonate: "サポート＆寄付",
+        donateDesc: "無料のMinecraft Bedrockアドオンや動画制作を続けるため、FirzaOZFTを応援しよう！",
+        donateSaweriaSub: "ID • QRIS / E-Wallet",
+        donateKofiSub: "海外向け / Global",
+        secSocial: "ソーシャルメディア",
+        socialDesc: "最新アップデート、ミーム、制作情報はこちら（FirzaOZFT / @firza.ozft）。",
+        secCommunity: "コミュニティ＆プラットフォーム",
+        communityDesc: "コミュニティチャンネルへの参加＆FirzaOZFTの公式プロジェクトはこちら。",
+        lblWhatsappChannel: "WhatsApp チャンネル",
+        lblCurseforgeProfile: "CurseForge",
+        lblIgBroadcast: "Instagram ブロードキャスト",
+        lblDiscordServer: "Discord サーバー",
+        lblMcpedlProfile: "MCPEDL",
+        lblJoinChannel: "参加する",
+        lblViewProjects: "プロジェクト",
+        lblSoonTag: "準備中"
       }
     };
 
@@ -1038,15 +1433,140 @@
        ========================================================================= */
     const MY_DADDIH_L10N = {
       en: {
-        subtitle: "Bapak Aing (KDM) Parody Add-on • Sequential Vlogs & Dynamic Subtitles",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        subtitle: "Bapak Aing (KDM) Parody Add-on • Vlog Mode, Combat Mode, Buzzer Squad & Dynamic Subtitles",
+        dlLabels: [
+          "DOWNLOAD V1.0.1 (MEDIAFIRE) — LATEST (COMBAT & BUZZER #1)",
+          "DOWNLOAD V1.0.0 (MEDIAFIRE) — CLASSIC / VLOG ONLY"
+        ],
         about: [
           "Bring the viral Sundanese comedy parody <strong>Bapak Aing (KDM)</strong> (" + c("fz:kdm") + ", permanent nameplate " + c("\"My Daddih\"") + ") straight into your Minecraft Bedrock world!",
-          "Designed for comedy content, survival worlds, and hilarious stream moments, this add-on features villager-style daily AI (" + c("minecraft:dweller") + "), 20 custom " + c(".ogg") + " voice clips, sequential flipbook vlog sessions, millisecond-accurate Actionbar subtitles within a 24-block radius, and a full Sundanese Easter egg in " + c("en_US.lang") + ".",
+          "Keep enjoying the classic <strong>v1.0.0</strong> village dweller AI (" + c("minecraft:dweller") + "), 20 custom " + c(".ogg") + " voice clips, sequential flipbook vlog sessions, millisecond-accurate Actionbar subtitles, and full Sundanese Easter egg in " + c("en_US.lang") + " — now expanded in <strong>v1.0.1</strong> with a full <strong>Combat Mode (no melee)</strong>, <strong>Buzzer #1 (Mas-mas Kaos Macan Putih)</strong>, the peaceful <strong>Hapunten</strong> button, Warden-style death sequence, <strong>Kaos KDM</strong> armor drop, and light Actionbar subtitle filtering!",
           "Tested and running smoothly on <strong>Minecraft Bedrock 1.26.70</strong> (also compatible with <strong>1.21+</strong>)."
         ],
-        expWarning: "IMPORTANT: Before loading your world, you MUST turn ON " + c("Beta APIs") + " under World Settings &gt; Experiments. If you leave it off, millisecond " + c("atMs") + " Actionbar subtitles, 24-block proximity filtering, flipbook screen particles (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), and automatic " + c("fz:tongsis_hp") + " drops will not work.",
-        features: [
+        expWarning: "IMPORTANT: Before loading your world, you MUST turn ON " + c("Beta APIs") + " under World Settings &gt; Experiments. If you leave it off, millisecond " + c("atMs") + " Actionbar subtitles, 24-block proximity filtering, flipbook screen particles (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), automatic " + c("fz:tongsis_hp") + " drops, combat mode, the buzzer summon system, and the " + c("Hapunten") + " interaction button will not work.",
+        v101: {
+          intro: {
+            media: "mydaddih13",
+            preferGif: true,
+            text: "In the <strong>v1.0.1</strong> update, Bapak Aing (KDM) isn't just for casual vlogging anymore — he now packs a full <strong>Combat Mode</strong> if you dare provoke him in Survival! Hit KDM once, the fog turns crimson red, lightning strikes, and Buzzer #1 (<em>Mas-mas Kaos Macan Putih</em>) erupts from underground to defend him. Don't worry — if you regret it, the <strong>Hapunten</strong> button lets you apologize!"
+          },
+          warningBox: {
+            media: "mydaddih14",
+            preferGif: false,
+            text: "<strong>COMBAT MODE WARNING (v1.0.1):</strong> While KDM is enraged, arena lightning strikes (" + c("lightning_bolt") + ") can still ignite flammable blocks (wood, leaves, wool). Fight in an open or stone arena, or disable <em>Fire Spreads</em> before spawning KDM near your Survival base!"
+          },
+          features: [
+            {
+              title: "1. KDM Combat Mode (No Melee) & Visual Effects",
+              blocks: [
+                {
+                  media: "mydaddih15",
+                  preferGif: true,
+                  paragraphs: [
+                    "KDM has no melee attack — hit him in Survival (sword or bow) or let cross-add-on " + c("zeus_petir") + " attack him to cancel idle/vlog, reveal the purple <strong>Boss Bar (" + c("My Daddih") + ")</strong>, and trigger casting (" + c("summon_buzzer") + ") &amp; enraged run (" + c("angry_walk") + ") animations.",
+                    "Features crimson red combat fog, arena lightning bolts, and custom particles: " + c("fz:kdm_endrod_tangan") + " (low-shutter white star trail on both hands) &amp; " + c("fz:kdm_enchant_masuk") + " (enchantment letter ring pulled inward), plus dark smoke, angry aura, and " + c("sculk_soul") + "."
+                  ]
+                },
+                {
+                  media: "mydaddih16",
+                  preferGif: false,
+                  paragraphs: [
+                    "Combat voicelines &amp; Actionbar subtitles: " + c("\"Kuciyose! Ultras KDM!\"") + ", " + c("\"Nyerah we maneh!\"") + ", " + c("\"Aing mah euweuh tandinganna!\"") + ", " + c("\"RAAAWWWRR AING MAUNG!!\"") + ", and " + c("\"Dasar henteu boga adab!\"") + ".",
+                    "<em>Note: Rain is not triggered by combat mode — it's purely Minecraft's natural weather cycle.</em>"
+                  ]
+                }
+              ]
+            },
+            {
+              title: "2. Buzzer #1 — Mas-mas Kaos Macan Putih (Ultras KDM)",
+              blocks: [
+                {
+                  media: "mydaddih17",
+                  preferGif: false,
+                  paragraphs: [
+                    "Every summon spawns <strong>2 mobs</strong> rising from underground to defend KDM. Wearing a black shirt with the KDM + White Tiger graphic and permanent random Sundanese nameplates (<em>Eman, Entis, Tatang, Dadang, Cecep, Dani, Ade, Iwan, Endang, Yayan, Udin, Ohang, Dedi, Asep, Ujang, Jajang, Komar</em>)."
+                  ]
+                },
+                {
+                  media: "mydaddih18",
+                  preferGif: true,
+                  paragraphs: [
+                    "Ranged stone throwers leaving a bright purple trail (" + c("fz:buzzer_purple_trail") + ") with Sundanese voice lines (including <em>\"Kunaon maneh sakitu bencina ka KDM\"</em>).",
+                    "Temporary summons — automatically burrow/despawn when their duration expires or when KDM is defeated."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "3. Peaceful Interaction — Hapunten Button",
+              blocks: [
+                {
+                  media: "mydaddih19",
+                  preferGif: false,
+                  paragraphs: [
+                    "Overwhelmed by buzzers? Approach KDM mid-fight and press the " + c("Hapunten") + " interaction button above the hotbar."
+                  ]
+                },
+                {
+                  media: "mydaddih20",
+                  preferGif: true,
+                  paragraphs: [
+                    "Triggers the " + c("calm_down") + " pose, green " + c("villager_happy") + " particles, clears Boss Bar &amp; red fog, and plays 3 green lines: <strong>1.</strong> " + c("\"Kali ini saya maafin.\"") + " <strong>2.</strong> " + c("\"Tapi kalau diulangi lagi,\"") + " <strong>3.</strong> " + c("\"saya gak main-main dengan Anda.\"")
+                  ]
+                }
+              ]
+            },
+            {
+              title: "4. Multi-Stage Death Sequence & Safe Void",
+              blocks: [
+                {
+                  media: "mydaddih21",
+                  preferGif: true,
+                  paragraphs: [
+                    "When KDM's HP reaches zero, he floats upward, spins upside down with camera shake, " + c("mob.warden.dig") + " audio, gold/purple rings, and gold-white particle bursts before sinking underground alongside all remaining buzzers and dropping XP.",
+                    "Safe void boundary (" + c("y <= -67") + ") ensures clean despawn &amp; audio playback without errors if knocked below the world floor."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "5. New Armor Drop — Kaos KDM (" + c("fz:kaos_kdm_macan_kebalik") + ")",
+              blocks: [
+                {
+                  media: "mydaddih22",
+                  preferGif: false,
+                  paragraphs: [
+                    "Defeating <em>Mas-mas Kaos Macan Putih</em> can drop the new <strong>Kaos KDM</strong> Chestplate (drop rate boosted in " + c("v1.0.1") + "). Clean inventory icon and wearable F5 appearance."
+                  ]
+                },
+                {
+                  media: "mydaddih23",
+                  preferGif: true,
+                  paragraphs: [
+                    "Perform " + c("crouch-hold") + " (sneak + hold) while holding the shirt to flip it inside-out with weaving audio and green Actionbar text " + c("Kaos Dibalik") + "."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "6. Light Subtitle Filter (Social-Media Safe)",
+              blocks: [
+                {
+                  media: "mydaddih24",
+                  preferGif: false,
+                  paragraphs: [
+                    "For TikTok, IG Reels, and YouTube Shorts creators, " + c("v1.0.1") + " applies light text filtering on Actionbar subtitles (" + c("meme (g)") + ", " + c("capcut") + ", " + c("p4gi (na)") + ") to stay friendly with platform recommendation filters — original audio remains completely uncut."
+                  ]
+                }
+              ]
+            }
+          ],
+          knownIssues: [
+            "Combat lightning strikes can still ignite flammable blocks such as wood, leaves, and wool (see the warning box above).",
+            "When 6+ buzzers are active at once, Sundanese voice clips may overlap loudly, and already-playing clips can continue briefly after pressing " + c("Hapunten") + "."
+          ]
+        },
+        featuresV100: [
           {
             title: "1. Core Entity: Bapak Aing / KDM (" + c("fz:kdm") + ") & Village Dweller AI",
             blocks: [
@@ -1101,13 +1621,49 @@
           }
         ],
         installSteps: [
-          "Download the " + c(".mcaddon") + " file from the Direct Download section above.",
+          "Download either the latest " + c("v1.0.1") + " (Combat &amp; Buzzer #1) or classic " + c("v1.0.0") + " (Vlog Only) " + c(".mcaddon") + " file from the Direct Download section above.",
           "Open the downloaded " + c(".mcaddon") + " file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.26.70 / 1.21+.",
           "Create or edit a world, activate both packs, and turn ON " + c("Beta APIs") + " under Experiments.",
-          "Spawn KDM using the Spawn Egg or command " + cmdCopy("/summon fz:kdm") + ", pick up the dropped " + c("fz:tongsis_hp") + ", and interact (" + c("\"Ngevlog\"") + ") to start filming!"
+          "Spawn KDM using the Spawn Egg or command " + cmdCopy("/summon fz:kdm") + ", pick up the dropped " + c("fz:tongsis_hp") + ", and interact (" + c("\"Ngevlog\"") + ") to start filming!",
+          "(v1.0.1) Hit KDM in Survival to trigger Combat Mode &amp; Buzzer #1, or approach him mid-fight and press " + c("Hapunten") + " to calm him down."
         ],
         changelog: [
           {
+            verKey: "v101",
+            version: "[1.0.1] - Combat Mode, Buzzer #1 & Subtitle Safe-Filter",
+            groups: [
+              {
+                label: "New",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Combat Mode for " + c("fz:kdm") + " (no melee), purple Boss Bar, red combat fog + lightning strikes, and custom particles " + c("fz:kdm_endrod_tangan") + " &amp; " + c("fz:kdm_enchant_masuk") + ".",
+                  "Peaceful " + c("Hapunten") + " interaction button (" + c("calm_down") + " pose, green " + c("villager_happy") + " particles, 3 green apology response lines).",
+                  "Multi-stage Warden-style death sequence (" + c("mob.warden.dig") + ", upside-down spin, gold-white particle burst, buzzer despawn).",
+                  "Buzzer #1 — <strong>Mas-mas Kaos Macan Putih</strong> (2 mobs per summon, random Sundanese nameplates, ranged stones with " + c("fz:buzzer_purple_trail") + ", auto-despawn).",
+                  "New armor drop " + c("fz:kaos_kdm_macan_kebalik") + " (" + c("crouch-hold") + " to flip → green Actionbar " + c("Kaos Dibalik") + ")."
+                ]
+              },
+              {
+                label: "Fixed & Changed",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "Light Actionbar subtitle filter (" + c("meme (g)") + ", " + c("capcut") + ", " + c("p4gi (na)") + ") for social-media friendliness without cutting audio.",
+                  "Safe void boundary handling (" + c("y <= -67") + ") so death despawn &amp; Warden audio run cleanly below the world floor.",
+                  "Boosted drop rate for " + c("fz:kaos_kdm_macan_kebalik") + " from Mas-mas Kaos Macan Putih."
+                ]
+              },
+              {
+                label: "Known Issues",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Combat lightning strikes can still ignite flammable blocks (wood, leaves, wool).",
+                  "Overlapping Sundanese voice lines when 6+ buzzers are active; playing audio clips may finish briefly after pressing " + c("Hapunten") + "."
+                ]
+              }
+            ]
+          },
+          {
+            verKey: "v100",
             version: "[1.0.0] - My Daddih: King of Content (Initial Release)",
             groups: [
               {
@@ -1153,37 +1709,166 @@
             ]
           }
         ],
-        spoilerIntro: "Confidential development blueprint for " + c("fz:kdm") + ". Peek into what is coming in future updates:",
+        spoilerIntro: "Confidential development blueprint for " + c("fz:kdm") + " (<strong>v1.0.2 – v1.0.5</strong>). Buzzer #1 is officially live in <strong>v1.0.1</strong> — peek at what's coming next:",
         spoilers: [
           {
-            badge: "⚠️ Protocol: " + c("kdm_gub") + " Buzzer Summon (v1.0.1 – v1.0.4)",
-            text: "Attacking KDM in Survival triggers Combat Mode and Warden-style underground summoning of <strong>5 defender buzzers</strong>: <strong>Mas-mas Kaos Macan Putih</strong>, <strong>Bapak-bapak Gendut</strong>, <strong>Emak-emak TKW</strong>, <strong>Bocah Pesantren</strong>, and <strong>Bapak-bapak Judol</strong> (emissive glowing phone screen)."
+            badge: "✅ Released in v1.0.1 — Buzzer #1: Mas-mas Kaos Macan Putih",
+            text: "Officially live with random Sundanese nameplates, ranged stones trailing " + c("fz:buzzer_purple_trail") + ", and the flippable " + c("fz:kaos_kdm_macan_kebalik") + " chestplate drop."
           },
           {
-            badge: "🚨 Low HP Ulti & Fatal Consequence (v1.0.5)",
-            text: "Low HP triggers an ultimate skill, and defeating KDM traps the attacker in Cobwebs (" + c("keep") + "), triggers the " + c("PRITTT!") + " whistle, military encirclement, and screen warning: " + c("\"Anda dimasukin ke barak\"") + "."
+            badge: "⏭️ Next Target v1.0.2 — Buzzer #2: Bapak-bapak Gendut",
+            text: "Melee defender swinging a fishing rod with light damage, dropping the collectible <strong>Kopi Sachet</strong> item."
           },
           {
-            badge: "📦 Upcoming Loot & Crossover Signal",
-            text: "New loot & armor (<strong>Koper Transferan Pamajikan</strong> spawning " + c("5× Gold Block") + ", <strong>Kopi Sachet</strong>, <strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>) and cross-add-on signal targeting " + c("zeus_petir") + "."
+            badge: "⚠️ Protocol: " + c("kdm_gub") + " (v1.0.3 – v1.0.4)",
+            text: "<strong>Emak-emak TKW</strong> (Splash Potion of Healing support + <strong>Koper Transferan Pamajikan</strong> spawning " + c("5× Gold Block") + "), <strong>Bocah Pesantren</strong> (fast baby-scale swarm), and <strong>Bapak-bapak Judol</strong> (glowing " + c("entity_emissive_alpha") + " phone projectile that shatters or slams on Elytra escape)."
+          },
+          {
+            badge: "🚨 Low HP Ulti, Death Passive & Armor Set (v1.0.5)",
+            text: "Spawns all 5 buzzers at low HP; death traps the attacker in Cobwebs (" + c("keep") + "), triggers the " + c("PRITTT!") + " whistle, military encirclement, screen warning " + c("\"Anda dimasukin ke barak\"") + ", full armor set (<strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>), and cross-add-on " + c("zeus_petir") + " hook."
           }
         ],
         credits: [
-          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
+          "Created by FirzaOZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
           "Parody Note: Fictional comedy parody add-on inspired by viral Sundanese/Indonesian internet memes.",
-          "For Content Creators & Streamers: Free to showcase in your videos and livestreams—just credit Firza OZFT, tag @firza.ozft, and link back to https://firzaozft.github.io/#home. Do not re-upload or create direct mirror links."
+          "For Content Creators & Streamers: Free to showcase in your videos and livestreams—just credit FirzaOZFT, tag @firza.ozft, and link back to https://firzaozft.github.io/#home. Do not re-upload or create direct mirror links."
         ]
       },
       id: {
-        subtitle: "Add-on Parodi Bapak Aing (KDM) • Vlog Berurutan & Subtitle Dinamis",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
+        subtitle: "Add-on Parodi Bapak Aing (KDM) • Mode Vlog, Mode Kombat, Pasukan Buzzer & Subtitle Dinamis",
+        dlLabels: [
+          "DOWNLOAD V1.0.1 (MEDIAFIRE) — TERBARU (COMBAT & BUZZER #1)",
+          "DOWNLOAD V1.0.0 (MEDIAFIRE) — SANTAI / VLOG ONLY"
+        ],
         about: [
           "Hadirkan parodi komedi Sunda viral <strong>Bapak Aing (KDM)</strong> (" + c("fz:kdm") + ", nameplate permanen " + c("\"My Daddih\"") + ") langsung ke dalam dunia Minecraft Bedrock kamu!",
-          "Dirancang untuk konten komedi, dunia survival, dan momen livestream kocak, add-on ini menghadirkan AI harian ala warga desa (" + c("minecraft:dweller") + "), 20 klip suara " + c(".ogg") + " kustom, sesi vlog flipbook berurutan, subtitle dinamis di Actionbar dalam radius 24 blok dengan akurasi milidetik, serta Easter egg Bahasa Sunda penuh pada " + c("en_US.lang") + ".",
+          "Tetap nikmati pengalaman klasik <strong>v1.0.0</strong> (AI harian ala warga desa " + c("minecraft:dweller") + ", 20 klip suara " + c(".ogg") + ", vlog flipbook berurutan, subtitle dinamis Actionbar, dan Easter egg Bahasa Sunda di " + c("en_US.lang") + ") — kini diperluas di <strong>v1.0.1</strong> dengan <strong>Mode Kombat (no melee)</strong>, <strong>Buzzer #1 (Mas-mas Kaos Macan Putih)</strong>, tombol damai <strong>Hapunten</strong>, animasi kematian ala Warden, armor drop <strong>Kaos KDM</strong>, dan sensor ringan subtitle Actionbar!",
           "Sudah diuji dan berjalan mulus di <strong>Minecraft Bedrock 1.26.70</strong> (juga kompatibel dengan <strong>1.21+</strong>)."
         ],
-        expWarning: "PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, subtitle Actionbar milidetik (" + c("atMs") + "), filter jarak 24 blok, partikel layar vlog (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), dan auto-drop " + c("fz:tongsis_hp") + " tidak akan berfungsi.",
-        features: [
+        expWarning: "PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, subtitle Actionbar milidetik (" + c("atMs") + "), filter jarak 24 blok, partikel layar vlog (" + c("fz:vlog_screen_1") + " &amp; " + c("fz:vlog_screen_2") + "), auto-drop " + c("fz:tongsis_hp") + ", mode kombat, sistem summon buzzer, dan tombol interaksi " + c("Hapunten") + " tidak akan berfungsi.",
+        v101: {
+          intro: {
+            media: "mydaddih13",
+            preferGif: true,
+            text: "Di update <strong>v1.0.1</strong>, Bapak Aing (KDM) nggak cuma bisa diajak ngevlog santai — sekarang dia punya <strong>Mode Kombat penuh</strong> kalau kamu berani mengganggu di mode Survival! Serang KDM sekali, langit berubah merah, petir menyambar, dan pasukan Buzzer #1 (<em>Mas-mas Kaos Macan Putih</em>) langsung muncul dari bawah tanah buat membela KDM. Tenang, kalau nyesel masih ada tombol <strong>Hapunten</strong> untuk minta maaf!"
+          },
+          warningBox: {
+            media: "mydaddih14",
+            preferGif: false,
+            text: "<strong>PERINGATAN MODE KOMBAT (v1.0.1):</strong> Saat KDM marah, sambaran petir (" + c("lightning_bolt") + ") yang muncul di area pertarungan masih bisa menyulut api pada blok yang mudah terbakar (kayu, daun, wol). Disarankan bertarung di arena batu/terbuka atau matikan pengaturan <em>Fire Spreads</em> sebelum spawn KDM di dekat markas Survival kamu!"
+          },
+          features: [
+            {
+              title: "1. Mode Kombat KDM (No Melee) & Efek Visual Tempur",
+              blocks: [
+                {
+                  media: "mydaddih15",
+                  preferGif: true,
+                  paragraphs: [
+                    "KDM tetap tidak menyerang dengan tangan kosong (no melee) — begitu dipukul di mode Survival (pedang maupun panah) atau diserang mob lintas add-on (" + c("zeus_petir") + "), KDM langsung membatalkan idle/vlog, memunculkan <strong>Boss Bar ungu (" + c("My Daddih") + ")</strong>, lalu masuk animasi casting (" + c("summon_buzzer") + ") dan lari ngamuk (" + c("angry_walk") + ").",
+                    "Suasana berubah gelap hingga merah darah pekat (<em>combat fog</em>) disertai sambaran petir di arena, plus efek partikel khusus: " + c("fz:kdm_endrod_tangan") + " (jejak bintang putih efek <em>low shutter</em> di kedua tangan) &amp; " + c("fz:kdm_enchant_masuk") + " (cincin huruf enchantment tersedot ke badan), asap gelap, aura marah, dan " + c("sculk_soul") + "."
+                  ]
+                },
+                {
+                  media: "mydaddih16",
+                  preferGif: false,
+                  paragraphs: [
+                    "Voiceline &amp; subtitle tempur di atas hotbar: " + c("\"Kuciyose! Ultras KDM!\"") + ", " + c("\"Nyerah we maneh!\"") + ", " + c("\"Aing mah euweuh tandinganna!\"") + ", " + c("\"RAAAWWWRR AING MAUNG!!\"") + ", dan " + c("\"Dasar henteu boga adab!\"") + ".",
+                    "<em>Catatan: Hujan tidak dipicu oleh mode kombat — jika turun hujan saat bermain, itu murni siklus cuaca alami Minecraft.</em>"
+                  ]
+                }
+              ]
+            },
+            {
+              title: "2. Buzzer #1 — Mas-mas Kaos Macan Putih (Ultras KDM)",
+              blocks: [
+                {
+                  media: "mydaddih17",
+                  preferGif: false,
+                  paragraphs: [
+                    "Setiap kali KDM melakukan summon, <strong>2 mob</strong> Mas-mas Kaos Macan Putih langsung keluar dari bawah tanah untuk membela junjungannya. Memakai kaos hitam bergambar KDM + Macan Putih dengan nameplate permanen nama acak khas Sunda (<em>Eman, Entis, Tatang, Dadang, Cecep, Dani, Ade, Iwan, Endang, Yayan, Udin, Ohang, Dedi, Asep, Ujang, Jajang, Komar</em>)."
+                  ]
+                },
+                {
+                  media: "mydaddih18",
+                  preferGif: true,
+                  paragraphs: [
+                    "Serangan jarak jauh melempar batu berjejak partikel ungu terang (" + c("fz:buzzer_purple_trail") + ") sambil melontarkan audio teriakan Sunda khas (termasuk <em>\"Kunaon maneh sakitu bencina ka KDM\"</em>).",
+                    "Bersifat sementara — seluruh buzzer otomatis menghilang kembali ke tanah saat durasi aktifnya habis atau begitu KDM berhasil dikalahkan."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "3. Interaksi Damai — Tombol Hapunten",
+              blocks: [
+                {
+                  media: "mydaddih19",
+                  preferGif: false,
+                  paragraphs: [
+                    "Nggak kuat dikeroyok buzzer? Cukup dekati KDM di tengah pertarungan lalu tekan tombol interaksi " + c("Hapunten") + " di atas hotbar."
+                  ]
+                },
+                {
+                  media: "mydaddih20",
+                  preferGif: true,
+                  paragraphs: [
+                    "KDM langsung kembali ke pose normal (" + c("calm_down") + "), memunculkan partikel hijau (" + c("villager_happy") + "), menghapus Boss Bar &amp; fog merah, serta mengucapkan 3 baris pesan penutup hijau: <strong>1.</strong> " + c("\"Kali ini saya maafin.\"") + " <strong>2.</strong> " + c("\"Tapi kalau diulangi lagi,\"") + " <strong>3.</strong> " + c("\"saya gak main-main dengan Anda.\"")
+                  ]
+                }
+              ]
+            },
+            {
+              title: "4. Animasi Kematian Multi-Tahap & Safe Void",
+              blocks: [
+                {
+                  media: "mydaddih21",
+                  preferGif: true,
+                  paragraphs: [
+                    "Saat HP KDM habis, ia terangkat ke udara, berputar terbalik, disertai camera shake, suara gali Warden (" + c("mob.warden.dig") + "), cincin emas/ungu, dan ledakan partikel emas-putih sebelum tenggelam masuk ke tanah bersama seluruh buzzer yang tersisa sambil menjatuhkan XP.",
+                    "Perbaikan jatuh ke void (" + c("y <= -67") + "): jika KDM terpental melewati dasar dunia, proses tenggelam dan audio Warden tetap berjalan aman tanpa error."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "5. Drop Armor Baru — Kaos KDM (" + c("fz:kaos_kdm_macan_kebalik") + ")",
+              blocks: [
+                {
+                  media: "mydaddih22",
+                  preferGif: false,
+                  paragraphs: [
+                    "Mengalahkan <em>Mas-mas Kaos Macan Putih</em> berpeluang menjatuhkan armor Chestplate baru: <strong>Kaos KDM</strong> (peluang drop ditingkatkan di " + c("v1.0.1") + "). Tampilan ikon bersih di hotbar/inventory maupun saat dipakai pemain (F5)."
+                  ]
+                },
+                {
+                  media: "mydaddih23",
+                  preferGif: true,
+                  paragraphs: [
+                    "Lakukan " + c("crouch-hold") + " (jongkok + tahan) saat memegang kaos untuk membaliknya, lengkap dengan efek suara tenun dan tulisan Actionbar hijau " + c("Kaos Dibalik") + "."
+                  ]
+                }
+              ]
+            },
+            {
+              title: "6. Sensor Ringan Subtitle Actionbar (Aman Konten Sosmed)",
+              blocks: [
+                {
+                  media: "mydaddih24",
+                  preferGif: false,
+                  paragraphs: [
+                    "Untuk para kreator TikTok, IG Reels, dan YouTube Shorts, teks subtitle Actionbar di " + c("v1.0.1") + " mendapat sensor ringan (" + c("meme (g)") + ", " + c("capcut") + ", " + c("p4gi (na)") + ") agar lebih aman dari filter rekomendasi platform — audio aslinya tetap utuh tanpa dipotong."
+                  ]
+                }
+              ]
+            }
+          ],
+          knownIssues: [
+            "Sambaran petir kombat masih dapat membakar blok mudah terbakar seperti kayu, daun, dan wol (lihat kotak peringatan di atas).",
+            "Saat 6+ buzzer aktif bersamaan, audio teriakan Sunda bisa saling bertumpuk cukup ramai dan audio yang sudah terlanjur diputar dapat berlanjut sesaat setelah tombol " + c("Hapunten") + " ditekan."
+          ]
+        },
+        featuresV100: [
           {
             title: "1. Entitas Utama: Bapak Aing / KDM (" + c("fz:kdm") + ") & AI Harian",
             blocks: [
@@ -1238,13 +1923,49 @@
           }
         ],
         installSteps: [
-          "Unduh file " + c(".mcaddon") + " dari bagian Direct Download di atas.",
+          "Unduh file " + c(".mcaddon") + " versi terbaru " + c("v1.0.1") + " (Combat &amp; Buzzer #1) atau klasik " + c("v1.0.0") + " (Vlog Only) dari bagian Direct Download di atas.",
           "Buka file " + c(".mcaddon") + " hasil unduhan untuk mengimpor Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.26.70 / 1.21+.",
           "Buat atau edit dunia, aktifkan kedua pack tersebut, lalu aktifkan " + c("Beta APIs") + " di menu Experiments.",
-          "Spawn KDM menggunakan Spawn Egg atau perintah " + cmdCopy("/summon fz:kdm") + ", ambil " + c("fz:tongsis_hp") + " yang jatuh, lalu klik tombol " + c("\"Ngevlog\"") + " untuk mulai ngonten!"
+          "Spawn KDM menggunakan Spawn Egg atau perintah " + cmdCopy("/summon fz:kdm") + ", ambil " + c("fz:tongsis_hp") + " yang jatuh, lalu klik tombol " + c("\"Ngevlog\"") + " untuk mulai ngonten!",
+          "(v1.0.1) Pukul KDM di mode Survival untuk memicu Mode Kombat &amp; Buzzer #1, atau dekati lalu tekan tombol " + c("Hapunten") + " untuk menenangkannya."
         ],
         changelog: [
           {
+            verKey: "v101",
+            version: "[1.0.1] - Combat Mode, Buzzer #1 & Subtitle Safe-Filter",
+            groups: [
+              {
+                label: "Baru",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Mode kombat " + c("fz:kdm") + " (no melee), Boss Bar ungu, red combat fog + sambaran petir, serta partikel " + c("fz:kdm_endrod_tangan") + " &amp; " + c("fz:kdm_enchant_masuk") + ".",
+                  "Tombol damai " + c("Hapunten") + " (animasi " + c("calm_down") + ", partikel hijau " + c("villager_happy") + ", 3 baris pesan maaf hijau).",
+                  "Animasi kematian multi-tahap ala Warden (" + c("mob.warden.dig") + ", berputar terbalik, ledakan partikel emas-putih, buzzer ikut despawn).",
+                  "Mob Buzzer #1 — <strong>Mas-mas Kaos Macan Putih</strong> (2 mob/summon, nameplate acak Sunda, lempar batu " + c("fz:buzzer_purple_trail") + ", auto-despawn).",
+                  "Armor drop baru " + c("fz:kaos_kdm_macan_kebalik") + " (" + c("crouch-hold") + " → tulisan hijau Actionbar " + c("Kaos Dibalik") + ")."
+                ]
+              },
+              {
+                label: "Perbaikan & Pembaruan",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "Sensor ringan subtitle Actionbar (" + c("meme (g)") + ", " + c("capcut") + ", " + c("p4gi (na)") + ") agar aman untuk konten sosmed tanpa memotong audio.",
+                  "Penanganan batas jatuh ke void (" + c("y <= -67") + ") agar proses tenggelam dan audio Warden tetap aman tanpa error.",
+                  "Peningkatan peluang drop " + c("fz:kaos_kdm_macan_kebalik") + " dari Mas-mas Kaos Macan Putih."
+                ]
+              },
+              {
+                label: "Known Issues",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Sambaran petir masih dapat menyulut api pada blok mudah terbakar (kayu, daun, wol).",
+                  "Tumpukan audio saat 6+ buzzer aktif bersamaan dan sisa audio sesaat setelah tombol " + c("Hapunten") + " ditekan."
+                ]
+              }
+            ]
+          },
+          {
+            verKey: "v100",
             version: "[1.0.0] - My Daddih: King of Content (Rilis Perdana)",
             groups: [
               {
@@ -1290,25 +2011,29 @@
             ]
           }
         ],
-        spoilerIntro: "Blueprint rahasia pengembangan " + c("fz:kdm") + ". Intip bocoran fitur gila yang bakal hadir di update berikutnya:",
+        spoilerIntro: "Blueprint rahasia pengembangan " + c("fz:kdm") + " (<strong>v1.0.2 – v1.0.5</strong>). Buzzer #1 sudah resmi rilis di <strong>v1.0.1</strong> — intip bocoran berikutnya:",
         spoilers: [
           {
-            badge: "⚠️ Protocol: " + c("kdm_gub") + " Buzzer Summon (v1.0.1 – v1.0.4)",
-            text: "Menyerang KDM di mode Survival akan memicu Mode Kombat dan animasi summon dari bawah tanah ala Warden yang memanggil <strong>5 pasukan buzzer pembela</strong>: <strong>Mas-mas Kaos Macan Putih</strong>, <strong>Bapak-bapak Gendut</strong>, <strong>Emak-emak TKW</strong>, <strong>Bocah Pesantren</strong>, dan <strong>Bapak-bapak Judol</strong> (layar HP menyala terang dalam gelap)."
+            badge: "✅ Rilis v1.0.1 — Buzzer #1: Mas-mas Kaos Macan Putih",
+            text: "Sudah aktif resmi dengan nameplate acak Sunda, lemparan batu jejak " + c("fz:buzzer_purple_trail") + ", serta drop chestplate " + c("fz:kaos_kdm_macan_kebalik") + " yang bisa dibalik."
           },
           {
-            badge: "🚨 Low HP Ulti & Fatal Consequence (v1.0.5)",
-            text: "Saat HP sekarat memicu skill ulti, dan mengalahkan KDM menjebak penyerang dengan Cobweb (" + c("keep") + "), memutar suara peluit " + c("PRITTT!") + ", memunculkan kepungan militer, dan peringatan layar: " + c("\"Anda dimasukin ke barak\"") + "."
+            badge: "⏭️ Target v1.0.2 — Buzzer #2: Bapak-bapak Gendut",
+            text: "Pembela melee dengan senjata pancingan (damage ringan) dan loot drop item koleksi <strong>Kopi Sachet</strong>."
           },
           {
-            badge: "📦 Upcoming Loot & Crossover Signal",
-            text: "Loot & armor baru (<strong>Koper Transferan Pamajikan</strong> memunculkan " + c("5× Gold Block") + ", <strong>Kopi Sachet</strong>, <strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>) serta sinyal lintas add-on menuju " + c("zeus_petir") + "."
+            badge: "⚠️ Protocol: " + c("kdm_gub") + " (v1.0.3 – v1.0.4)",
+            text: "<strong>Emak-emak TKW</strong> (support Splash Potion of Healing + <strong>Koper Transferan Pamajikan</strong> memunculkan " + c("5× Gold Block") + "), <strong>Bocah Pesantren</strong> (skala kecil lari cepat), dan <strong>Bapak-bapak Judol</strong> (proyektil HP layar menyala " + c("entity_emissive_alpha") + " yang pecah atau dibanting saat target kabur pakai Elytra)."
+          },
+          {
+            badge: "🚨 Low HP Ulti, Death Passive & Armor Set (v1.0.5)",
+            text: "Memanggil kelima buzzer sekaligus saat HP sekarat; kematian menjebak penyerang dengan Cobweb (" + c("keep") + "), suara peluit " + c("PRITTT!") + ", kepungan militer, peringatan layar " + c("\"Anda dimasukin ke barak\"") + ", set armor lengkap (<strong>Peci</strong>, <strong>Kutang</strong>, <strong>Sarung</strong>), dan integrasi lintas add-on " + c("zeus_petir") + "."
           }
         ],
         credits: [
-          "Dibuat oleh Firza OZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
+          "Dibuat oleh FirzaOZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
           "Catatan Parodi: Add-on parodi komedi fiktif yang terinspirasi dari meme internet Sunda/Indonesia yang viral.",
-          "Untuk Konten Kreator & Streamer: Bebas digunakan untuk video maupun live stream—cukup cantumkan kredit Firza OZFT, tag @firza.ozft, dan sertakan link ke https://firzaozft.github.io/#home. Dilarang mengunggah ulang atau membuat link mirror langsung."
+          "Untuk Konten Kreator & Streamer: Bebas digunakan untuk video maupun live stream—cukup cantumkan kredit FirzaOZFT, tag @firza.ozft, dan sertakan link ke https://firzaozft.github.io/#home. Dilarang mengunggah ulang atau membuat link mirror langsung."
         ]
       }
     };
@@ -1489,10 +2214,10 @@
           }
         ],
         credits: [
-          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
+          "Created by FirzaOZFT (Instagram: @firza.ozft | Official Hub: https://firzaozft.github.io/#home).",
           "Parody Note: \"Mas Rian\" is a purely fictional parody nickname created by the Indonesian meme community, not the real name of the original cosplayer.",
-          "Base Texture Credit: Base Elphaba outfit texture adapted from Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) with custom facial edits, 3D hat model, Green Apple & Christmas Gift items, animations, voice recordings, and scripts by Firza OZFT.",
-          "For Content Creators & Streamers: You are free to showcase this add-on or use it to prank friends in your videos and streams. Just credit Firza OZFT, tag @firza.ozft, and link back to this official CurseForge page. Do not re-upload or create direct mirror download links."
+          "Base Texture Credit: Base Elphaba outfit texture adapted from Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) with custom facial edits, 3D hat model, Green Apple & Christmas Gift items, animations, voice recordings, and scripts by FirzaOZFT.",
+          "For Content Creators & Streamers: You are free to showcase this add-on or use it to prank friends in your videos and streams. Just credit FirzaOZFT, tag @firza.ozft, and link back to this official CurseForge page. Do not re-upload or create direct mirror download links."
         ]
       },
       id: {
@@ -1670,10 +2395,10 @@
           }
         ],
         credits: [
-          "Dibuat oleh Firza OZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
+          "Dibuat oleh FirzaOZFT (Instagram: @firza.ozft | Hub Resmi: https://firzaozft.github.io/#home).",
           "Catatan Parodi: \"Mas Rian\" adalah nama panggilan parodi fiktif buatan komunitas meme Indonesia, bukan nama asli cosplayer aslinya.",
-          "Kredit Tekstur Dasar: Tekstur dasar kostum Elphaba diadaptasi dari Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) dengan edit wajah kustom, model topi 3D, item Green Apple & Christmas Gift, animasi, rekaman suara, dan skrip oleh Firza OZFT.",
-          "Untuk Konten Kreator & Streamer: Bebas menampilkan add-on ini atau mengerjai teman dalam video maupun live stream. Cukup cantumkan kredit Firza OZFT, tag @firza.ozft, dan sertakan tautan ke halaman resmi ini. Dilarang mengunggah ulang atau membuat link download mirror."
+          "Kredit Tekstur Dasar: Tekstur dasar kostum Elphaba diadaptasi dari Planet Minecraft (Wicked Witch Cynthia Erivo as Elphaba Thropp) dengan edit wajah kustom, model topi 3D, item Green Apple & Christmas Gift, animasi, rekaman suara, dan skrip oleh FirzaOZFT.",
+          "Untuk Konten Kreator & Streamer: Bebas menampilkan add-on ini atau mengerjai teman dalam video maupun live stream. Cukup cantumkan kredit FirzaOZFT, tag @firza.ozft, dan sertakan tautan ke halaman resmi ini. Dilarang mengunggah ulang atau membuat link download mirror."
         ]
       }
     };
@@ -1730,90 +2455,34 @@
     };
 
     Object.assign(MY_DADDIH_L10N, {
-      ms: {
-        subtitle: "Add-on Parodi Bapak Aing (KDM) • Vlog Berurutan & Sarikata Dinamik",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.id.about,
-        expWarning: "PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments.",
-        features: MY_DADDIH_L10N.id.features,
-        installSteps: MY_DADDIH_L10N.id.installSteps,
-        changelog: MY_DADDIH_L10N.id.changelog,
-        spoilerIntro: MY_DADDIH_L10N.id.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.id.spoilers,
-        credits: MY_DADDIH_L10N.id.credits
-      },
-      es: {
-        subtitle: "Add-on Parodia Bapak Aing (KDM) • Vlogs Secuenciales y Subtítulos Dinámicos",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: "IMPORTANTE: Antes de cargar tu mundo, DEBES activar " + c("Beta APIs") + " en World Settings &gt; Experiments.",
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      },
-      pt: {
-        subtitle: "Add-on Paródia Bapak Aing (KDM) • Vlogs Sequenciais e Legendas Dinâmicas",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: "IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar " + c("Beta APIs") + " em World Settings &gt; Experiments.",
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      },
-      tl: {
-        subtitle: "Bapak Aing (KDM) Parody Add-on • Sequential Vlogs & Dynamic Subtitles",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: MY_DADDIH_L10N.en.expWarning,
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      },
-      vi: {
-        subtitle: "Add-on Nhại Bapak Aing (KDM) • Vlog Tuần Tự & Phụ Đề Động",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: "QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT " + c("Beta APIs") + " trong World Settings &gt; Experiments.",
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      },
-      th: {
-        subtitle: "แอดออนล้อเลียน Bapak Aing (KDM) • ระบบถ่าย Vlog ต่อเนื่องและซับไตเติลไดนามิก",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: "สำคัญ: ก่อนเข้าเล่นโลก คุณต้องเปิด " + c("Beta APIs") + " ใน World Settings &gt; Experiments",
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      },
-      ja: {
-        subtitle: "Bapak Aing (KDM) パロディアドオン • 連続Vlog＆動的字幕システム",
-        dlLabels: ["Download v1.0.0 (MediaFire)"],
-        about: MY_DADDIH_L10N.en.about,
-        expWarning: "重要：ワールドを読み込む前に World Settings &gt; Experiments 内の " + c("Beta APIs") + " を必ずオンにしてください。",
-        features: MY_DADDIH_L10N.en.features,
-        installSteps: MY_DADDIH_L10N.en.installSteps,
-        changelog: MY_DADDIH_L10N.en.changelog,
-        spoilerIntro: MY_DADDIH_L10N.en.spoilerIntro,
-        spoilers: MY_DADDIH_L10N.en.spoilers,
-        credits: MY_DADDIH_L10N.en.credits
-      }
+      ms: Object.assign({}, MY_DADDIH_L10N.id, {
+        subtitle: "Add-on Parodi Bapak Aing (KDM) • Mod Vlog, Mod Tempur, Pasukan Buzzer & Sarikata Dinamik",
+        expWarning: "PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, sarikata milidetik (" + c("atMs") + "), partikel vlog, mod tempur, sistem summon buzzer, dan butang " + c("Hapunten") + " tidak akan berfungsi."
+      }),
+      es: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "Add-on Parodia Bapak Aing (KDM) • Modo Vlog, Modo Combate, Escuadrón Buzzer y Subtítulos Dinámicos",
+        expWarning: "IMPORTANTE: Antes de cargar tu mundo, DEBES activar " + c("Beta APIs") + " en World Settings &gt; Experiments. Si está desactivado, los subtítulos, partículas de vlog, modo combate, invocación de buzzers y el botón " + c("Hapunten") + " no funcionarán."
+      }),
+      pt: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "Add-on Paródia Bapak Aing (KDM) • Modo Vlog, Modo Combate, Esquadrão Buzzer e Legendas Dinâmicas",
+        expWarning: "IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar " + c("Beta APIs") + " em World Settings &gt; Experiments. Se estiver desativado, legendas, partículas de vlog, modo combate, invocação de buzzers e o botão " + c("Hapunten") + " não funcionarão."
+      }),
+      tl: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "Bapak Aing (KDM) Parody Add-on • Vlog Mode, Combat Mode, Buzzer Squad & Dynamic Subtitles",
+        expWarning: MY_DADDIH_L10N.en.expWarning
+      }),
+      vi: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "Add-on Nhại Bapak Aing (KDM) • Chế Độ Vlog, Chiến Đấu, Đội Buzzer & Phụ Đề Động",
+        expWarning: "QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT " + c("Beta APIs") + " trong World Settings &gt; Experiments."
+      }),
+      th: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "แอดออนล้อเลียน Bapak Aing (KDM) • โหมด Vlog โหมดต่อสู้ ทีม Buzzer และซับไตเติลไดนามิก",
+        expWarning: "สำคัญ: ก่อนเข้าเล่นโลก คุณต้องเปิด " + c("Beta APIs") + " ใน World Settings &gt; Experiments"
+      }),
+      ja: Object.assign({}, MY_DADDIH_L10N.en, {
+        subtitle: "Bapak Aing (KDM) パロディアドオン • Vlogモード・戦闘モード・Buzzer部隊＆動的字幕",
+        expWarning: "重要：ワールドを読み込む前に World Settings &gt; Experiments 内の " + c("Beta APIs") + " を必ずオンにしてください。"
+      })
     });
 
     Object.assign(MAS_RIAN_L10N, {
@@ -1977,6 +2646,9 @@
     });
 
     let currentLang = "en";
+    let activeDaddihDescVer = "v101";
+    let activeDaddihLogVer = "ALL";
+    let activeGalleryVer = "ALL";
 
     function detectInitialLanguage() {
       const browserLangs = (navigator.languages && navigator.languages.length)
@@ -2066,8 +2738,26 @@
       document.getElementById("lb-prev-text").textContent = t("prevBtn");
       document.getElementById("lb-next-text").textContent = t("nextBtn");
 
+      const donateTitle = document.getElementById("sec-donate-title");
+      if (donateTitle) donateTitle.textContent = t("secDonate");
+      const donateDesc = document.getElementById("sec-donate-desc");
+      if (donateDesc) donateDesc.textContent = t("donateDesc");
+      const saweriaSub = document.getElementById("donate-saweria-sub");
+      if (saweriaSub) saweriaSub.textContent = t("donateSaweriaSub");
+      const kofiSub = document.getElementById("donate-kofi-sub");
+      if (kofiSub) kofiSub.textContent = t("donateKofiSub");
+      const socialTitle = document.getElementById("sec-social-title");
+      if (socialTitle) socialTitle.textContent = t("secSocial");
+      const socialDesc = document.getElementById("sec-social-desc");
+      if (socialDesc) socialDesc.textContent = t("socialDesc");
+      const commTitle = document.getElementById("sec-community-title");
+      if (commTitle) commTitle.textContent = t("secCommunity");
+      const commDesc = document.getElementById("sec-community-desc");
+      if (commDesc) commDesc.textContent = t("communityDesc");
+      if (typeof renderCommunityGrid === "function") renderCommunityGrid();
+
       if (!document.getElementById("hub-detail-view").classList.contains("hidden") && activeDetailAddonId) {
-        openDetail(activeDetailAddonId, false);
+        openDetail(activeDetailAddonId, false, true);
       } else {
         updateTabBannerText();
         renderGrid();
@@ -2117,27 +2807,40 @@
         id: "my-daddih-king-of-content",
         cardTitle: "MY DADDIH: KING OF CONTENT",
         detailTitle: "[ADD-ON] MY DADDIH: KING OF CONTENT",
-        image: "my-daddih.jpg",
+        image: "my-daddih-1.0.1.jpg",
         category: "ADD-ON",
         isMyCreation: true,
         externalUrl: "",
         creator: "FirzaOZFT",
         mcVersion: "Bedrock 1.26.70 / 1.21+",
-        latestRelease: "v1.0.0",
+        latestRelease: "v1.0.1",
         fileFormat: ".mcaddon (BP + RP)",
-        directUrls: ["https://www.mediafire.com/file/36qmt5ran98blrj/My+Daddih+V.+1.0.0.mcaddon/file"],
+        directUrls: [
+          "https://www.mediafire.com/file/pi6jczvktyj4su9/V.+1.0.1+MY+DADDIH.mcaddon/file",
+          "https://www.mediafire.com/file/36qmt5ran98blrj/My+Daddih+V.+1.0.0.mcaddon/file"
+        ],
         curseforgeUrl: "",
         mcpedlUrl: "",
         experimentalImage: "mydaddih1",
-        galleryNewestFirst: [
-          "mydaddih6",
-          "mydaddih7",
-          "mydaddih8",
-          "mydaddih9",
-          "mydaddih10",
-          "mydaddih11",
-          "mydaddih12"
-        ]
+        galleryByVersion: {
+          v101: [
+            "mydaddih25",
+            "mydaddih26",
+            "mydaddih27",
+            "mydaddih28",
+            "mydaddih29",
+            "mydaddih30"
+          ],
+          v100: [
+            "mydaddih6",
+            "mydaddih7",
+            "mydaddih8",
+            "mydaddih9",
+            "mydaddih10",
+            "mydaddih11",
+            "mydaddih12"
+          ]
+        }
       },
       {
         id: "mas-rian-unjuk-bakat",
@@ -2538,16 +3241,41 @@
     let currentSortedGalleryList = [];
     let galleryLightboxIndex = 0;
 
-    function getSortedGallery(item) {
+    function getGalleryEntries(item) {
+      if (item.galleryByVersion) {
+        const v101List = (item.galleryByVersion.v101 || []).map(name => ({ name: name, ver: "v1.0.1" }));
+        const v100List = (item.galleryByVersion.v100 || []).map(name => ({ name: name, ver: "v1.0.0" }));
+        let combined = [];
+        if (activeGalleryVer === "v101") {
+          combined = v101List.slice();
+        } else if (activeGalleryVer === "v100") {
+          combined = v100List.slice();
+        } else {
+          combined = v101List.concat(v100List);
+        }
+        return currentGallerySort === "newest" ? combined : combined.reverse();
+      }
       if (item.galleryOldestFirst) {
-        const oldestFirst = item.galleryOldestFirst.slice();
+        const oldestFirst = item.galleryOldestFirst.map(name => ({ name: name, ver: "" }));
         return currentGallerySort === "newest" ? oldestFirst.reverse() : oldestFirst;
       }
       if (item.galleryNewestFirst) {
-        const newestFirst = item.galleryNewestFirst.slice();
+        const newestFirst = item.galleryNewestFirst.map(name => ({ name: name, ver: "" }));
         return currentGallerySort === "newest" ? newestFirst : newestFirst.reverse();
       }
       return [];
+    }
+
+    function setGalleryVersionFilter(verMode) {
+      activeGalleryVer = verMode;
+      ["ALL", "v101", "v100"].forEach(k => {
+        const btn = document.getElementById("gal-ver-btn-" + k);
+        if (btn) btn.classList.toggle("mc-btn-active", k === verMode);
+      });
+      const item = ADDONS.find(a => a.id === activeDetailAddonId);
+      if (item) {
+        renderGalleryGridOnly(item);
+      }
     }
 
     function setGallerySort(sortMode) {
@@ -2570,16 +3298,28 @@
     }
 
     function renderGalleryGridOnly(item) {
-      currentSortedGalleryList = getSortedGallery(item);
+      const entries = getGalleryEntries(item);
+      currentSortedGalleryList = entries.map(e => e.name);
+      const countEl = document.getElementById("detail-gallery-count");
+      if (countEl) {
+        countEl.textContent = entries.length + " " + t("screenshotsLabel");
+      }
       const gridEl = document.getElementById("detail-gallery-grid");
       if (!gridEl) return;
 
-      gridEl.innerHTML = currentSortedGalleryList.map((baseName, idx) =>
-        '<div onclick="playMcClick(); openGalleryLightbox(' + idx + ');" class="thumb-box relative w-full aspect-video overflow-hidden cursor-pointer group">' +
-        '<img src="' + baseName + '.jpg" alt="" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-200" onerror="handleSmartMediaError(this, \'' + baseName + '\', false)" />' +
-        '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">🔍 ZOOM</span>' +
-        '</div>'
-      ).join("");
+      gridEl.innerHTML = entries.map((entry, idx) => {
+        const verBadge = entry.ver
+          ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded font-extrabold text-[10px] tracking-wide border ' +
+            (entry.ver === "v1.0.1"
+              ? "bg-[#1C1404]/95 border-[#F6BE16] text-[#F6BE16]"
+              : "bg-zinc-900/95 border-emerald-500 text-emerald-300") + '">' + entry.ver + '</span>'
+          : "";
+        return '<div onclick="playMcClick(); openGalleryLightbox(' + idx + ');" class="thumb-box relative w-full aspect-video overflow-hidden cursor-pointer group">' +
+          '<img src="' + entry.name + '.jpg" alt="" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-200" onerror="handleSmartMediaError(this, \'' + entry.name + '\', false)" />' +
+          verBadge +
+          '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 border border-zinc-600 text-[10px] font-bold text-zinc-200">🔍 ZOOM</span>' +
+          '</div>';
+      }).join("");
     }
 
     function openGalleryLightbox(index) {
@@ -2657,6 +3397,34 @@
        ========================================================================= */
     let spoilerExpanded = true;
 
+    function switchDaddihDescVersion(ver) {
+      activeDaddihDescVer = ver;
+      const btn101 = document.getElementById("daddih-ver-tab-v101");
+      const btn100 = document.getElementById("daddih-ver-tab-v100");
+      const panel101 = document.getElementById("daddih-desc-panel-v101");
+      const panel100 = document.getElementById("daddih-desc-panel-v100");
+      if (btn101 && btn100) {
+        btn101.classList.toggle("mc-btn-active", ver === "v101");
+        btn100.classList.toggle("mc-btn-active", ver === "v100");
+      }
+      if (panel101 && panel100) {
+        panel101.classList.toggle("hidden", ver !== "v101");
+        panel100.classList.toggle("hidden", ver !== "v100");
+      }
+    }
+
+    function setDaddihLogFilter(ver) {
+      activeDaddihLogVer = ver;
+      ["ALL", "v101", "v100"].forEach(k => {
+        const btn = document.getElementById("daddih-log-btn-" + k);
+        if (btn) btn.classList.toggle("mc-btn-active", k === ver);
+      });
+      document.querySelectorAll(".daddih-changelog-card").forEach(card => {
+        const cardVer = card.dataset.ver;
+        card.classList.toggle("hidden", ver !== "ALL" && cardVer !== ver);
+      });
+    }
+
     function toggleSpoilerVisibility() {
       spoilerExpanded = !spoilerExpanded;
       const contentEl = document.getElementById("classified-spoiler-content");
@@ -2669,14 +3437,20 @@
       }
     }
 
-    function openDetail(addonId, resetScroll) {
+    function openDetail(addonId, resetScroll, preserveState) {
       if (resetScroll === undefined) resetScroll = true;
+      if (preserveState === undefined) preserveState = false;
       const item = ADDONS.find(a => a.id === addonId);
       if (!item) return;
 
       activeDetailAddonId = addonId;
-      currentGallerySort = "newest";
-      spoilerExpanded = true;
+      if (!preserveState) {
+        currentGallerySort = "newest";
+        activeDaddihDescVer = "v101";
+        activeDaddihLogVer = "ALL";
+        activeGalleryVer = "ALL";
+        spoilerExpanded = true;
+      }
 
       document.getElementById("hub-list-view").classList.add("hidden");
       document.getElementById("hub-detail-view").classList.remove("hidden");
@@ -2690,9 +3464,55 @@
         subtitleText = l10n.subtitle;
 
         directDownloadsHtml = item.directUrls.map((url, idx) => {
-          const label = l10n.dlLabels[idx] || "Download v1.0.0 (MediaFire)";
-          return '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' + label + '</a>';
+          const label = l10n.dlLabels[idx] || (idx === 0 ? "DOWNLOAD V1.0.1 (MEDIAFIRE)" : "DOWNLOAD V1.0.0 (MEDIAFIRE)");
+          const activeClass = idx === 0 ? " mc-btn-active" : "";
+          return '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn' + activeClass + ' w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' + label + '</a>';
         }).join("");
+
+        const v101Html =
+          '<div id="daddih-desc-panel-v101" class="space-y-4 ' + (activeDaddihDescVer === "v101" ? "" : "hidden") + '">' +
+            '<div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-2.5">' +
+              renderDescriptionMediaHtml(l10n.v101.intro.media, l10n.v101.intro.preferGif) +
+              '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + l10n.v101.intro.text + '</p>' +
+            '</div>' +
+            '<div class="bg-[#2B1410] border-2 border-amber-500/90 rounded-xl p-4 space-y-2.5">' +
+              '<h3 class="font-pixel text-[10px] sm:text-xs text-amber-300 leading-relaxed">⚠️ ' + t("secWarningV101") + '</h3>' +
+              renderDescriptionMediaHtml(l10n.v101.warningBox.media, l10n.v101.warningBox.preferGif) +
+              '<p class="text-xs sm:text-sm text-amber-100 leading-relaxed">' + l10n.v101.warningBox.text + '</p>' +
+            '</div>' +
+            l10n.v101.features.map(feat =>
+              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
+                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
+                feat.blocks.map(blk =>
+                  '<div class="space-y-2">' +
+                    renderDescriptionMediaHtml(blk.media, blk.preferGif) +
+                    blk.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            ).join("") +
+            '<div class="bg-[#211518] border border-rose-700/80 rounded-xl p-4 space-y-2">' +
+              '<h3 class="font-pixel text-[10px] sm:text-xs text-rose-300 border-b border-rose-900/70 pb-2">' + t("secKnownIssues") + '</h3>' +
+              '<ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-rose-100 leading-relaxed">' +
+                l10n.v101.knownIssues.map(issue => '<li>' + issue + '</li>').join("") +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+
+        const v100Html =
+          '<div id="daddih-desc-panel-v100" class="space-y-4 ' + (activeDaddihDescVer === "v100" ? "" : "hidden") + '">' +
+            l10n.featuresV100.map(feat =>
+              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
+                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
+                feat.blocks.map(blk =>
+                  '<div class="space-y-2">' +
+                    renderDescriptionMediaHtml(blk.media, blk.preferGif) +
+                    blk.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+                  '</div>'
+                ).join("") +
+              '</div>'
+            ).join("") +
+          '</div>';
 
         descriptionSectionsHtml =
           '<div class="space-y-3">' +
@@ -2705,18 +3525,15 @@
             '<div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">' + l10n.expWarning + '</div>' +
           '</div>' +
           '<div class="space-y-4">' +
-            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secKeyFeatures") + '</h2>' +
-            l10n.features.map(feat =>
-              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
-                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
-                feat.blocks.map(blk =>
-                  '<div class="space-y-2">' +
-                    renderDescriptionMediaHtml(blk.media, blk.preferGif) +
-                    blk.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
-                  '</div>'
-                ).join("") +
-              '</div>'
-            ).join("") +
+            '<div class="flex items-center justify-between gap-3 flex-wrap border-b border-zinc-800 pb-2.5">' +
+              '<h2 class="font-pixel text-xs text-[#F6BE16]">' + t("secKeyFeatures") + '</h2>' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<button id="daddih-ver-tab-v101" type="button" onclick="playMcClick(); switchDaddihDescVersion(\'v101\');" class="mc-btn ' + (activeDaddihDescVer === "v101" ? "mc-btn-active" : "") + ' px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("tabV101Desc") + '</button>' +
+                '<button id="daddih-ver-tab-v100" type="button" onclick="playMcClick(); switchDaddihDescVersion(\'v100\');" class="mc-btn ' + (activeDaddihDescVer === "v100" ? "mc-btn-active" : "") + ' px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("tabV100Desc") + '</button>' +
+              '</div>' +
+            '</div>' +
+            v101Html +
+            v100Html +
           '</div>' +
           '<div class="space-y-3">' +
             '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secHowToInstall") + '</h2>' +
@@ -2725,10 +3542,17 @@
             '</ol>' +
           '</div>' +
           '<div class="space-y-3">' +
-            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secChangelog") + '</h2>' +
+            '<div class="flex items-center justify-between gap-3 flex-wrap border-b border-zinc-800 pb-2.5">' +
+              '<h2 class="font-pixel text-xs text-[#F6BE16]">' + t("secChangelog") + '</h2>' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<button id="daddih-log-btn-ALL" type="button" onclick="playMcClick(); setDaddihLogFilter(\'ALL\');" class="mc-btn ' + (activeDaddihLogVer === "ALL" ? "mc-btn-active" : "") + ' px-2.5 py-1 font-extrabold text-[10px] uppercase">' + t("filterAllVersions") + '</button>' +
+                '<button id="daddih-log-btn-v101" type="button" onclick="playMcClick(); setDaddihLogFilter(\'v101\');" class="mc-btn ' + (activeDaddihLogVer === "v101" ? "mc-btn-active" : "") + ' px-2.5 py-1 font-extrabold text-[10px] uppercase">v1.0.1</button>' +
+                '<button id="daddih-log-btn-v100" type="button" onclick="playMcClick(); setDaddihLogFilter(\'v100\');" class="mc-btn ' + (activeDaddihLogVer === "v100" ? "mc-btn-active" : "") + ' px-2.5 py-1 font-extrabold text-[10px] uppercase">v1.0.0</button>' +
+              '</div>' +
+            '</div>' +
             '<div class="space-y-4">' +
               l10n.changelog.map(rel =>
-                '<div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">' +
+                '<div data-ver="' + rel.verKey + '" class="daddih-changelog-card ' + (activeDaddihLogVer !== "ALL" && activeDaddihLogVer !== rel.verKey ? "hidden" : "") + ' bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">' +
                   '<h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">' + rel.version + '</h3>' +
                   rel.groups.map(grp =>
                     '<div class="space-y-1.5">' +
@@ -2746,11 +3570,11 @@
             '<div class="flex items-center justify-between gap-2 flex-wrap border-b border-red-900/70 pb-2.5">' +
               '<span class="px-2.5 py-1 rounded bg-red-950 border border-red-500 font-pixel text-[9px] sm:text-[10px] text-red-200">🔒 ' + t("secClassified") + '</span>' +
               '<button type="button" onclick="playMcClick(); toggleSpoilerVisibility();" class="mc-btn px-3 py-1.5 font-extrabold text-[10px] sm:text-[11px] uppercase">' +
-                '<span id="classified-spoiler-btn-text">' + t("spoilerHideBtn") + '</span>' +
+                '<span id="classified-spoiler-btn-text">' + (spoilerExpanded ? t("spoilerHideBtn") : t("spoilerRevealBtn")) + '</span>' +
               '</button>' +
             '</div>' +
             '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + l10n.spoilerIntro + '</p>' +
-            '<div id="classified-spoiler-content" class="space-y-2.5">' +
+            '<div id="classified-spoiler-content" class="space-y-2.5 ' + (spoilerExpanded ? "" : "hidden") + '">' +
               l10n.spoilers.map(sp =>
                 '<div class="bg-black/75 border border-zinc-800 rounded-lg p-3 space-y-1">' +
                   '<div class="font-bold text-xs sm:text-sm text-[#F6BE16]">' + sp.badge + '</div>' +
@@ -2885,17 +3709,29 @@
           '</div>';
       }
 
-      const initialSortedGallery = getSortedGallery(item);
-      const gallerySectionHtml = initialSortedGallery.length > 0
+      const initialGalleryEntries = getGalleryEntries(item);
+      const hasGalleryVersions = Boolean(item.galleryByVersion);
+      const versionFilterHtml = hasGalleryVersions
+        ? '<div class="flex items-center gap-1.5 flex-wrap">' +
+            '<button id="gal-ver-btn-ALL" type="button" onclick="playMcClick(); setGalleryVersionFilter(\'ALL\');" class="mc-btn ' + (activeGalleryVer === "ALL" ? "mc-btn-active" : "") + ' px-2.5 py-1.5 font-extrabold text-[11px] uppercase">' + t("filterAllVersions") + '</button>' +
+            '<button id="gal-ver-btn-v101" type="button" onclick="playMcClick(); setGalleryVersionFilter(\'v101\');" class="mc-btn ' + (activeGalleryVer === "v101" ? "mc-btn-active" : "") + ' px-2.5 py-1.5 font-extrabold text-[11px] uppercase">v1.0.1</button>' +
+            '<button id="gal-ver-btn-v100" type="button" onclick="playMcClick(); setGalleryVersionFilter(\'v100\');" class="mc-btn ' + (activeGalleryVer === "v100" ? "mc-btn-active" : "") + ' px-2.5 py-1.5 font-extrabold text-[11px] uppercase">v1.0.0</button>' +
+          '</div>'
+        : "";
+
+      const gallerySectionHtml = (initialGalleryEntries.length > 0 || hasGalleryVersions)
         ? '<section class="bg-[#141414] rounded-xl border-2 border-[#FFFFFF] p-5 sm:p-6 space-y-4 shadow-lg">' +
             '<div class="flex items-center justify-between gap-3 flex-wrap border-b border-zinc-800 pb-3">' +
               '<div class="flex items-center gap-2">' +
                 '<span class="px-2.5 py-1 rounded bg-[#F6BE16] text-[#111111] font-pixel text-[10px]">' + t("secGallery") + '</span>' +
-                '<span class="px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700 font-extrabold text-[11px] text-[#F6BE16]">' + initialSortedGallery.length + ' ' + t("screenshotsLabel") + '</span>' +
+                '<span id="detail-gallery-count" class="px-2.5 py-1 rounded bg-zinc-800 border border-zinc-700 font-extrabold text-[11px] text-[#F6BE16]">' + initialGalleryEntries.length + ' ' + t("screenshotsLabel") + '</span>' +
               '</div>' +
-              '<div class="flex items-center gap-2">' +
-                '<button id="sort-newest-btn" type="button" onclick="playMcClick(); setGallerySort(\'newest\');" class="mc-btn mc-btn-active px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortNewest") + '</button>' +
-                '<button id="sort-oldest-btn" type="button" onclick="playMcClick(); setGallerySort(\'oldest\');" class="mc-btn px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortOldest") + '</button>' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                versionFilterHtml +
+                '<div class="flex items-center gap-2">' +
+                  '<button id="sort-newest-btn" type="button" onclick="playMcClick(); setGallerySort(\'newest\');" class="mc-btn ' + (currentGallerySort === "newest" ? "mc-btn-active" : "") + ' px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortNewest") + '</button>' +
+                  '<button id="sort-oldest-btn" type="button" onclick="playMcClick(); setGallerySort(\'oldest\');" class="mc-btn ' + (currentGallerySort === "oldest" ? "mc-btn-active" : "") + ' px-3 py-1.5 font-extrabold text-[11px] uppercase">' + t("sortOldest") + '</button>' +
+                '</div>' +
               '</div>' +
             '</div>' +
             '<div id="detail-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>' +
@@ -2981,6 +3817,95 @@
       } catch (e) {}
     }
 
+    function renderCommunityGrid() {
+      const activeContainer = document.getElementById("community-links-active");
+      const soonContainer = document.getElementById("community-links-soon");
+      if (!activeContainer || !soonContainer) return;
+
+      const items = [
+        {
+          key: "whatsappChannel",
+          label: t("lblWhatsappChannel"),
+          sub: t("lblJoinChannel"),
+          btnClass: "mc-btn-whatsapp",
+          iconBg: "bg-[#FFFFFF] text-[#1F8A4C]",
+          svg: '<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.93 11.93 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.92 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>'
+        },
+        {
+          key: "curseforge",
+          label: t("lblCurseforgeProfile"),
+          sub: t("lblViewProjects"),
+          btnClass: "mc-btn-curseforge",
+          iconBg: "bg-[#111111] text-[#F16436]",
+          svg: '<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5467-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8334-7.1127z"/></svg>'
+        },
+        {
+          key: "instagramBroadcast",
+          label: t("lblIgBroadcast"),
+          sub: "@firza.ozft",
+          btnClass: "",
+          iconBg: "bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white",
+          svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 6.838a5.162 5.162 0 1 0 0 10.324 5.162 5.162 0 0 0 0-10.324zm0 8.5a3.338 3.338 0 1 1 0-6.676 3.338 3.338 0 0 1 0 6.676z"/></svg>'
+        },
+        {
+          key: "discordServer",
+          label: t("lblDiscordServer"),
+          sub: "FirzaOZFT",
+          btnClass: "",
+          iconBg: "bg-[#5865F2] text-white",
+          svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+        },
+        {
+          key: "mcpedl",
+          label: t("lblMcpedlProfile"),
+          sub: "FirzaOZFT",
+          btnClass: "",
+          iconBg: "bg-[#2E7D32] text-white",
+          svg: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4zm3 3v10h10V7H7zm2 2h6v6H9V9z"/></svg>'
+        }
+      ];
+
+      const activeHtml = [];
+      const soonHtml = [];
+
+      items.forEach(entry => {
+        const url = (SITE_CONFIG.communityLinks && SITE_CONFIG.communityLinks[entry.key]) || "";
+        if (url) {
+          const isDarkText = entry.btnClass === "";
+          const subColor = isDarkText ? "text-zinc-700" : "text-white/90";
+          activeHtml.push(
+            '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn ' + entry.btnClass + ' w-full px-3.5 py-3 flex items-center justify-between gap-2.5 text-left min-w-0">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="w-9 h-9 rounded-md ' + entry.iconBg + ' flex items-center justify-center shrink-0">' + entry.svg + '</span>' +
+                '<span class="min-w-0 leading-tight">' +
+                  '<span class="block font-black text-xs sm:text-sm uppercase tracking-wide truncate">' + entry.label + '</span>' +
+                  '<span class="block text-[10px] font-bold ' + subColor + ' mt-0.5 truncate">' + entry.sub + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="px-2 py-0.5 rounded bg-black/25 font-pixel text-[8px] shrink-0">↗</span>' +
+            '</a>'
+          );
+        } else {
+          soonHtml.push(
+            '<button type="button" disabled class="mc-btn w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left min-w-0">' +
+              '<span class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="w-7 h-7 rounded-md bg-zinc-700/70 text-zinc-200 flex items-center justify-center shrink-0">' + entry.svg + '</span>' +
+                '<span class="min-w-0 leading-tight">' +
+                  '<span class="block font-extrabold text-[11px] uppercase truncate">' + entry.label + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="px-1.5 py-0.5 rounded bg-zinc-900/80 text-zinc-300 font-pixel text-[7px] shrink-0">' + t("lblSoonTag") + '</span>' +
+            '</button>'
+          );
+        }
+      });
+
+      activeContainer.innerHTML = activeHtml.join("");
+      soonContainer.innerHTML = soonHtml.join("");
+      activeContainer.classList.toggle("hidden", activeHtml.length === 0);
+      soonContainer.classList.toggle("hidden", soonHtml.length === 0);
+    }
+
     /* =========================================================================
        9. INITIALIZE IMMEDIATELY ON LOAD (MIGRATION BAR ALWAYS VISIBLE ON LOAD)
        ========================================================================= */
@@ -2989,6 +3914,20 @@
       document.getElementById("link-youtube").href = SITE_CONFIG.socialLinks.youtube;
       document.getElementById("link-tiktok").href = SITE_CONFIG.socialLinks.tiktok;
       document.getElementById("link-facebook").href = SITE_CONFIG.socialLinks.facebook;
+
+      const cardIg = document.getElementById("card-link-instagram");
+      const cardFb = document.getElementById("card-link-facebook");
+      const cardYt = document.getElementById("card-link-youtube");
+      const cardTt = document.getElementById("card-link-tiktok");
+      if (cardIg) cardIg.href = SITE_CONFIG.socialLinks.instagram;
+      if (cardFb) cardFb.href = SITE_CONFIG.socialLinks.facebook;
+      if (cardYt) cardYt.href = SITE_CONFIG.socialLinks.youtube;
+      if (cardTt) cardTt.href = SITE_CONFIG.socialLinks.tiktok;
+
+      const saweriaEl = document.getElementById("link-saweria");
+      const kofiEl = document.getElementById("link-kofi");
+      if (saweriaEl && SITE_CONFIG.donateLinks) saweriaEl.href = SITE_CONFIG.donateLinks.saweria;
+      if (kofiEl && SITE_CONFIG.donateLinks) kofiEl.href = SITE_CONFIG.donateLinks.kofi;
 
       currentLang = detectInitialLanguage();
       applyTranslations();
