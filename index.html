@@ -1431,6 +1431,297 @@
     /* =========================================================================
        2. FULL TRANSLATED DETAIL CONTENT FOR ADD-ONS (PRESERVING ALL TECH CODES)
        ========================================================================= */
+    const DINGO_BELLS_L10N = {
+      en: {
+        subtitle: "Viral Menor Teteu Christmas Parody Add-on • 1×2 Ice Seal, Flipbook Video & Gacha Loot",
+        dlLabels: [
+          "DOWNLOAD V1.0.0 (MEDIAFIRE) — LATEST"
+        ],
+        about: [
+          "Bring the viral Christmas meme <strong>Menor Teteu / Dingo Bell</strong> (" + c("fz:jingle_bells") + ") straight into your Minecraft Bedrock world!",
+          "This entity rises from underground tightly sealed inside a 1×2 block of ice locked to a cardinal direction like a furnace, complete with chilly fog, frost mist aura, and frozen wind audio. Shatter the seal using the custom <strong>December 25 Calendar</strong> item (" + c("fz:calendar_25") + ") to play a 15.6-second flipbook particle video show before he wakes into a 60-second humanoid mode—or watch him freeze back into a 5-sided ice seal and sink underground while dropping gacha loot.",
+          "Designed for survival fun, comedy content, and livestream moments, with a strict limit of <strong>1 mob per dimension</strong> to keep world performance stable and focused."
+        ],
+        expWarning: "IMPORTANT: Before loading your world, you MUST turn ON " + c("Beta APIs") + " under World Settings &gt; Experiments. If you leave it off, the " + c("fz:calendar_25") + " trigger mechanic, chilly fog system, camera shake, frozen-mode wind audio, flipbook video particle (" + c("fz:jingle_bells_video") + "), mode transitions, and ice-sealing death sequence will not work.",
+        features: [
+          {
+            title: "1. Core Entity: Jingobels / Menor Teteu (" + c("fz:jingle_bells") + ") & Frozen Ice Seal",
+            media: "dingobells2",
+            preferGif: true,
+            bullets: [
+              "<strong>Stats &amp; Nameplate:</strong> Features <strong>20 HP</strong> (Villager-equivalent), " + c("0.25") + " movement speed in humanoid mode, normal knockback, and an automatic " + c("\"Menor Teteu\"") + " nametag once in humanoid form.",
+              "<strong>Underground Spawn &amp; Dimension Cap:</strong> Emerges from underground with a camera shake animation and is capped at a maximum of <strong>1 mob per dimension</strong>.",
+              "<strong>Frozen Mode (1×2 Ice Trap):</strong> While sealed, the entity is encased in a transparent 1×2 ice block locked to a furnace-style cardinal facing (N/E/S/W), protected by a persistent collision barrier to stay centered, and surrounded by frost mist aura, chilly fog, crystal crackle audio, and even-volume frozen wind (" + c("is3D: false") + ").",
+              "<strong>Custom Spawn Egg:</strong> Comes with an ice-blue base color and orange overlay."
+            ]
+          },
+          {
+            title: "2. Trigger Item: December 25 Calendar (" + c("fz:calendar_25") + ") & Flipbook Video (" + c("fz:jingle_bells_video") + ")",
+            media: "dingobells3",
+            preferGif: true,
+            bullets: [
+              "<strong>December 25 Calendar (" + c("fz:calendar_25") + "):</strong> Single-use custom item to crack open the initial ice seal on " + c("fz:jingle_bells") + ", complete with ice-shattering effects and camera shake.",
+              "<strong>Christmas Flipbook Video Show:</strong> Plays the " + c("fz:jingle_bells_video") + " particle for " + c("15.634 seconds") + " (~15.6s) at " + c("12 FPS") + " using a " + c("19×11") + " sprite sheet (Molang UV mapping), billboard height of " + c("1.95 blocks") + ", and " + c("lookat_y") + " mode so it always stands upright facing the player's camera. Includes synced mono " + c(".ogg") + " audio (purple background automatically removed via chroma key)."
+            ]
+          },
+          {
+            title: "3. 60-Second Humanoid Mode, Idle Voice & Duration Reset",
+            media: "dingobells4",
+            preferGif: true,
+            bullets: [
+              "After the flipbook video ends, " + c("fz:jingle_bells") + " transitions into humanoid mode for <strong>60 seconds</strong> with the nametag " + c("\"Menor Teteu\"") + ".",
+              "<strong>Automatic Idle Audio:</strong> Plays random idle " + c(".ogg") + " voice clips every " + c("7–11 seconds") + " while humanoid mode is active.",
+              "<strong>Ice &amp; Snow Duration Reset:</strong> Interact using <strong>Ice</strong>, <strong>Packed Ice</strong>, <strong>Blue Ice</strong>, <strong>Powder Snow Bucket</strong>, or <strong>Snowball</strong> to reset the 60-second countdown and replay the flipbook video before returning to humanoid form."
+            ]
+          },
+          {
+            title: "4. 5-Sided Ice Seal Death Animation & Gacha Loot (30/70)",
+            media: "dingobells5",
+            preferGif: true,
+            paragraphs: [
+              "The entity does not immediately die from ordinary lethal hits. When HP reaches zero or the 60-second timer expires, it triggers a <strong>5-sided ice seal animation (Naruto-style)</strong>, freezes solid again, and sinks underground with rumbling audio and camera shake before despawning automatically."
+            ],
+            lootTable: {
+              heading: "Gacha Loot Table (Total Weight 100)",
+              highTitle: "30% High-Tier Rewards",
+              highItems: "Diamond, Diamond gear, Golden Apple, and Emerald.",
+              lowTitle: "70% Low-Tier Non-Block Junk",
+              lowItems: "Rotten Flesh, Poisonous Potato, Bone, Stick, Feather, Bowl, Glass Bottle, Paper, Spider Eye, and Snowball (deliberately block-free so builds stay clean)."
+            }
+          },
+          {
+            title: "5. Audio Atmosphere, Chilly Fog & Localization",
+            bullets: [
+              "Includes integrated mono " + c(".ogg") + " audio in " + c("sound_definitions.json") + " (flipbook video, humanoid idle lines, crystal crackles, and frozen wind with " + c("is3D: false") + " plus " + c("ICE_WIND_VOLUME") + " control in " + c("main.js") + ").",
+              "Supports multi-language localization via " + c("id_ID.lang") + " and " + c("en_US.lang") + "."
+            ]
+          }
+        ],
+        installSteps: [
+          "Download the " + c(".mcaddon") + " file from the Direct Download section above.",
+          "Open the " + c(".mcaddon") + " file to import both the Behavior Pack and Resource Pack into Minecraft Bedrock 1.21.0+.",
+          "Create or edit a world, activate both packs, and turn ON " + c("Beta APIs") + " under Experiments.",
+          "Spawn the entity using the Spawn Egg (ice blue–orange) or command " + cmdCopy("/summon fz:jingle_bells") + ", then use the " + c("fz:calendar_25") + " item to shatter its ice seal and start the show!"
+        ],
+        changelog: [
+          {
+            version: "[1.0.0] - Menor Teteu: Dingo Bell (Initial Release)",
+            groups: [
+              {
+                label: "New Entities",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Jingobels / Menor Teteu | ID: " + c("fz:jingle_bells") + " — 20 HP, " + c("0.25") + " movement speed (humanoid mode), normal knockback, automatic " + c("\"Menor Teteu\"") + " nametag, ice-blue Spawn Egg with orange overlay.",
+                  "Frozen Mode &amp; Barrier: Emerges from underground inside a 1×2 ice seal locked to cardinal facing (N/E/S/W) like a furnace with a persistent collision barrier and a maximum limit of 1 mob per dimension."
+                ]
+              },
+              {
+                label: "New Items",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "December 25 Calendar | ID: " + c("fz:calendar_25") + " — Single-use trigger item to shatter the initial ice seal."
+                ]
+              },
+              {
+                label: "New Mechanics, Animations & Particles",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  "Flipbook Video Show (" + c("fz:jingle_bells_video") + "): " + c("19×11") + " grid, " + c("12 FPS") + ", " + c("15.634s") + " duration, " + c("1.95-block") + " billboard height, " + c("lookat_y") + " camera mode with Molang UV mapping.",
+                  "60-Second Humanoid Cycle &amp; Ice Reset: Supports resetting the timer with Ice, Packed Ice, Blue Ice, Powder Snow Bucket, and Snowball (replays video before returning to humanoid mode).",
+                  "5-Sided Ice Seal Death Sequence: Naruto-style 5-sided ice imprisonment animation when HP or duration runs out, followed by sinking underground, rumble audio, camera shake, and automatic despawn."
+                ]
+              },
+              {
+                label: "New Loot Table",
+                badgeClass: "bg-purple-950 text-purple-300 border-purple-600",
+                items: [
+                  "Gacha system at the end of the death cycle with a 30% high-tier ratio (Diamond, Diamond gear, Golden Apple, Emerald) and 70% non-block junk items (Rotten Flesh, Poisonous Potato, Bone, Stick, Feather, Bowl, Glass Bottle, Paper, Spider Eye, Snowball)."
+                ]
+              },
+              {
+                label: "Audio, Atmosphere & Localization",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Mono " + c(".ogg") + " audio for video playback, humanoid idle dialogue (random every 7–11s), crystal crackles, and frozen wind (" + c("is3D: false") + " in " + c("sound_definitions.json") + ", controlled via " + c("ICE_WIND_VOLUME") + " in " + c("main.js") + ").",
+                  "Chilly fog system, frost mist particles, and tuned camera shake for spawn, ice crack, and despawn moments.",
+                  "Added " + c("id_ID.lang") + " and " + c("en_US.lang") + " localization files plus updated metadata in " + c("manifest.json") + " and " + c("LICENSE.txt") + "."
+                ]
+              }
+            ]
+          }
+        ],
+        credits: [
+          "Created by Firza OZFT (Instagram: @firza.ozft | Official Hub: <a href=\"https://firzaozft.github.io/#home\" target=\"_blank\" rel=\"noopener\" class=\"text-[#F6BE16] underline hover:text-white\">https://firzaozft.github.io/#home</a>).",
+          "Cultural &amp; Meme References: Official credits are documented in the license file for <strong>@menorteteu</strong>, <strong>GR6 EXPLODE</strong>, <strong>Perera DJ</strong>, and <strong>Cazé TV</strong> as cultural and meme media references.",
+          "Parody Note: Fictional comedy parody add-on created for Minecraft Bedrock community entertainment.",
+          "For Content Creators &amp; Streamers: Free to feature in videos and livestreams—simply credit Firza OZFT, tag @firza.ozft, and link back to <a href=\"https://firzaozft.github.io/#home\" target=\"_blank\" rel=\"noopener\" class=\"text-[#F6BE16] underline hover:text-white\">https://firzaozft.github.io/#home</a>. Do not re-upload or create direct mirror links."
+        ]
+      },
+      id: {
+        subtitle: "Add-on Parodi Natal Viral Menor Teteu • Segel Es 1×2, Video Flipbook & Loot Gacha",
+        dlLabels: [
+          "DOWNLOAD V1.0.0 (MEDIAFIRE) — TERBARU"
+        ],
+        about: [
+          "Hadirkan meme Natal viral <strong>Menor Teteu / Dingo Bell</strong> (" + c("fz:jingle_bells") + ") langsung ke dalam dunia Minecraft Bedrock kamu!",
+          "Entitas ini muncul dari bawah tanah dalam keadaan tersegel rapat di dalam bongkahan es 1×2 blok yang terkunci menghadap arah mata angin ala furnace, lengkap dengan kabut dingin, aura <em>frost mist</em>, serta suara angin beku. Pecahkan segelnya menggunakan item kustom <strong>Kalender 25 Desember</strong> (" + c("fz:calendar_25") + ") untuk memutar pertunjukan video flipbook partikel berdurasi 15,6 detik sebelum ia bangkit ke mode humanoid selama 60 detik—atau saksikan ia kembali membeku ke dalam segel es lima sisi dan tenggelam ke bawah tanah sambil menjatuhkan loot gacha.",
+          "Add-on ini dirancang untuk keseruan survival, konten komedi, maupun momen live stream, dengan batasan maksimal <strong>1 mob per dimensi</strong> agar performa dunia tetap stabil dan fokus."
+        ],
+        expWarning: "PENTING: Sebelum memuat dunia kamu, kamu WAJIB mengaktifkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, mekanik pemicu " + c("fz:calendar_25") + ", sistem fog kabut dingin, camera shake, suara angin mode beku, partikel video flipbook (" + c("fz:jingle_bells_video") + "), transisi mode, hingga sekuens segel es tidak akan berfungsi.",
+        features: [
+          {
+            title: "1. Entitas Utama: Jingobels / Menor Teteu (" + c("fz:jingle_bells") + ") & Segel Es Mode Beku",
+            media: "dingobells2",
+            preferGif: true,
+            bullets: [
+              "Memiliki <strong>20 HP</strong> (setara Villager), kecepatan gerak " + c("0.25") + " di mode humanoid, knockback normal, dan nametag otomatis " + c("\"Menor Teteu\"") + " saat memasuki wujud humanoid.",
+              "<strong>Spawn dari Bawah Tanah &amp; Batas Dimensi:</strong> Muncul dengan animasi keluar dari bawah tanah disertai camera shake dan dibatasi maksimal <strong>1 mob per dimensi</strong>.",
+              "<strong>Mode Beku (Terperangkap Es 1×2):</strong> Saat tersegel, entitas terbungkus balok es transparan berukuran 1×2 blok dengan mekanisme kunci arah pandang ala furnace (N/E/S/W), dilindungi <em>collision barrier</em> persisten agar tetap solid di tengah blok, serta dikelilingi aura <em>frost mist</em>, efek fog dingin, gesekan suara kristal, dan suara angin beku yang merata (" + c("is3D: false") + ").",
+              "<strong>Spawn Egg Kustom:</strong> Hadir dengan warna dasar biru es dan overlay oranye."
+            ]
+          },
+          {
+            title: "2. Item Pemicu: Kalender 25 Desember (" + c("fz:calendar_25") + ") & Video Flipbook (" + c("fz:jingle_bells_video") + ")",
+            media: "dingobells3",
+            preferGif: true,
+            bullets: [
+              "<strong>Kalender 25 Desember (" + c("fz:calendar_25") + "):</strong> Item kustom sekali pakai untuk memecahkan bongkahan es awal pada " + c("fz:jingle_bells") + ", disertai efek retakan es dan getaran kamera (<em>camera shake</em>).",
+              "<strong>Animasi Video Flipbook Natal:</strong> Memutar partikel " + c("fz:jingle_bells_video") + " berdurasi " + c("15,634 detik") + " (~15,6 detik) pada " + c("12 FPS") + " dengan sprite sheet " + c("19×11") + " (Molang UV mapping), tinggi billboard " + c("1,95 blok") + ", serta mode " + c("lookat_y") + " agar selalu tegak menghadap kamera pemain. Dilengkapi audio " + c(".ogg") + " mono tersinkronisasi (latar ungu dihapus otomatis dengan teknik <em>chroma key</em>)."
+            ]
+          },
+          {
+            title: "3. Mode Humanoid 60 Detik, Dialog Idle & Reset Durasi",
+            media: "dingobells4",
+            preferGif: true,
+            bullets: [
+              "Setelah video flipbook selesai, " + c("fz:jingle_bells") + " bertransisi ke mode humanoid selama <strong>60 detik</strong> dengan nametag " + c("\"Menor Teteu\"") + ".",
+              "<strong>Suara Idle Otomatis:</strong> Mengeluarkan dialog audio idle " + c(".ogg") + " secara acak setiap " + c("7–11 detik") + " selama mode humanoid aktif.",
+              "<strong>Reset Durasi dengan Es &amp; Salju:</strong> Berinteraksi menggunakan <strong>Ice</strong>, <strong>Packed Ice</strong>, <strong>Blue Ice</strong>, <strong>Powder Snow Bucket</strong>, atau <strong>Snowball</strong> akan me-reset hitungan mundur 60 detik dan memutar ulang animasi video flipbook sebelum kembali ke mode humanoid."
+            ]
+          },
+          {
+            title: "4. Animasi Kematian Segel Es 5 Sisi & Loot Gacha (30/70)",
+            media: "dingobells5",
+            preferGif: true,
+            paragraphs: [
+              "Entitas tidak langsung mati oleh serangan fatal biasa. Ketika HP habis atau waktu 60 detik berakhir, ia memicu <strong>animasi segel es 5 sisi (Naruto-style)</strong>, kembali membeku, lalu tenggelam ke bawah tanah dengan suara gemuruh dan <em>camera shake</em> sebelum despawn otomatis."
+            ],
+            lootTable: {
+              heading: "Loot Table Gacha (Total Weight 100)",
+              highTitle: "30% Hadiah Bagus (High-Tier)",
+              highItems: "Diamond, peralatan Diamond, Golden Apple, dan Emerald.",
+              lowTitle: "70% Item Sampah Non-Blok (Low-Tier)",
+              lowItems: "Rotten Flesh, Poisonous Potato, Bone, Stick, Feather, Bowl, Glass Bottle, Paper, Spider Eye, dan Snowball (sengaja tanpa item blok agar tidak mengganggu bangunan)."
+            }
+          },
+          {
+            title: "5. Atmosfer Audio, Kabut Dingin (Fog) & Lokalisasi",
+            bullets: [
+              "Dilengkapi audio " + c(".ogg") + " mono terintegrasi di " + c("sound_definitions.json") + " (video flipbook, dialog idle humanoid, suara kristal, dan angin mode beku dengan " + c("is3D: false") + " serta kontrol " + c("ICE_WIND_VOLUME") + " di " + c("main.js") + ").",
+              "Mendukung lokalisasi multi-bahasa melalui " + c("id_ID.lang") + " dan " + c("en_US.lang") + "."
+            ]
+          }
+        ],
+        installSteps: [
+          "Unduh file " + c(".mcaddon") + " dari bagian Direct Download di atas.",
+          "Buka file " + c(".mcaddon") + " tersebut untuk mengimpor Behavior Pack dan Resource Pack ke Minecraft Bedrock 1.21.0+.",
+          "Buat atau edit dunia, aktifkan kedua pack tersebut, lalu nyalakan " + c("Beta APIs") + " di menu Experiments.",
+          "Spawn entitas menggunakan Spawn Egg (biru es–oranye) atau perintah " + cmdCopy("/summon fz:jingle_bells") + ", lalu gunakan item " + c("fz:calendar_25") + " untuk memecahkan segel esnya dan mulai pertunjukan!"
+        ],
+        changelog: [
+          {
+            version: "[1.0.0] - Menor Teteu: Dingo Bell (Rilis Perdana)",
+            groups: [
+              {
+                label: "Entitas Baru",
+                badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-600",
+                items: [
+                  "Jingobels / Menor Teteu | ID: " + c("fz:jingle_bells") + " — 20 HP, kecepatan gerak " + c("0.25") + " (mode humanoid), knockback normal, nametag otomatis " + c("\"Menor Teteu\"") + ", Spawn Egg biru es dengan overlay oranye.",
+                  "Mode Beku &amp; Barrier: Muncul dari bawah tanah dalam segel es 1×2 blok terkunci arah mata angin (N/E/S/W) ala furnace dengan <em>collision barrier</em> persisten dan batas maksimal 1 mob per dimensi."
+                ]
+              },
+              {
+                label: "Item Baru",
+                badgeClass: "bg-amber-950 text-amber-300 border-amber-600",
+                items: [
+                  "Kalender 25 Desember | ID: " + c("fz:calendar_25") + " — Item pemicu sekali pakai untuk memecahkan segel es awal."
+                ]
+              },
+              {
+                label: "Mekanik, Animasi & Partikel Baru",
+                badgeClass: "bg-sky-950 text-sky-300 border-sky-600",
+                items: [
+                  "Pertunjukan Video Flipbook (" + c("fz:jingle_bells_video") + "): Grid " + c("19×11") + ", " + c("12 FPS") + ", durasi " + c("15,634 detik") + ", tinggi billboard " + c("1,95 blok") + ", mode kamera " + c("lookat_y") + " dengan Molang UV mapping.",
+                  "Siklus Mode Humanoid 60 Detik &amp; Reset Es: Mendukung reset durasi dengan Ice, Packed Ice, Blue Ice, Powder Snow Bucket, dan Snowball (memutar ulang video sebelum kembali ke wujud humanoid).",
+                  "Sekuens Kematian Segel Es 5 Sisi: Animasi pengurungan es 5 sisi (Naruto-style) saat HP atau durasi habis, diikuti efek tenggelam ke tanah, gemuruh, <em>camera shake</em>, dan despawn otomatis."
+                ]
+              },
+              {
+                label: "Loot Table Baru",
+                badgeClass: "bg-purple-950 text-purple-300 border-purple-600",
+                items: [
+                  "Sistem gacha saat akhir siklus kematian dengan rasio 30% hadiah berharga (Diamond, peralatan Diamond, Golden Apple, Emerald) dan 70% item sampah non-blok (Rotten Flesh, Poisonous Potato, Bone, Stick, Feather, Bowl, Glass Bottle, Paper, Spider Eye, Snowball)."
+                ]
+              },
+              {
+                label: "Audio, Atmosfer & Lokalisasi",
+                badgeClass: "bg-rose-950 text-rose-300 border-rose-600",
+                items: [
+                  "Audio " + c(".ogg") + " mono untuk suara video, dialog idle humanoid (acak tiap 7–11 detik), gesekan kristal, dan angin mode beku (" + c("is3D: false") + " di " + c("sound_definitions.json") + ", diatur lewat " + c("ICE_WIND_VOLUME") + " di " + c("main.js") + ").",
+                  "Sistem kabut dingin (fog), partikel <em>frost mist</em>, serta <em>camera shake</em> yang disesuaikan untuk momen spawn, retakan es, dan despawn.",
+                  "Dukungan file bahasa " + c("id_ID.lang") + " dan " + c("en_US.lang") + ", serta pembaruan metadata di " + c("manifest.json") + " dan " + c("LICENSE.txt") + "."
+                ]
+              }
+            ]
+          }
+        ],
+        credits: [
+          "Dibuat oleh Firza OZFT (Instagram: @firza.ozft | Hub Resmi: <a href=\"https://firzaozft.github.io/#home\" target=\"_blank\" rel=\"noopener\" class=\"text-[#F6BE16] underline hover:text-white\">https://firzaozft.github.io/#home</a>).",
+          "Referensi Budaya &amp; Meme: Kredit resmi dicantumkan dalam dokumen lisensi untuk <strong>@menorteteu</strong>, <strong>GR6 EXPLODE</strong>, <strong>Perera DJ</strong>, dan <strong>Cazé TV</strong> sebagai sumber referensi budaya dan media meme.",
+          "Catatan Parodi: Add-on parodi komedi fiktif untuk hiburan komunitas Minecraft Bedrock.",
+          "Untuk Konten Kreator &amp; Streamer: Bebas digunakan untuk video maupun live stream—cukup cantumkan kredit Firza OZFT, tag @firza.ozft, dan sertakan link ke <a href=\"https://firzaozft.github.io/#home\" target=\"_blank\" rel=\"noopener\" class=\"text-[#F6BE16] underline hover:text-white\">https://firzaozft.github.io/#home</a>. Dilarang mengunggah ulang atau membuat link mirror langsung."
+        ]
+      }
+    };
+
+    Object.assign(DINGO_BELLS_L10N, {
+      ms: Object.assign({}, DINGO_BELLS_L10N.id, {
+        subtitle: "Add-on Parodi Krismas Viral Menor Teteu • Segel Ais 1×2, Video Flipbook & Loot Gacha",
+        dlLabels: ["MUAT TURUN V1.0.0 (MEDIAFIRE) — TERKINI"],
+        expWarning: "PENTING: Sebelum memuatkan dunia anda, anda MESTI menghidupkan " + c("Beta APIs") + " di bawah World Settings &gt; Experiments. Jika dimatikan, mekanik " + c("fz:calendar_25") + ", kabut sejuk, camera shake, audio angin beku, partikel video flipbook (" + c("fz:jingle_bells_video") + "), dan sekuens segel ais tidak akan berfungsi."
+      }),
+      es: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "Add-on Parodia Navideña Viral Menor Teteu • Sello de Hielo 1×2, Video Flipbook y Botín Gacha",
+        dlLabels: ["DESCARGAR V1.0.0 (MEDIAFIRE) — ÚLTIMA"],
+        expWarning: "IMPORTANTE: Antes de cargar tu mundo, DEBES activar " + c("Beta APIs") + " en World Settings &gt; Experiments. Si está desactivado, el activador " + c("fz:calendar_25") + ", la niebla fría, el temblor de cámara, el viento helado y el video flipbook (" + c("fz:jingle_bells_video") + ") no funcionarán."
+      }),
+      pt: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "Add-on Paródia Natalina Viral Menor Teteu • Selo de Gelo 1×2, Vídeo Flipbook e Loot Gacha",
+        dlLabels: ["BAIXAR V1.0.0 (MEDIAFIRE) — MAIS RECENTE"],
+        expWarning: "IMPORTANTE: Antes de carregar seu mundo, você DEVE ativar " + c("Beta APIs") + " em World Settings &gt; Experiments. Se estiver desativado, o gatilho " + c("fz:calendar_25") + ", a neblina gelada, o tremor de câmera, o vento congelado e o vídeo flipbook (" + c("fz:jingle_bells_video") + ") não funcionarão."
+      }),
+      tl: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "Viral Menor Teteu Christmas Parody Add-on • 1×2 Ice Seal, Flipbook Video & Gacha Loot",
+        dlLabels: ["DOWNLOAD V1.0.0 (MEDIAFIRE) — PINAKABAGO"],
+        expWarning: DINGO_BELLS_L10N.en.expWarning
+      }),
+      vi: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "Add-on Nhại Giáng Sinh Menor Teteu • Phong Ấn Băng 1×2, Video Flipbook & Gacha Loot",
+        dlLabels: ["TẢI V1.0.0 (MEDIAFIRE) — MỚI NHẤT"],
+        expWarning: "QUAN TRỌNG: Trước khi vào thế giới, bạn BẮT BUỘC phải BẬT " + c("Beta APIs") + " trong World Settings &gt; Experiments."
+      }),
+      th: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "แอดออนล้อเลียนคริสต์มาส Menor Teteu • ผนึกน้ำแข็ง 1×2 วิดีโอ Flipbook และกาชา",
+        dlLabels: ["ดาวน์โหลด V1.0.0 (MEDIAFIRE) — ล่าสุด"],
+        expWarning: "สำคัญ: ก่อนเข้าเล่นโลก คุณต้องเปิด " + c("Beta APIs") + " ใน World Settings &gt; Experiments"
+      }),
+      ja: Object.assign({}, DINGO_BELLS_L10N.en, {
+        subtitle: "Menor Teteu クリスマスパロディアドオン • 1×2氷封印・フリップブック動画＆ガチャ",
+        dlLabels: ["V1.0.0 をダウンロード (MEDIAFIRE) — 最新"],
+        expWarning: "重要：ワールドを読み込む前に World Settings &gt; Experiments 内の " + c("Beta APIs") + " を必ずオンにしてください。"
+      })
+    });
+
     const MY_DADDIH_L10N = {
       en: {
         subtitle: "Bapak Aing (KDM) Parody Add-on • Vlog Mode, Combat Mode, Buzzer Squad & Dynamic Subtitles",
@@ -2804,6 +3095,29 @@
        ========================================================================= */
     const ADDONS = [
       {
+        id: "menor-teteu-dingo-bell",
+        cardTitle: "MENOR TETEU: DINGO BELL",
+        detailTitle: "[ADD-ON] MENOR TETEU: DINGO BELL (JINGLE BELLS)",
+        image: "dingo-bells.jpg",
+        category: "ADD-ON",
+        isMyCreation: true,
+        externalUrl: "",
+        creator: "FirzaOZFT",
+        mcVersion: "Bedrock 1.21.0+",
+        latestRelease: "v1.0.0",
+        fileFormat: ".mcaddon (BP + RP)",
+        directUrls: [
+          "https://www.mediafire.com/file/en5h6vs4ncaykfx/DingoBells_Addons.mcaddon/file"
+        ],
+        curseforgeUrl: "",
+        mcpedlUrl: "",
+        experimentalImage: "dingobells1",
+        galleryNewestFirst: [
+          // Tambahkan nama file screenshot tanpa ekstensi di sini saat siap diupload, contoh:
+          // "dingobells6", "dingobells7", "dingobells8"
+        ]
+      },
+      {
         id: "my-daddih-king-of-content",
         cardTitle: "MY DADDIH: KING OF CONTENT",
         detailTitle: "[ADD-ON] MY DADDIH: KING OF CONTENT",
@@ -3579,6 +3893,82 @@
                 '<div class="bg-black/75 border border-zinc-800 rounded-lg p-3 space-y-1">' +
                   '<div class="font-bold text-xs sm:text-sm text-[#F6BE16]">' + sp.badge + '</div>' +
                   '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + sp.text + '</p>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-2.5 bg-[#1B1B1F] border border-zinc-800 rounded-xl p-4 sm:p-5">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secCredits") + '</h2>' +
+            '<ul class="space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.credits.map(line => '<li>• ' + line + '</li>').join("") +
+            '</ul>' +
+          '</div>';
+      } else if (item.id === "menor-teteu-dingo-bell") {
+        const l10n = DINGO_BELLS_L10N[currentLang] || DINGO_BELLS_L10N.en;
+        subtitleText = l10n.subtitle;
+
+        directDownloadsHtml = item.directUrls.map((url, idx) =>
+          '<a href="' + url + '" target="_blank" rel="noopener" onclick="playMcClick();" class="mc-btn mc-btn-active w-full py-3 px-4 font-extrabold text-xs sm:text-sm uppercase text-center block">' +
+          (l10n.dlLabels[idx] || "DOWNLOAD V1.0.0 (MEDIAFIRE)") +
+          '</a>'
+        ).join("");
+
+        descriptionSectionsHtml =
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secAboutAddon") + '</h2>' +
+            l10n.about.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secRequiredExp") + '</h2>' +
+            renderDescriptionMediaHtml(item.experimentalImage, false) +
+            '<div class="bg-[#271113] border border-rose-700/80 rounded-lg p-3.5 text-xs sm:text-sm text-rose-100 leading-relaxed">' + l10n.expWarning + '</div>' +
+          '</div>' +
+          '<div class="space-y-4">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secKeyFeatures") + '</h2>' +
+            l10n.features.map(feat =>
+              '<div class="space-y-3 bg-[#19191D] border border-zinc-800 rounded-xl p-4">' +
+                '<h3 class="font-bold text-sm sm:text-base text-white">' + feat.title + '</h3>' +
+                (feat.media ? renderDescriptionMediaHtml(feat.media, feat.preferGif) : "") +
+                (feat.paragraphs ? feat.paragraphs.map(p => '<p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">' + p + '</p>').join("") : "") +
+                (feat.bullets ? '<ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">' + feat.bullets.map(b => '<li>' + b + '</li>').join("") + '</ul>' : "") +
+                (feat.lootTable
+                  ? '<div class="space-y-2.5 pt-1">' +
+                      '<div class="text-xs sm:text-sm font-bold text-[#F6BE16]">' + feat.lootTable.heading + '</div>' +
+                      '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                        '<div class="bg-[#0F2417] border border-emerald-700/70 rounded-lg p-3 space-y-1">' +
+                          '<div class="text-xs font-extrabold text-emerald-300">' + feat.lootTable.highTitle + '</div>' +
+                          '<p class="text-xs text-emerald-100 leading-relaxed">' + feat.lootTable.highItems + '</p>' +
+                        '</div>' +
+                        '<div class="bg-[#271113] border border-rose-700/70 rounded-lg p-3 space-y-1">' +
+                          '<div class="text-xs font-extrabold text-rose-300">' + feat.lootTable.lowTitle + '</div>' +
+                          '<p class="text-xs text-rose-100 leading-relaxed">' + feat.lootTable.lowItems + '</p>' +
+                        '</div>' +
+                      '</div>' +
+                    '</div>'
+                  : "") +
+              '</div>'
+            ).join("") +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secHowToInstall") + '</h2>' +
+            '<ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+              l10n.installSteps.map(step => '<li>' + step + '</li>').join("") +
+            '</ol>' +
+          '</div>' +
+          '<div class="space-y-3">' +
+            '<h2 class="font-pixel text-xs text-[#F6BE16] border-b border-zinc-800 pb-2">' + t("secChangelog") + '</h2>' +
+            '<div class="space-y-4">' +
+              l10n.changelog.map(rel =>
+                '<div class="bg-[#19191D] border border-zinc-800 rounded-xl p-4 space-y-3">' +
+                  '<h3 class="font-bold text-xs sm:text-sm text-[#F6BE16] border-b border-zinc-800 pb-2">' + rel.version + '</h3>' +
+                  rel.groups.map(grp =>
+                    '<div class="space-y-1.5">' +
+                      '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ' + grp.badgeClass + '">' + grp.label + '</span>' +
+                      '<ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-200 leading-relaxed pt-1">' +
+                        grp.items.map(line => '<li>' + line + '</li>').join("") +
+                      '</ul>' +
+                    '</div>'
+                  ).join("") +
                 '</div>'
               ).join("") +
             '</div>' +
